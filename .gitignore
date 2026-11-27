@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# SQLite Database
+*.db
+*.sqlite3
+
+# Uploads and generated static assets (optional/runtime generated)
+static/uploads/*
+static/qr_codes/*
+static/pdfs/*
+!static/uploads/.gitkeep
+!static/qr_codes/.gitkeep
+!static/pdfs/.gitkeep
+
+# Environment variables
+.env
+.env.*
+
+# IDE / OS specific
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HR Dashboard | NLP REF</title>
+
+  <link rel="icon" href="assets/images/logo.svg" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap"
+    rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="./npm/%40mdi/font%407.4.47/css/materialdesignicons.min.css" rel="stylesheet">
+  <link href="./npm/remixicon%404.2.0/fonts/remixicon.css" rel="stylesheet">
+  <link href="assets/css/app.css" rel="stylesheet">
+  <link href="./npm/apexcharts%403.49.1/dist/apexcharts.css" rel="stylesheet">
+  
+</head>
+
+<body>
+  <div class="app">
+
+    <header class="topbar">
+      <div class="topbar-brandzone"><a href="index.html" class="brand"><span class="brand-mark">N</span><span
+            class="brand-text">NLP REF</span></a></div>
+      <div class="topbar-inner">
+        <div class="topbar-left">
+          <button class="icon-btn" type="button" data-toggle="sidebar" title="Toggle menu" aria-label="Toggle menu">
+            <i class="mdi mdi-menu"></i>
+          </button>
+          <div class="topbar-search d-none d-md-block">
+            <i class="mdi mdi-magnify"></i>
+            <input type="text" placeholder="Search files, pages, members..." aria-label="Search" />
+            <kbd>⌘K</kbd>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <!-- Apps grid -->
+          <div class="dropdown d-none d-lg-block">
+            <button class="icon-btn" type="button" data-bs-toggle="dropdown" title="Apps"><i
+                class="mdi mdi-apps"></i></button>
+            <div class="dropdown-menu dropdown-menu-end dropdown-wide">
+              <div class="d-flex align-items-center justify-content-between px-2 pb-2 mb-1 border-bottom">
+                <h6 class="m-0 fw-bold ny-fs-85">Quick Apps</h6>
+                <a href="#" class="small text-primary fw-semibold">View all</a>
+              </div>
+              <div class="apps-grid">
+                <a href="email.html"><i class="mdi mdi-email-fast text-primary"></i>Email</a>
+                <a href="chat.html"><i class="mdi mdi-chat text-success"></i>Chat</a>
+                <a href="calendar.html"><i class="mdi mdi-calendar-month text-info"></i>Calendar</a>
+                <a href="kanban.html"><i class="mdi mdi-view-column text-warning"></i>Kanban</a>
+                <a href="contacts.html"><i class="mdi mdi-account-multiple text-danger"></i>Contacts</a>
+                <a href="file-manager.html"><i class="mdi mdi-folder-multiple ny-c-orange"></i>Files</a>
+                <a href="invoices.html"><i class="mdi mdi-receipt-text ny-c-cyan"></i>Invoices</a>
+                <a href="notes.html"><i class="mdi mdi-note-multiple ny-c-rose"></i>Notes</a>
+                <a href="todo.html"><i class="mdi mdi-format-list-checks ny-c-violet"></i>To-Do</a>
+              </div>
+            </div>
+          </div>
+          <!-- Language -->
+          <div class="dropdown d-none d-sm-block">
+            <button class="icon-btn" type="button" data-bs-toggle="dropdown" title="Language"><i
+                class="mdi mdi-translate"></i></button>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li>
+                <h6 class="dropdown-header">Language</h6>
+              </li>
+              <li><a class="dropdown-item" href="#"><span class="me-2">🇺🇸</span>English</a></li>
+              <li><a class="dropdown-item" href="#"><span class="me-2">🇪🇸</span>Spanish</a></li>
+              <li><a class="dropdown-item" href="#"><span class="me-2">🇫🇷</span>French</a></li>
+              <li><a class="dropdown-item" href="#"><span class="me-2">🇩🇪</span>German</a></li>
+              <li><a class="dropdown-item" href="#"><span class="me-2">🇯🇵</span>Japanese</a></li>
+              <li><a class="dropdown-item" href="#"><span class="me-2">🇸🇦</span>Arabic</a></li>
+            </ul>
+          </div>
+          <!-- Dark mode -->
+          <button class="icon-btn" type="button" data-toggle="theme" title="Toggle theme"><i
+              class="mdi mdi-weather-night"></i></button>
+          <!-- Notifications -->
+          <div class="dropdown">
+            <button class="icon-btn" type="button" data-bs-toggle="dropdown" title="Notifications">
+              <i class="mdi mdi-bell-outline"></i><span class="badge-num">5</span>
+            </button>
+            <div class="dropdown-menu dropdown-menu-end dropdown-wide">
+              <div class="d-flex align-items-center justify-content-between px-2 pb-2 mb-1 border-bottom">
+                <h6 class="m-0 fw-bold">Notifications</h6>
+                <span class="badge badge-soft-primary">5 New</span>
+              </div>
+              <div class="notif-list">
+                <a href="#" class="notif-item dropdown-item">
+                  <span class="notif-ic bg-primary-soft"><i class="mdi mdi-cart"></i></span>
+                  <div class="notif-meta">
+                    <div>New order <strong>#NYV-2871</strong> placed</div><small>2 min ago · $1,289</small>
+                  </div>
+                </a>
+                <a href="#" class="notif-item dropdown-item">
+                  <span class="notif-ic bg-success-soft"><i class="mdi mdi-account-plus"></i></span>
+                  <div class="notif-meta">
+                    <div><strong>Sarah Connor</strong> signed up to Pro</div><small>14 min ago</small>
+                  </div>
+                </a>
+                <a href="#" class="notif-item dropdown-item">
+                  <span class="notif-ic bg-warning-soft"><i class="mdi mdi-alert"></i></span>
+                  <div class="notif-meta">
+                    <div>Server load is above 80%</div><small>1 hour ago · prod-eu-1</small>
+                  </div>
+                </a>
+                <a href="#" class="notif-item dropdown-item">
+                  <span class="notif-ic bg-info-soft"><i class="mdi mdi-comment-text"></i></span>
+                  <div class="notif-meta">
+                    <div><strong>Mark</strong> mentioned you in a comment</div><small>3 hours ago</small>
+                  </div>
+                </a>
+                <a href="#" class="notif-item dropdown-item">
+                  <span class="notif-ic bg-danger-soft"><i class="mdi mdi-credit-card-off"></i></span>
+                  <div class="notif-meta">
+                    <div>Payment failed for invoice <strong>#1183</strong></div><small>Yesterday</small>
+                  </div>
+                </a>
+              </div>
+              <div class="border-top mt-2 pt-2 text-center">
+                <a href="#" class="small text-primary fw-semibold">View all notifications</a>
+              </div>
+            </div>
+          </div>
+          <!-- Messages -->
+          <div class="dropdown d-none d-sm-block">
+            <button class="icon-btn" type="button" data-bs-toggle="dropdown" title="Messages">
+              <i class="mdi mdi-email-outline"></i><span class="badge-dot"></span>
+            </button>
+            <div class="dropdown-menu dropdown-menu-end dropdown-wide">
+              <div class="d-flex align-items-center justify-content-between px-2 pb-2 mb-1 border-bottom">
+                <h6 class="m-0 fw-bold">Messages</h6>
+                <a href="chat.html" class="small text-primary fw-semibold">Open chat</a>
+              </div>
+              <a href="chat.html" class="notif-item dropdown-item">
+                <img src="assets/images/avatars/avatar-01.jpg" alt="" class="avatar">
+                <div class="notif-meta">
+                  <div><strong>Sarah Connor</strong></div><small>Hey, are you free for a quick call?</small>
+                </div>
+              </a>
+              <a href="chat.html" class="notif-item dropdown-item">
+                <img src="assets/images/avatars/avatar-02.jpg" alt="" class="avatar">
+                <div class="notif-meta">
+                  <div><strong>Mike Ross</strong></div><small>I shared the proposal draft — let me know</small>
+                </div>
+              </a>
+              <a href="chat.html" class="notif-item dropdown-item">
+                <img src="assets/images/avatars/avatar-04.jpg" alt="" class="avatar">
+                <div class="notif-meta">
+                  <div><strong>Harvey Specter</strong></div><small>Meeting at 4 PM, conference room B.</small>
+                </div>
+              </a>
+            </div>
+          </div>
+          <!-- Fullscreen -->
+          <button class="icon-btn d-none d-sm-inline-flex" type="button" data-toggle="fullscreen" title="Fullscreen"><i
+              class="mdi mdi-fullscreen"></i></button>
+          <!-- User -->
+          <div class="dropdown">
+            <button class="icon-btn user-menu-btn" type="button" data-bs-toggle="dropdown">
+              <img src="assets/images/avatars/avatar-03.jpg" alt="user" class="avatar">
+              <span class="user-info"><strong>Alex Morgan</strong><small>Administrator</small></span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li>
+                <h6 class="dropdown-header">Welcome, Alex 👋</h6>
+              </li>
+              <li><a class="dropdown-item" href="profile.html"><i class="mdi mdi-account-circle me-2"></i>My Profile</a>
+              </li>
+              <li><a class="dropdown-item" href="account-settings.html"><i class="mdi mdi-cog me-2"></i>Account
+                  Settings</a></li>
+              <li><a class="dropdown-item" href="pricing.html"><i class="mdi mdi-credit-card-outline me-2"></i>Billing
+                  &amp; Plans</a></li>
+              <li><a class="dropdown-item" href="faq.html"><i class="mdi mdi-help-circle me-2"></i>Help Center</a></li>
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+              <li><a class="dropdown-item" href="lock-screen.html"><i class="mdi mdi-lock me-2"></i>Lock Screen</a></li>
+              <li><a class="dropdown-item text-danger" href="login.html"><i class="mdi mdi-logout me-2"></i>Logout</a>
+              </li>
+            </ul>
+          </div>
+          <!-- Customize -->
+          <button class="icon-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#nyCustomizer"
+            title="Customize"><i class="mdi mdi-cog-outline"></i></button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Horizontal nav (only shown when layout=horizontal) -->
+    <nav class="h-nav">
+      <!-- Dashboards -->
+      <div class="dropdown h-nav-dd">
+        <button class="h-nav-item dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+          <i class="mdi mdi-view-dashboard-outline"></i>Dashboards
+        </button>
+        <ul class="dropdown-menu">
+          <li><a class="dropdown-item" href="index.html"><i class="mdi mdi-chart-line"></i>Analytics</a></li>
+          <li><a class="dropdown-item" href="dashboard-ecommerce.html"><i class="mdi mdi-cart"></i>eCommerce</a></li>
+          <li><a class="dropdown-item" href="dashboard-crm.html"><i class="mdi mdi-handshake"></i>CRM</a></li>
+          <li><a class="dropdown-item" href="dashboard-projects.html"><i
+                class="mdi mdi-folder-multiple"></i>Projects</a></li>
+          <li><a class="dropdown-item" href="dashboard-finance.html"><i class="mdi mdi-wallet"></i>Finance</a></li>
+          <li><a class="dropdown-item" href="dashboard-saas.html"><i class="mdi mdi-cloud"></i>SaaS</a></li>
+        </ul>
+      </div>
+
+      <!-- Apps -->
+      <div class="dropdown h-nav-dd">
+        <button class="h-nav-item dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+          <i class="mdi mdi-apps"></i>Apps
+        </button>
+        <ul class="dropdown-menu">
+          <li>
+            <h6 class="dropdown-header">Productivity</h6>
+          </li>
+          <li><a class="dropdown-item" href="email.html"><i class="mdi mdi-email-outline"></i>Email</a></li>
+          <li><a class="dropdown-item" href="chat.html"><i class="mdi mdi-chat-outline"></i>Chat</a></li>
+          <li><a class="dropdown-item" href="calendar.html"><i class="mdi mdi-calendar-outline"></i>Calendar</a></li>
+          <li><a class="dropdown-item" href="kanban.html"><i class="mdi mdi-view-column-outline"></i>Kanban</a></li>
+          <li><a class="dropdown-item" href="todo.html"><i class="mdi mdi-format-list-checks"></i>To-Do</a></li>
+          <li><a class="dropdown-item" href="contacts.html"><i class="mdi mdi-account-multiple-outline"></i>Contacts</a>
+          </li>
+          <li><a class="dropdown-item" href="file-manager.html"><i class="mdi mdi-folder-multiple-outline"></i>File
+              Manager</a></li>
+          <li><a class="dropdown-item" href="notes.html"><i class="mdi mdi-note-multiple-outline"></i>Notes</a></li>
+          <li>
+            <hr class="dropdown-divider">
+          </li>
+          <li>
+            <h6 class="dropdown-header">Invoices</h6>
+          </li>
+          <li><a class="dropdown-item" href="invoices.html"><i class="mdi mdi-receipt-text-outline"></i>Invoice List</a>
+          </li>
+          <li><a class="dropdown-item" href="invoice-detail.html"><i class="mdi mdi-receipt"></i>Invoice Detail</a></li>
+          <li><a class="dropdown-item" href="invoice-create.html"><i class="mdi mdi-receipt-text-plus"></i>Create
+              Invoice</a></li>
+        </ul>
+      </div>
+
+      <!-- Pages -->
+      <div class="dropdown h-nav-dd">
+        <button class="h-nav-item dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+          <i class="mdi mdi-file-document-outline"></i>Pages
+        </button>
+        <ul class="dropdown-menu">
+          <li><a class="dropdown-item" href="profile.html"><i class="mdi mdi-account-circle"></i>Profile</a></li>
+          <li><a class="dropdown-item" href="account-settings.html"><i class="mdi mdi-cog"></i>Account Settings</a></li>
+          <li><a class="dropdown-item" href="pricing.html"><i class="mdi mdi-tag-multiple"></i>Pricing</a></li>
+          <li><a class="dropdown-item" href="faq.html"><i class="mdi mdi-help-circle"></i>FAQ</a></li>
+          <li><a class="dropdown-item" href="timeline.html"><i class="mdi mdi-timeline"></i>Timeline</a></li>
+          <li><a class="dropdown-item" href="team.html"><i class="mdi mdi-account-group"></i>Team</a></li>
+          <li><a class="dropdown-item" href="starter.html"><i class="mdi mdi-rocket-launch"></i>Starter</a></li>
+          <li><a class="dropdown-item" href="search.html"><i class="mdi mdi-magnify"></i>Search Results</a></li>
+          <li><a class="dropdown-item" href="gallery.html"><i class="mdi mdi-image-multiple"></i>Gallery</a></li>
+          <li><a class="dropdown-item" href="widgets.html"><i class="mdi mdi-widgets"></i>Widgets</a></li>
+        </ul>
+      </div>
+
+      <!-- Authentication -->
+      <div class="dropdown h-nav-dd">
+        <button class="h-nav-item dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+          <i class="mdi mdi-shield-account-outline"></i>Auth
+        </button>
+        <ul class="dropdown-menu">
+          <li><a class="dropdown-item" href="login.html"><i class="mdi mdi-login"></i>Login</a></li>
+          <li><a class="dropdown-item" href="register.html"><i class="mdi mdi-account-plus"></i>Register</a></li>
+          <li><a class="dropdown-item" href="login-cover.html"><i class="mdi mdi-image"></i>Login Cover</a></li>
+          <li><a class="dropdown-item" href="register-cover.html"><i class="mdi mdi-image-plus"></i>Register Cover</a>
+          </li>
+          <li><a class="dropdown-item" href="forgot-password.html"><i class="mdi mdi-lock-question"></i>Forgot
+              Password</a></li>
+          <li><a class="dropdown-item" href="reset-password.html"><i class="mdi mdi-lock-reset"></i>Reset Password</a>
+          </li>
+          <li><a class="dropdown-item" href="two-step.html"><i class="mdi mdi-numeric-2-box"></i>2-Step Verify</a></li>
+          <li><a class="dropdown-item" href="lock-screen.html"><i class="mdi mdi-lock"></i>Lock Screen</a></li>
+          <li><a class="dropdown-item" href="logout.html"><i class="mdi mdi-logout"></i>Logout</a></li>
+        </ul>
+      </div>
+
+      <!-- Errors -->
+      <div class="dropdown h-nav-dd">
+        <button class="h-nav-item dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+          <i class="mdi mdi-alert-circle-outline"></i>Errors
+        </button>
+        <ul class="dropdown-menu">
+          <li><a class="dropdown-item" href="error-404.html"><i class="mdi mdi-file-search"></i>404 Not Found</a></li>
+          <li><a class="dropdown-item" href="error-403.html"><i class="mdi mdi-shield-off"></i>403 Forbidden</a></li>
+          <li><a class="dropdown-item" href="error-500.html"><i class="mdi mdi-server-off"></i>500 Server</a></li>
+          <li><a class="dropdown-item" href="error-offline.html"><i class="mdi mdi-wifi-off"></i>Offline</a></li>
+          <li><a class="dropdown-item" href="coming-soon.html"><i class="mdi mdi-clock-outline"></i>Coming Soon</a></li>
+          <li><a class="dropdown-item" href="maintenance.html"><i class="mdi mdi-wrench-clock"></i>Maintenance</a></li>
+        </ul>
+      </div>
+
+      <!-- UI Elements (mega menu) -->
+      <div class="dropdown h-nav-dd position-static">
+        <button class="h-nav-item dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+          <i class="mdi mdi-puzzle-outline"></i>UI Elements
+        </button>
+        <ul class="dropdown-menu h-nav-mega">
+          <li>
+            <div class="row g-0">
+              <div class="col-md-4 mega-col">
+                <h6 class="dropdown-header">Basic</h6>
+                <a class="dropdown-item" href="ui-alerts.html"><i class="mdi mdi-bell-alert"></i>Alerts</a>
+                <a class="dropdown-item" href="ui-buttons.html"><i class="mdi mdi-gesture-tap-button"></i>Buttons</a>
+                <a class="dropdown-item" href="ui-badges.html"><i class="mdi mdi-label"></i>Badges</a>
+                <a class="dropdown-item" href="ui-cards.html"><i class="mdi mdi-card"></i>Cards</a>
+                <a class="dropdown-item" href="ui-carousel.html"><i class="mdi mdi-view-carousel"></i>Carousel</a>
+                <a class="dropdown-item" href="ui-accordion.html"><i class="mdi mdi-format-list-group"></i>Accordion</a>
+                <a class="dropdown-item" href="ui-dropdowns.html"><i class="mdi mdi-menu-down"></i>Dropdowns</a>
+                <a class="dropdown-item" href="ui-grid.html"><i class="mdi mdi-grid"></i>Grid</a>
+              </div>
+              <div class="col-md-4 mega-col">
+                <h6 class="dropdown-header">Components</h6>
+                <a class="dropdown-item" href="ui-images.html"><i class="mdi mdi-image"></i>Images</a>
+                <a class="dropdown-item" href="ui-list-group.html"><i class="mdi mdi-format-list-bulleted"></i>List
+                  Group</a>
+                <a class="dropdown-item" href="ui-modals.html"><i class="mdi mdi-application-outline"></i>Modals</a>
+                <a class="dropdown-item" href="ui-tabs.html"><i class="mdi mdi-tab"></i>Tabs &amp; Navs</a>
+                <a class="dropdown-item" href="ui-offcanvas.html"><i
+                    class="mdi mdi-page-layout-sidebar-right"></i>Offcanvas</a>
+                <a class="dropdown-item" href="ui-pagination.html"><i
+                    class="mdi mdi-page-next-outline"></i>Pagination</a>
+                <a class="dropdown-item" href="ui-popovers.html"><i
+                    class="mdi mdi-comment-text-outline"></i>Popovers</a>
+                <a class="dropdown-item" href="ui-progress.html"><i class="mdi mdi-progress-clock"></i>Progress</a>
+              </div>
+              <div class="col-md-4 mega-col">
+                <h6 class="dropdown-header">Utility</h6>
+                <a class="dropdown-item" href="ui-spinners.html"><i class="mdi mdi-loading"></i>Spinners</a>
+                <a class="dropdown-item" href="ui-toasts.html"><i class="mdi mdi-message-text-outline"></i>Toasts</a>
+                <a class="dropdown-item" href="ui-tooltips.html"><i class="mdi mdi-tooltip-outline"></i>Tooltips</a>
+                <a class="dropdown-item" href="ui-typography.html"><i class="mdi mdi-format-text"></i>Typography</a>
+                <a class="dropdown-item" href="ui-breadcrumb.html"><i class="mdi mdi-chevron-right"></i>Breadcrumb</a>
+                <a class="dropdown-item" href="ui-placeholders.html"><i class="mdi mdi-skip-next"></i>Placeholders</a>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+    
+
+      <!-- Tables -->
+      <div class="dropdown h-nav-dd">
+        <button class="h-nav-item dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+          <i class="mdi mdi-table"></i>Tables
+        </button>
+        <ul class="dropdown-menu">
+          <li><a class="dropdown-item" href="tables-basic.html"><i class="mdi mdi-table"></i>Basic Tables</a></li>
+          <li><a class="dropdown-item" href="tables-datatable.html"><i class="mdi mdi-table-search"></i>DataTables</a>
+          </li>
+          <li><a class="dropdown-item" href="tables-editable.html"><i class="mdi mdi-table-edit"></i>Editable</a></li>
+          <li><a class="dropdown-item" href="tables-responsive.html"><i class="mdi mdi-table-cog"></i>Responsive</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Icons -->
+      <div class="dropdown h-nav-dd">
+        <button class="h-nav-item dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+          <i class="mdi mdi-emoticon-happy-outline"></i>Icons
+        </button>
+        <ul class="dropdown-menu">
+          <li><a class="dropdown-item" href="icons-mdi.html"><i class="mdi mdi-material-design"></i>Material Icons</a>
+          </li>
+          <li><a class="dropdown-item" href="icons-remix.html"><i class="ri-remixicon-line"></i>Remix Icons</a></li>
+          <li><a class="dropdown-item" href="icons-feather.html"><i class="mdi mdi-feather"></i>Feather Icons</a></li>
+        </ul>
+      </div>
+
+      <!-- Maps -->
+      <div class="dropdown h-nav-dd">
+        <button class="h-nav-item dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+          <i class="mdi mdi-map-outline"></i>Maps
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li><a class="dropdown-item" href="maps-google.html"><i class="mdi mdi-google-maps"></i>Google Maps</a></li>
+          <li><a class="dropdown-item" href="maps-vector.html"><i class="mdi mdi-earth"></i>Vector Maps</a></li>
+          <li><a class="dropdown-item" href="maps-leaflet.html"><i class="mdi mdi-leaf"></i>Leaflet</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <aside class="sidebar">
+      <div class="sidebar-header"><a href="index.html" class="brand"><span class="brand-mark">N</span><span
+            class="brand-text">NLP REF</span></a></div>
+      <div class="sidebar-inner">
+        <ul class="menu">
+          <li class="menu-caption">Menu</li>
+          <li>
+            <a href="javascript:;"><i class="mdi mdi-view-dashboard-outline"></i><span
+                class="menu-text">Dashboards</span><span class="menu-badge">6</span><i
+                class="mdi mdi-chevron-right menu-arrow"></i></a>
+            <ul class="submenu">
+              <li><a href="index.html">Analytics</a></li>
+              <li><a href="dashboard-ecommerce.html">eCommerce</a></li>
+              <li><a href="dashboard-crm.html">CRM</a></li>
+              <li><a href="dashboard-projects.html">Projects</a></li>
+              <li><a href="dashboard-finance.html">Finance</a></li>
+              <li><a href="dashboard-saas.html">SaaS</a></li>
+            </ul>
+          </li>
+
+          <li class="menu-caption">Apps</li>
+          <li><a href="email.html"><i class="mdi mdi-email-outline"></i><span class="menu-text">Email</span></a></li>
+          <li><a href="chat.html"><i class="mdi mdi-chat-outline"></i><span class="menu-text">Chat</span><span class="menu-badge bg-success">New</span></a></li>
+
+       
+          <li><a href="contacts.html"><i class="mdi mdi-account-multiple-outline"></i><span class="menu-text">Contacts</span></a></li>
+          <li><a href="file-manager.html"><i class="mdi mdi-folder-multiple-outline"></i><span class="menu-text">File
+                      Manager</span></a></li>
+
+          <li><a href="notes.html"><i class="mdi mdi-note-multiple-outline"></i><span class="menu-text">Notes</span></a>
+          </li>
+
+          <li class="menu-caption">Pages</li>
+          <li>
+            <a href="javascript:;"><i class="mdi mdi-file-document-outline"></i><span class="menu-text">Pages</span><i
+                class="mdi mdi-chevron-right menu-arrow"></i></a>
+            <ul class="submenu">
+              <li><a href="profile.html">Profile</a></li>
+              <li><a href="account-settings.html">Account Settings</a></li>
+              <li><a href="pricing.html">Pricing</a></li>
+              <li><a href="faq.html">FAQ</a></li>
+              <li><a href="timeline.html">Timeline</a></li>
+              <li><a href="team.html">Team</a></li>
+              <li><a href="starter.html">Starter</a></li>
+              <li><a href="search.html">Search Results</a></li>
+              <li><a href="gallery.html">Gallery</a></li>
+              <li><a href="widgets.html">Widgets</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="javascript:;"><i class="mdi mdi-shield-account-outline"></i><span class="menu-text">Auth</span><i
+                class="mdi mdi-chevron-right menu-arrow"></i></a>
+            <ul class="submenu">
+              <li><a href="login.html">Login</a></li>
+              <li><a href="register.html">Register</a></li>
+              <li><a href="login-cover.html">Login Cover</a></li>
+              <li><a href="register-cover.html">Register Cover</a></li>
+              <li><a href="forgot-password.html">Forgot Password</a></li>
+              <li><a href="reset-password.html">Reset Password</a></li>
+              <li><a href="two-step.html">2-Step Verify</a></li>
+              <li><a href="lock-screen.html">Lock Screen</a></li>
+              <li><a href="logout.html">Logout</a></li>
+            </ul>
+          </li>
+      
+
+          <li class="menu-caption">Resources</li>
+          <li><a href="javascript:;"><i class="mdi mdi-book-open-page-variant-outline"></i><span
+                class="menu-text">Documentation</span></a></li>
+          <li><a href="javascript:;"><i class="mdi mdi-lifebuoy"></i><span class="menu-text">Support</span></a></li>
+        </ul>
+
+        <div class="sidebar-promo">
+          <h6>Upgrade to Pro</h6>
+          <p>Unlock advanced widgets, premium dashboards &amp; priority support.</p>
+          <a href="pricing.html" class="btn btn-sm btn-light fw-bold">Upgrade Now</a>
+        </div>
+      </div>
+    </aside>
+    <div class="backdrop"></div>
+    <div class="content">
+      <main class="page">
+        <div class="page-head">
+          <div>
+            <h1>Sales Command Center</h1>
+            <p class="lead-sub">Track leads, deals and rep performance across your pipeline.</p>
+          </div>
+          <nav>
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href="index.html">NLP REF</a></li>
+              <li class="breadcrumb-item"><a href="#">Dashboards</a></li>
+              <li class="breadcrumb-item active">CRM</li>
+            </ol>
+          </nav>
+        </div>
+
+        <!-- KPI row -->
+        <div class="row g-3 mb-3">
+          <div class="col-md-6 col-xl-3">
+            <div class="card stat-tile h-100 card-ribbon">
+              <div class="d-flex justify-content-between mb-2">
+                <div class="stat-icon-wrap"><i class="mdi mdi-account-multiple-plus"></i></div><span
+                  class="stat-delta up"><i class="mdi mdi-arrow-up-thin"></i>18.2%</span>
+              </div>
+              <div class="stat-label">New Leads</div>
+              <div class="stat-value">2,548</div>
+              <div class="text-muted small mt-1">412 added this week</div>
+            </div>
+          </div>
+          <div class="col-md-6 col-xl-3">
+            <div class="card stat-tile h-100 card-ribbon ribbon-cool">
+              <div class="d-flex justify-content-between mb-2">
+                <div class="stat-icon-wrap cool"><i class="mdi mdi-handshake"></i></div><span class="stat-delta up"><i
+                    class="mdi mdi-arrow-up-thin"></i>12.4%</span>
+              </div>
+              <div class="stat-label">Open Deals</div>
+              <div class="stat-value">842</div>
+              <div class="text-muted small mt-1">$1.2M pipeline value</div>
+            </div>
+          </div>
+          <div class="col-md-6 col-xl-3">
+            <div class="card stat-tile h-100 card-ribbon ribbon-mint">
+              <div class="d-flex justify-content-between mb-2">
+                <div class="stat-icon-wrap mint"><i class="mdi mdi-trophy"></i></div><span class="stat-delta up"><i
+                    class="mdi mdi-arrow-up-thin"></i>4.1%</span>
+              </div>
+              <div class="stat-label">Win Rate</div>
+              <div class="stat-value">68.4%</div>
+              <div class="progress progress-sm mt-2">
+                <div class="progress-bar bg-success w-p-68"></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-xl-3">
+            <div class="card stat-tile h-100 card-ribbon ribbon-amber">
+              <div class="d-flex justify-content-between mb-2">
+                <div class="stat-icon-wrap amber"><i class="mdi mdi-cash-multiple"></i></div><span
+                  class="stat-delta up"><i class="mdi mdi-arrow-up-thin"></i>9.8%</span>
+              </div>
+              <div class="stat-label">Revenue Closed</div>
+              <div class="stat-value">$48.2K</div>
+              <div class="text-muted small mt-1">128 deals won this month</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pipeline visual stages (custom kanban-style) -->
+        <div class="card mb-3">
+          <div class="card-header">
+            <div>
+              <h5>Sales Pipeline</h5>
+              <p class="small-sub">Drag deals between stages to reflect status changes</p>
+            </div>
+            <button class="btn btn-sm btn-primary"><i class="mdi mdi-plus me-1"></i>New Deal</button>
+          </div>
+          <div class="card-body">
+            <div class="row g-3 sx-df74e8d8">
+              <div class="col-lg ny-min-w-240">
+                <div class="d-flex justify-content-between mb-2"><strong class="ny-label-muted">Lead <span
+                      class="badge badge-soft-secondary ms-1">12</span></strong><span class="small fw-bold">$84K</span>
+                </div>
+                <div class="sx-b9535556"></div>
+                <div class="kanban-card">
+                  <div class="label-strip"></div>
+                  <h6>Skynet Inc. - Enterprise</h6>
+                  <p>$12,400 · 3 days ago</p>
+                  <div class="d-flex justify-content-between align-items-center"><span
+                      class="badge badge-soft-secondary">Cold</span><img src="assets/images/avatars/avatar-03.jpg"
+                      class="avatar-sm"></div>
+                </div>
+                <div class="kanban-card">
+                  <div class="label-strip"></div>
+                  <h6>Octagon Co. - Starter</h6>
+                  <p>$2,800 · 1 week ago</p>
+                  <div class="d-flex justify-content-between align-items-center"><span
+                      class="badge badge-soft-secondary">Cold</span><img src="assets/images/avatars/avatar-01.jpg"
+                      class="avatar-sm"></div>
+                </div>
+              </div>
+              <div class="col-lg ny-min-w-240">
+                <div class="d-flex justify-content-between mb-2"><strong class="ny-label-muted">Qualified <span
+                      class="badge badge-soft-info ms-1">8</span></strong><span class="small fw-bold">$142K</span></div>
+                <div class="sx-2eba01f9"></div>
+                <div class="kanban-card">
+                  <div class="label-strip label-cool"></div>
+                  <h6>Pearson Spectre</h6>
+                  <p>$28,900 · 2 days ago</p>
+                  <div class="d-flex justify-content-between align-items-center"><span
+                      class="badge badge-soft-info">Warm</span><img src="assets/images/avatars/avatar-02.jpg"
+                      class="avatar-sm"></div>
+                </div>
+                <div class="kanban-card">
+                  <div class="label-strip label-cool"></div>
+                  <h6>Nash Studios - Pro</h6>
+                  <p>$15,800 · 5 days ago</p>
+                  <div class="d-flex justify-content-between align-items-center"><span
+                      class="badge badge-soft-info">Warm</span><img src="assets/images/avatars/avatar-09.jpg"
+                      class="avatar-sm"></div>
+                </div>
+              </div>
+              <div class="col-lg ny-min-w-240">
+                <div class="d-flex justify-content-between mb-2"><strong class="ny-label-muted">Proposal <span
+                      class="badge badge-soft-warning ms-1">6</span></strong><span class="small fw-bold">$98K</span>
+                </div>
+                <div class="sx-8828a880"></div>
+                <div class="kanban-card">
+                  <div class="label-strip label-amber"></div>
+                  <h6>Wilson Co. - Enterprise</h6>
+                  <p>$42,000 · sent 1d ago</p>
+                  <div class="d-flex justify-content-between align-items-center"><span
+                      class="badge badge-soft-warning">Hot</span><img src="assets/images/avatars/avatar-05.jpg"
+                      class="avatar-sm"></div>
+                </div>
+                <div class="kanban-card">
+                  <div class="label-strip label-amber"></div>
+                  <h6>Brooks LLC - Premium</h6>
+                  <p>$18,500 · awaiting</p>
+                  <div class="d-flex justify-content-between align-items-center"><span
+                      class="badge badge-soft-warning">Hot</span><img src="assets/images/avatars/avatar-07.jpg"
+                      class="avatar-sm"></div>
+                </div>
+              </div>
+              <div class="col-lg ny-min-w-240">
+                <div class="d-flex justify-content-between mb-2"><strong class="ny-label-muted">Negotiation <span
+                      class="badge badge-soft-primary ms-1">4</span></strong><span class="small fw-bold">$78K</span>
+                </div>
+                <div class="sx-1ad5089b"></div>
+                <div class="kanban-card">
+                  <div class="label-strip"></div>
+                  <h6>Spectre Holdings</h6>
+                  <p>$48,000 · closing soon</p>
+                  <div class="d-flex justify-content-between align-items-center"><span
+                      class="badge badge-soft-primary">Closing</span><img src="assets/images/avatars/avatar-04.jpg"
+                      class="avatar-sm"></div>
+                </div>
+              </div>
+              <div class="col-lg ny-min-w-240">
+                <div class="d-flex justify-content-between mb-2"><strong class="sx-c64ca98f">Won <span
+                      class="badge badge-soft-success ms-1">22</span></strong><span class="small fw-bold">$248K</span>
+                </div>
+                <div class="sx-0c92ed4b"></div>
+                <div class="kanban-card">
+                  <div class="label-strip label-mint"></div>
+                  <h6>King Industries</h6>
+                  <p>$32,000 · closed today</p>
+                  <div class="d-flex justify-content-between align-items-center"><span
+                      class="badge badge-soft-success">Won</span><img src="assets/images/avatars/avatar-08.jpg"
+                      class="avatar-sm"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pipeline chart + Win/Lost + Activity -->
+        <div class="row g-3 mb-3">
+          <div class="col-xl-6">
+            <div class="card h-100">
+              <div class="card-header">
+                <h5>Pipeline Trend (Last 6 Months)</h5>
+              </div>
+              <div class="card-body">
+                <div id="crmPipeline" class="ny-min-h-320"></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-xl-3">
+            <div class="card h-100">
+              <div class="card-header">
+                <h5>Win / Lost</h5>
+              </div>
+              <div class="card-body text-center">
+                <div id="crmWinLost" class="ny-h-240"></div>
+                <div class="d-flex justify-content-around mt-3">
+                  <div><strong class="fs-5">128</strong>
+                    <div class="small text-muted">Won</div>
+                  </div>
+                  <div><strong class="fs-5">59</strong>
+                    <div class="small text-muted">Lost</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-xl-3">
+            <div class="card h-100 card-solid solid-warm">
+              <div class="card-header sx-4582b40b">
+                <h5>Today's Activity</h5>
+              </div>
+              <div class="card-body">
+                <ul class="list-unstyled mb-0 sx-0de4e77b">
+                  <li class="d-flex justify-content-between py-1"><span><i class="mdi mdi-phone me-2"></i>Calls
+                      made</span><strong>18</strong></li>
+                  <li class="d-flex justify-content-between py-1"><span><i class="mdi mdi-email me-2"></i>Emails
+                      sent</span><strong>42</strong></li>
+                  <li class="d-flex justify-content-between py-1"><span><i
+                        class="mdi mdi-calendar me-2"></i>Meetings</span><strong>6</strong></li>
+                  <li class="d-flex justify-content-between py-1"><span><i
+                        class="mdi mdi-file-document me-2"></i>Proposals</span><strong>3</strong></li>
+                  <li class="d-flex justify-content-between py-1"><span><i class="mdi mdi-handshake me-2"></i>Deals
+                      closed</span><strong>2</strong></li>
+                </ul>
+                <hr class="sx-edff7786">
+                <div class="text-center">
+                  <div class="hero-label">Daily Goal</div>
+                  <div class="fw-extrabold ny-fs-18">71%</div>
+                  <div class="progress progress-sm mt-2 ny-bg-glass-20">
+                    <div class="progress-bar bg-light w-p-71"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Leaderboard + Recent Leads + Activities Timeline -->
+        <div class="row g-3 mb-3">
+          <div class="col-xl-4">
+            <div class="card h-100">
+              <div class="card-header">
+                <h5>Top Sales Reps</h5><span class="badge badge-soft-primary">March</span>
+              </div>
+              <div class="card-body p-0">
+                <ul class="list-unstyled mb-0">
+                  <li class="d-flex align-items-center gap-3 p-3 border-bottom">
+                    <div class="ny-pos-rel"><img src="assets/images/avatars/avatar-03.jpg" class="avatar-lg">
+                      <div class="sx-77529120">1</div>
+                    </div>
+                    <div class="flex-grow-1">
+                      <div class="fw-bold">Alex Morgan</div>
+                      <div class="small text-muted">42 deals · 38 calls/day</div>
+                      <div class="progress progress-sm mt-1">
+                        <div class="progress-bar w-p-100"></div>
+                      </div>
+                    </div>
+                    <div class="text-end">
+                      <div class="fw-extrabold text-success">$128K</div><small class="text-success"><i
+                          class="mdi mdi-trending-up"></i> +12%</small>
+                    </div>
+                  </li>
+                  <li class="d-flex align-items-center gap-3 p-3 border-bottom">
+                    <div class="ny-pos-rel"><img src="assets/images/avatars/avatar-04.jpg" class="avatar-lg">
+                      <div class="sx-9445e483">2</div>
+                    </div>
+                    <div class="flex-grow-1">
+                      <div class="fw-bold">Harvey Specter</div>
+                      <div class="small text-muted">38 deals · 32 calls/day</div>
+                      <div class="progress progress-sm mt-1">
+                        <div class="progress-bar bg-info sx-493883c8"></div>
+                      </div>
+                    </div>
+                    <div class="text-end">
+                      <div class="fw-extrabold text-success">$112K</div><small class="text-success"><i
+                          class="mdi mdi-trending-up"></i> +8%</small>
+                    </div>
+                  </li>
+                  <li class="d-flex align-items-center gap-3 p-3 border-bottom">
+                    <div class="ny-pos-rel"><img src="assets/images/avatars/avatar-06.jpg" class="avatar-lg">
+                      <div class="sx-12f2d222">3</div>
+                    </div>
+                    <div class="flex-grow-1">
+                      <div class="fw-bold">Robert Wade</div>
+                      <div class="small text-muted">34 deals · 28 calls/day</div>
+                      <div class="progress progress-sm mt-1">
+                        <div class="progress-bar bg-success w-p-77"></div>
+                      </div>
+                    </div>
+                    <div class="text-end">
+                      <div class="fw-extrabold text-success">$98K</div><small class="text-danger"><i
+                          class="mdi mdi-trending-down"></i> -3%</small>
+                    </div>
+                  </li>
+                  <li class="d-flex align-items-center gap-3 p-3 border-bottom">
+                    <img src="assets/images/avatars/avatar-08.jpg" class="avatar-lg">
+                    <div class="flex-grow-1">
+                      <div class="fw-bold">Olivia King</div>
+                      <div class="small text-muted">29 deals · 24 calls/day</div>
+                      <div class="progress progress-sm mt-1">
+                        <div class="progress-bar bg-warning sx-b274ba78"></div>
+                      </div>
+                    </div>
+                    <div class="text-end">
+                      <div class="fw-extrabold">$84K</div><small class="text-success"><i
+                          class="mdi mdi-trending-up"></i> +5%</small>
+                    </div>
+                  </li>
+                  <li class="d-flex align-items-center gap-3 p-3">
+                    <img src="assets/images/avatars/avatar-10.jpg" class="avatar-lg">
+                    <div class="flex-grow-1">
+                      <div class="fw-bold">Patricia Grey</div>
+                      <div class="small text-muted">25 deals · 19 calls/day</div>
+                      <div class="progress progress-sm mt-1">
+                        <div class="progress-bar bg-danger sx-8f7f6c86"></div>
+                      </div>
+                    </div>
+                    <div class="text-end">
+                      <div class="fw-extrabold">$72K</div><small class="text-success"><i
+                          class="mdi mdi-trending-up"></i> +2%</small>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="col-xl-5">
+            <div class="card h-100">
+              <div class="card-header">
+                <h5>Recent Leads</h5><a href="#" class="small text-primary fw-semibold">View all leads</a>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                  <thead>
+                    <tr>
+                      <th>Lead</th>
+                      <th>Company</th>
+                      <th>Value</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <div class="d-flex align-items-center gap-2"><img src="assets/images/avatars/avatar-01.jpg"
+                            class="avatar-sm">
+                          <div>
+                            <div class="fw-bold small">Sarah Connor</div><small
+                              class="text-muted">sarah@skynet.io</small>
+                          </div>
+                        </div>
+                      </td>
+                      <td>Skynet Inc.</td>
+                      <td class="fw-bold">$12,400</td>
+                      <td><span class="badge badge-soft-success">Qualified</span></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <div class="d-flex align-items-center gap-2"><img src="assets/images/avatars/avatar-02.jpg"
+                            class="avatar-sm">
+                          <div>
+                            <div class="fw-bold small">Mike Ross</div><small class="text-muted">mike@pearson.law</small>
+                          </div>
+                        </div>
+                      </td>
+                      <td>Pearson Spectre</td>
+                      <td class="fw-bold">$28,900</td>
+                      <td><span class="badge badge-soft-warning">Negotiation</span></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <div class="d-flex align-items-center gap-2"><img src="assets/images/avatars/avatar-05.jpg"
+                            class="avatar-sm">
+                          <div>
+                            <div class="fw-bold small">Jenny Wilson</div><small
+                              class="text-muted">jenny@wilson.co</small>
+                          </div>
+                        </div>
+                      </td>
+                      <td>Wilson Co.</td>
+                      <td class="fw-bold">$42,000</td>
+                      <td><span class="badge badge-soft-info">Proposal</span></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <div class="d-flex align-items-center gap-2"><img src="assets/images/avatars/avatar-07.jpg"
+                            class="avatar-sm">
+                          <div>
+                            <div class="fw-bold small">Linda Brooks</div><small
+                              class="text-muted">linda@brooks.llc</small>
+                          </div>
+                        </div>
+                      </td>
+                      <td>Brooks LLC</td>
+                      <td class="fw-bold">$18,500</td>
+                      <td><span class="badge badge-soft-primary">New</span></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <div class="d-flex align-items-center gap-2"><img src="assets/images/avatars/avatar-09.jpg"
+                            class="avatar-sm">
+                          <div>
+                            <div class="fw-bold small">Tom Nash</div><small
+                              class="text-muted">tom@nashstudios.io</small>
+                          </div>
+                        </div>
+                      </td>
+                      <td>Nash Studios</td>
+                      <td class="fw-bold">$15,800</td>
+                      <td><span class="badge badge-soft-success">Qualified</span></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <div class="d-flex align-items-center gap-2"><img src="assets/images/avatars/avatar-11.jpg"
+                            class="avatar-sm">
+                          <div>
+                            <div class="fw-bold small">David Allen</div><small
+                              class="text-muted">d.allen@octagon.com</small>
+                          </div>
+                        </div>
+                      </td>
+                      <td>Octagon Co.</td>
+                      <td class="fw-bold">$2,800</td>
+                      <td><span class="badge badge-soft-secondary">Cold</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div class="col-xl-3">
+            <div class="card h-100">
+              <div class="card-header">
+                <h5>Upcoming Activities</h5>
+              </div>
+              <div class="card-body">
+                <div class="timeline">
+                  <div class="timeline-item">
+                    <div class="tl-time">Today · 2:00 PM</div>
+                    <div class="tl-title">Call Skynet Inc.</div>
+                    <div class="tl-text">Enterprise plan pricing discussion</div>
+                  </div>
+                  <div class="timeline-item success">
+                    <div class="tl-time">Today · 4:30 PM</div>
+                    <div class="tl-title">Send Pearson proposal</div>
+                    <div class="tl-text">Final review then ship to Mike</div>
+                  </div>
+                  <div class="timeline-item warning">
+                    <div class="tl-time">Tomorrow · 10 AM</div>
+                    <div class="tl-title">Demo for Brooks LLC</div>
+                    <div class="tl-text">Product walkthrough</div>
+                  </div>
+                  <div class="timeline-item">
+                    <div class="tl-time">Mar 14 · 3 PM</div>
+                    <div class="tl-title">Wilson Co. final terms</div>
+                    <div class="tl-text">Sign-off meeting</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </main>
+
+      <footer class="app-footer">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+          <div>© 2026 <strong class="text-gradient">NLP REF</strong>. Crafted with <i
+              class="mdi mdi-heart text-danger"></i> by NLP REF Studio.</div>
+          <div class="d-flex gap-3"><a href="#" class="text-muted small">About</a><a href="#"
+              class="text-muted small">Support</a><a href="#" class="text-muted small">Privacy</a><a href="#"
+              class="text-muted small">Terms</a></div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <div class="offcanvas offcanvas-end ny-customizer-wide" tabindex="-1" id="nyCustomizer">
+    <div class="offcanvas-header">
+      <div>
+        <h5 class="m-0"><i class="mdi mdi-palette-outline me-2"></i>Theme Customizer</h5>
+        <p class="text-muted small mb-0">Live-preview and persist your settings</p>
+      </div>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body p-0">
+      <div class="cz-section">
+        <h6>Color Mode</h6>
+        <div class="cz-layout-grid">
+          <label class="cz-layout-opt"><input type="radio" name="cz-mode" value="light" class="d-none"><i
+              class="mdi mdi-weather-sunny"></i>Light</label>
+          <label class="cz-layout-opt"><input type="radio" name="cz-mode" value="dark" class="d-none"><i
+              class="mdi mdi-weather-night"></i>Dark</label>
+          <label class="cz-layout-opt cz-span-full"><input type="radio" name="cz-mode" value="system" class="d-none"><i
+              class="mdi mdi-monitor"></i>Follow System</label>
+        </div>
+      </div>
+      <div class="cz-section">
+        <h6>Layout</h6>
+        <div class="cz-layout-grid">
+          <div class="cz-layout-opt" data-layout="vertical"><i class="mdi mdi-view-dashboard"></i>Vertical</div>
+          <div class="cz-layout-opt" data-layout="mini"><i class="mdi mdi-view-compact"></i>Mini</div>
+          <div class="cz-layout-opt" data-layout="horizontal"><i class="mdi mdi-view-sequential"></i>Horizontal</div>
+          <div class="cz-layout-opt" data-layout="boxed"><i class="mdi mdi-view-quilt"></i>Boxed</div>
+        </div>
+      </div>
+      <div class="cz-section">
+        <h6>Primary Color</h6>
+        <div class="cz-swatches">
+          <span class="cz-swatch" data-color="#5b3df0"></span>
+          <span class="cz-swatch" data-color="#0ea5e9"></span>
+          <span class="cz-swatch" data-color="#14b8a6"></span>
+          <span class="cz-swatch" data-color="#22c55e"></span>
+          <span class="cz-swatch" data-color="#f59e0b"></span>
+          <span class="cz-swatch" data-color="#f43f5e"></span>
+          <span class="cz-swatch" data-color="#ec4899"></span>
+          <span class="cz-swatch" data-color="#8b5cf6"></span>
+        </div>
+      </div>
+      <div class="cz-section">
+        <h6>Direction</h6>
+        <div class="cz-layout-grid">
+          <label class="cz-layout-opt"><input type="radio" name="cz-dir" value="ltr" class="d-none"><i
+              class="mdi mdi-format-text-rotation-none"></i>LTR</label>
+          <label class="cz-layout-opt"><input type="radio" name="cz-dir" value="rtl" class="d-none"><i
+              class="mdi mdi-format-text-rotation-angle-up"></i>RTL</label>
+        </div>
+      </div>
+      <div class="p-3">
+        <button class="btn btn-soft-secondary w-100 mb-2" data-cz-reset><i class="mdi mdi-restore me-2"></i>Reset to
+          Default</button>
+        <a href="#" class="btn btn-primary w-100"><i class="mdi mdi-download me-2"></i>Download Theme</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts@3.49.1/dist/apexcharts.min.js"></script>
+
+  <script src="assets/js/pages/dashboard-crm.js"></script>
+</body>
+</html>

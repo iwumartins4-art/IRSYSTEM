@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>eCommerce Dashboard | Nyvora</title>
+
+<link rel="icon" href="assets/images/logo.svg" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link href="./npm/bootstrap%405.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="./npm/%40mdi/font%407.4.47/css/materialdesignicons.min.css" rel="stylesheet">
+<link href="./npm/remixicon%404.2.0/fonts/remixicon.css" rel="stylesheet">
+<link href="assets/css/app.css" rel="stylesheet">
+<link href="./npm/apexcharts%403.49.1/dist/apexcharts.css" rel="stylesheet">
+</head>
+<body>
+<div class="app">
+
+<header class="topbar">
+  <div class="topbar-brandzone"><a href="index.html" class="brand"><span class="brand-mark">N</span><span class="brand-text">Nyvora</span></a></div>
+  <div class="topbar-inner">
+    <div class="topbar-left">
+      <button class="icon-btn" type="button" data-toggle="sidebar" title="Toggle menu" aria-label="Toggle menu">
+        <i class="mdi mdi-menu"></i>
+      </button>
+      <div class="topbar-search d-none d-md-block">
+        <i class="mdi mdi-magnify"></i>
+        <input type="text" placeholder="Search files, pages, members..." aria-label="Search" />
+        <kbd>⌘K</kbd>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <!-- Apps grid -->
+      <div class="dropdown d-none d-lg-block">
+        <button class="icon-btn" type="button" data-bs-toggle="dropdown" title="Apps"><i class="mdi mdi-apps"></i></button>
+        <div class="dropdown-menu dropdown-menu-end dropdown-wide">
+          <div class="d-flex align-items-center justify-content-between px-2 pb-2 mb-1 border-bottom">
+            <h6 class="m-0 fw-bold ny-fs-85">Quick Apps</h6>
+            <a href="#" class="small text-primary fw-semibold">View all</a>
+          </div>
+          <div class="apps-grid">
+            <a href="email.html"><i class="mdi mdi-email-fast text-primary"></i>Email</a>
+            <a href="chat.html"><i class="mdi mdi-chat text-success"></i>Chat</a>
+            <a href="calendar.html"><i class="mdi mdi-calendar-month text-info"></i>Calendar</a>
+            <a href="kanban.html"><i class="mdi mdi-view-column text-warning"></i>Kanban</a>
+            <a href="contacts.html"><i class="mdi mdi-account-multiple text-danger"></i>Contacts</a>
+            <a href="file-manager.html"><i class="mdi mdi-folder-multiple ny-c-orange"></i>Files</a>
+            <a href="invoices.html"><i class="mdi mdi-receipt-text ny-c-cyan"></i>Invoices</a>
+            <a href="notes.html"><i class="mdi mdi-note-multiple ny-c-rose"></i>Notes</a>
+            <a href="todo.html"><i class="mdi mdi-format-list-checks ny-c-violet"></i>To-Do</a>
+          </div>
+        </div>
+      </div>
+      <!-- Language -->
+      <div class="dropdown d-none d-sm-block">
+        <button class="icon-btn" type="button" data-bs-toggle="dropdown" title="Language"><i class="mdi mdi-translate"></i></button>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li><h6 class="dropdown-header">Language</h6></li>
+          <li><a class="dropdown-item" href="#"><span class="me-2">🇺🇸</span>English</a></li>
+          <li><a class="dropdown-item" href="#"><span class="me-2">🇪🇸</span>Spanish</a></li>
+          <li><a class="dropdown-item" href="#"><span class="me-2">🇫🇷</span>French</a></li>
+          <li><a class="dropdown-item" href="#"><span class="me-2">🇩🇪</span>German</a></li>
+          <li><a class="dropdown-item" href="#"><span class="me-2">🇯🇵</span>Japanese</a></li>
+          <li><a class="dropdown-item" href="#"><span class="me-2">🇸🇦</span>Arabic</a></li>
+        </ul>
+      </div>
+      <!-- Dark mode -->
+      <button class="icon-btn" type="button" data-toggle="theme" title="Toggle theme"><i class="mdi mdi-weather-night"></i></button>
+      <!-- Notifications -->
+      <div class="dropdown">
+        <button class="icon-btn" type="button" data-bs-toggle="dropdown" title="Notifications">
+          <i class="mdi mdi-bell-outline"></i><span class="badge-num">5</span>
+        </button>
+        <div class="dropdown-menu dropdown-menu-end dropdown-wide">
+          <div class="d-flex align-items-center justify-content-between px-2 pb-2 mb-1 border-bottom">
+            <h6 class="m-0 fw-bold">Notifications</h6>
+            <span class="badge badge-soft-primary">5 New</span>
+          </div>
+          <div class="notif-list">
+            <a href="#" class="notif-item dropdown-item">
+              <span class="notif-ic bg-primary-soft"><i class="mdi mdi-cart"></i></span>
+              <div class="notif-meta"><div>New order <strong>#NYV-2871</strong> placed</div><small>2 min ago · $1,289</small></div>
+            </a>
+            <a href="#" class="notif-item dropdown-item">
+              <span class="notif-ic bg-success-soft"><i class="mdi mdi-account-plus"></i></span>
+              <div class="notif-meta"><div><strong>Sarah Connor</strong> signed up to Pro</div><small>14 min ago</small></div>
+            </a>
+            <a href="#" class="notif-item dropdown-item">
+              <span class="notif-ic bg-warning-soft"><i class="mdi mdi-alert"></i></span>
+              <div class="notif-meta"><div>Server load is above 80%</div><small>1 hour ago · prod-eu-1</small></div>
+            </a>
+            <a href="#" class="notif-item dropdown-item">
+              <span class="notif-ic bg-info-soft"><i class="mdi mdi-comment-text"></i></span>
+              <div class="notif-meta"><div><strong>Mark</strong> mentioned you in a comment</div><small>3 hours ago</small></div>
+            </a>
+            <a href="#" class="notif-item dropdown-item">
+              <span class="notif-ic bg-danger-soft"><i class="mdi mdi-credit-card-off"></i></span>
+              <div class="notif-meta"><div>Payment failed for invoice <strong>#1183</strong></div><small>Yesterday</small></div>
+            </a>
+          </div>
+          <div class="border-top mt-2 pt-2 text-center">
+            <a href="#" class="small text-primary fw-semibold">View all notifications</a>
+          </div>
+        </div>
+      </div>
+      <!-- Messages -->
+      <div class="dropdown d-none d-sm-block">
+        <button class="icon-btn" type="button" data-bs-toggle="dropdown" title="Messages">
+          <i class="mdi mdi-email-outline"></i><span class="badge-dot"></span>
+        </button>
+        <div class="dropdown-menu dropdown-menu-end dropdown-wide">
+          <div class="d-flex align-items-center justify-content-between px-2 pb-2 mb-1 border-bottom">
+            <h6 class="m-0 fw-bold">Messages</h6>
+            <a href="chat.html" class="small text-primary fw-semibold">Open chat</a>
+          </div>
+          <a href="chat.html" class="notif-item dropdown-item">
+            <img src="assets/images/avatars/avatar-01.jpg" alt="" class="avatar">
+            <div class="notif-meta"><div><strong>Sarah Connor</strong></div><small>Hey, are you free for a quick call?</small></div>
+          </a>
+          <a href="chat.html" class="notif-item dropdown-item">
+            <img src="assets/images/avatars/avatar-02.jpg" alt="" class="avatar">
+            <div class="notif-meta"><div><strong>Mike Ross</strong></div><small>I shared the proposal draft — let me know</small></div>
+          </a>
+          <a href="chat.html" class="notif-item dropdown-item">
+            <img src="assets/images/avatars/avatar-04.jpg" alt="" class="avatar">
+            <div class="notif-meta"><div><strong>Harvey Specter</strong></div><small>Meeting at 4 PM, conference room B.</small></div>
+          </a>
+        </div>
+      </div>
+      <!-- Fullscreen -->
+      <button class="icon-btn d-none d-sm-inline-flex" type="button" data-toggle="fullscreen" title="Fullscreen"><i class="mdi mdi-fullscreen"></i></button>
+      <!-- User -->
+      <div class="dropdown">
+        <button class="icon-btn user-menu-btn" type="button" data-bs-toggle="dropdown">
+          <img src="assets/images/avatars/avatar-03.jpg" alt="user" class="avatar">
+          <span class="user-info"><strong>Alex Morgan</strong><small>Administrator</small></span>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li><h6 class="dropdown-header">Welcome, Alex 👋</h6></li>
+          <li><a class="dropdown-item" href="profile.html"><i class="mdi mdi-account-circle me-2"></i>My Profile</a></li>
+          <li><a class="dropdown-item" href="account-settings.html"><i class="mdi mdi-cog me-2"></i>Account Settings</a></li>
+          <li><a class="dropdown-item" href="pricing.html"><i class="mdi mdi-credit-card-outline me-2"></i>Billing &amp; Plans</a></li>
+          <li><a class="dropdown-item" href="faq.html"><i class="mdi mdi-help-circle me-2"></i>Help Center</a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item" href="lock-screen.html"><i class="mdi mdi-lock me-2"></i>Lock Screen</a></li>
+          <li><a class="dropdown-item text-danger" href="login.html"><i class="mdi mdi-logout me-2"></i>Logout</a></li>
+        </ul>
+      </div>
+      <!-- Customize -->
+      <button class="icon-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#nyCustomizer" title="Customize"><i class="mdi mdi-cog-outline"></i></button>
+    </div>
+  </div>
+</header>
+
+<!-- Horizontal nav (only shown when layout=horizontal) -->
+<nav class="h-nav">
+  <!-- Dashboards -->
+  <div class="dropdown h-nav-dd">
+    <button class="h-nav-item dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+      <i class="mdi mdi-view-dashboard-outline"></i>Dashboards
+    </button>
+    <ul class="dropdown-menu">
+      <li><a class="dropdown-item" href="index.html"><i class="mdi mdi-chart-line"></i>Analytics</a></li>
+      <li><a class="dropdown-item" href="dashboard-ecommerce.html"><i class="mdi mdi-cart"></i>eCommerce</a></li>
+      <li><a class="dropdown-item" href="dashboard-crm.html"><i class="mdi mdi-handshake"></i>CRM</a></li>
+      <li><a class="dropdown-item" href="dashboard-projects.html"><i class="mdi mdi-folder-multiple"></i>Projects</a></li>
+      <li><a class="dropdown-item" href="dashboard-finance.html"><i class="mdi mdi-wallet"></i>Finance</a></li>
+      <li><a class="dropdown-item" href="dashboard-saas.html"><i class="mdi mdi-cloud"></i>SaaS</a></li>
+    </ul>
+  </div>
+
+  <!-- Apps -->
+  <div class="dropdown h-nav-dd">
+    <button class="h-nav-item dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+      <i class="mdi mdi-apps"></i>Apps
+    </button>
+    <ul class="dropdown-menu">
+      <li><h6 class="dropdown-header">Productivity</h6></li>
+      <li><a class="dropdown-item" href="email.html"><i class="mdi mdi-email-outline"></i>Email</a></li>
+      <li><a class="dropdown-item" href="chat.html"><i class="mdi mdi-chat-outline"></i>Chat</a></li>
+      <li><a class="dropdown-item" href="calendar.html"><i class="mdi mdi-calendar-outline"></i>Calendar</a></li>
+      <li><a class="dropdown-item" href="kanban.html"><i class="mdi mdi-view-column-outline"></i>Kanban</a></li>
+      <li><a class="dropdown-item" href="todo.html"><i class="mdi mdi-format-list-checks"></i>To-Do</a></li>
+      <li><a class="dropdown-item" href="contacts.html"><i class="mdi mdi-account-multiple-outline"></i>Contacts</a></li>
+      <li><a class="dropdown-item" href="file-manager.html"><i class="mdi mdi-folder-multiple-outline"></i>File Manager</a></li>
+      <li><a class="dropdown-item" href="notes.html"><i class="mdi mdi-note-multiple-outline"></i>Notes</a></li>
+      <li><hr class="dropdown-divider"></li>
+      <li><h6 class="dropdown-header">Invoices</h6></li>
+      <li><a class="dropdown-item" href="invoices.html"><i class="mdi mdi-receipt-text-outline"></i>Invoice List</a></li>
+      <li><a class="dropdown-item" href="invoice-detail.html"><i class="mdi mdi-receipt"></i>Invoice Detail</a></li>
+      <li><a class="dropdown-item" href="invoice-create.html"><i class="mdi mdi-receipt-text-plus"></i>Create Invoice</a></li>
+    </ul>
+  </div>
+
+  <!-- Pages -->
+  <div class="dropdown h-nav-dd">
+    <button class="h-nav-item dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+      <i class="mdi mdi-file-document-outline"></i>Pages
+    </button>
+    <ul class="dropdown-menu">
+      <li><a class="dropdown-item" href="profile.html"><i class="mdi mdi-account-circle"></i>Profile</a></li>
+      <li><a class="dropdown-item" href="account-settings.html"><i class="mdi mdi-cog"></i>Account Settings</a></li>
+      <li><a class="dropdown-item" href="pricing.html"><i class="mdi mdi-tag-multiple"></i>Pricing</a></li>
+      <li><a class="dropdown-item" href="faq.html"><i class="mdi mdi-help-circle"></i>FAQ</a></li>
+      <li><a class="dropdown-item" href="timeline.html"><i class="mdi mdi-timeline"></i>Timeline</a></li>
+      <li><a class="dropdown-item" href="team.html"><i class="mdi mdi-account-group"></i>Team</a></li>
+      <li><a class="dropdown-item" href="starter.html"><i class="mdi mdi-rocket-launch"></i>Starter</a></li>
+      <li><a class="dropdown-item" href="search.html"><i class="mdi mdi-magnify"></i>Search Results</a></li>
+      <li><a class="dropdown-item" href="gallery.html"><i class="mdi mdi-image-multiple"></i>Gallery</a></li>
+      <li><a class="dropdown-item" href="widgets.html"><i class="mdi mdi-widgets"></i>Widgets</a></li>
+    </ul>
+  </div>
+
+  <!-- Authentication -->
+  <div class="dropdown h-nav-dd">
+    <button class="h-nav-item dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+      <i class="mdi mdi-shield-account-outline"></i>Auth
+    </button>
+    <ul class="dropdown-menu">
+      <li><a class="dropdown-item" href="login.html"><i class="mdi mdi-login"></i>Login</a></li>
+      <li><a class="dropdown-item" href="register.html"><i class="mdi mdi-account-plus"></i>Register</a></li>
+      <li><a class="dropdown-item" href="login-cover.html"><i class="mdi mdi-image"></i>Login Cover</a></li>
+      <li><a class="dropdown-item" href="register-cover.html"><i class="mdi mdi-image-plus"></i>Register Cover</a></li>
+      <li><a class="dropdown-item" href="forgot-password.html"><i class="mdi mdi-lock-question"></i>Forgot Password</a></li>
+      <li><a class="dropdown-item" href="reset-password.html"><i class="mdi mdi-lock-reset"></i>Reset Password</a></li>
+      <li><a class="dropdown-item" href="two-step.html"><i class="mdi mdi-numeric-2-box"></i>2-Step Verify</a></li>
+      <li><a class="dropdown-item" href="lock-screen.html"><i class="mdi mdi-lock"></i>Lock Screen</a></li>
+      <li><a class="dropdown-item" href="logout.html"><i class="mdi mdi-logout"></i>Logout</a></li>
+    </ul>
+  </div>
+
+  <!-- Errors -->
+  <div class="dropdown h-nav-dd">
+    <button class="h-nav-item dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+      <i class="mdi mdi-alert-circle-outline"></i>Errors
+    </button>
+    <ul class="dropdown-menu">
+      <li><a class="dropdown-item" href="error-404.html"><i class="mdi mdi-file-search"></i>404 Not Found</a></li>
+      <li><a class="dropdown-item" href="error-403.html"><i class="mdi mdi-shield-off"></i>403 Forbidden</a></li>
+      <li><a class="dropdown-item" href="error-500.html"><i class="mdi mdi-server-off"></i>500 Server</a></li>
+      <li><a class="dropdown-item" href="error-offline.html"><i class="mdi mdi-wifi-off"></i>Offline</a></li>
+      <li><a class="dropdown-item" href="coming-soon.html"><i class="mdi mdi-clock-outline"></i>Coming Soon</a></li>
+      <li><a class="dropdown-item" href="maintenance.html"><i class="mdi mdi-wrench-clock"></i>Maintenance</a></li>
+    </ul>
+  </div>
+
+  <!-- UI Elements (mega menu) -->
+  <div class="dropdown h-nav-dd position-static">
+    <button class="h-nav-item dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+      <i class="mdi mdi-puzzle-outline"></i>UI Elements
+    </button>
+    <ul class="dropdown-menu h-nav-mega">
+      <li><div class="row g-0">
+        <div class="col-md-4 mega-col">
+          <h6 class="dropdown-header">Basic</h6>
+          <a class="dropdown-item" href="ui-alerts.html"><i class="mdi mdi-bell-alert"></i>Alerts</a>
+          <a class="dropdown-item" href="ui-buttons.html"><i class="mdi mdi-gesture-tap-button"></i>Buttons</a>
+          <a class="dropdown-item" href="ui-badges.html"><i class="mdi mdi-label"></i>Badges</a>
+          <a class="dropdown-item" href="ui-cards.html"><i class="mdi mdi-card"></i>Cards</a>
+          <a class="dropdown-item" href="ui-carousel.html"><i class="mdi mdi-view-carousel"></i>Carousel</a>
+          <a class="dropdown-item" href="ui-accordion.html"><i class="mdi mdi-format-list-group"></i>Accordion</a>
+          <a class="dropdown-item" href="ui-dropdowns.html"><i class="mdi mdi-menu-down"></i>Dropdowns</a>
+          <a class="dropdown-item" href="ui-grid.html"><i class="mdi mdi-grid"></i>Grid</a>
+        </div>
+        <div class="col-md-4 mega-col">
+          <h6 class="dropdown-header">Components</h6>
+          <a class="dropdown-item" href="ui-images.html"><i class="mdi mdi-image"></i>Images</a>
+          <a class="dropdown-item" href="ui-list-group.html"><i class="mdi mdi-format-list-bulleted"></i>List Group</a>
+          <a class="dropdown-item" href="ui-modals.html"><i class="mdi mdi-application-outline"></i>Modals</a>
+          <a class="dropdown-item" href="ui-tabs.html"><i class="mdi mdi-tab"></i>Tabs &amp; Navs</a>
+          <a class="dropdown-item" href="ui-offcanvas.html"><i class="mdi mdi-page-layout-sidebar-right"></i>Offcanvas</a>
+          <a class="dropdown-item" href="ui-pagination.html"><i class="mdi mdi-page-next-outline"></i>Pagination</a>
+          <a class="dropdown-item" href="ui-popovers.html"><i class="mdi mdi-comment-text-outline"></i>Popovers</a>
+          <a class="dropdown-item" href="ui-progress.html"><i class="mdi mdi-progress-clock"></i>Progress</a>
+        </div>
+        <div class="col-md-4 mega-col">
+          <h6 class="dropdown-header">Utility</h6>
+          <a class="dropdown-item" href="ui-spinners.html"><i class="mdi mdi-loading"></i>Spinners</a>
+          <a class="dropdown-item" href="ui-toasts.html"><i class="mdi mdi-message-text-outline"></i>Toasts</a>
+          <a class="dropdown-item" href="ui-tooltips.html"><i class="mdi mdi-tooltip-outline"></i>Tooltips</a>
+          <a class="dropdown-item" href="ui-typography.html"><i class="mdi mdi-format-text"></i>Typography</a>
+          <a class="dropdown-item" href="ui-breadcrumb.html"><i class="mdi mdi-chevron-right"></i>Breadcrumb</a>
+          <a class="dropdown-item" href="ui-placeholders.html"><i class="mdi mdi-skip-next"></i>Placeholders</a>
+        </div>
+      </div></li>
+    </ul>
+  </div>
+
+  <!-- Extended UI -->
+  <div class="dropdown h-nav-dd">
+    <button class="h-nav-item dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+      <i class="mdi mdi-star-outline"></i>Extended
+    </button>
+    <ul class="dropdown-menu">
+      <li><a class="dropdown-item" href="ext-sweetalert.html"><i class="mdi mdi-alert-decagram"></i>Sweet Alerts</a></li>
+      <li><a class="dropdown-item" href="ext-toastr.html"><i class="mdi mdi-message-badge"></i>Toast Notifications</a></li>
+      <li><a class="dropdown-item" href="ext-range-slider.html"><i class="mdi mdi-tune"></i>Range Slider</a></li>
+      <li><a class="dropdown-item" href="ext-ratings.html"><i class="mdi mdi-star"></i>Ratings</a></li>
+      <li><a class="dropdown-item" href="ext-ribbons.html"><i class="mdi mdi-ribbon"></i>Ribbons</a></li>
+      <li><a class="dropdown-item" href="ext-tour.html"><i class="mdi mdi-routes"></i>Tour</a></li>
+      <li><a class="dropdown-item" href="ext-session.html"><i class="mdi mdi-timer-sand"></i>Session Timeout</a></li>
+      <li><a class="dropdown-item" href="ext-widgets.html"><i class="mdi mdi-widgets"></i>Widgets</a></li>
+    </ul>
+  </div>
+
+  <!-- Forms -->
+  <div class="dropdown h-nav-dd">
+    <button class="h-nav-item dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+      <i class="mdi mdi-form-textbox"></i>Forms
+    </button>
+    <ul class="dropdown-menu">
+      <li><a class="dropdown-item" href="form-basic.html"><i class="mdi mdi-form-textbox"></i>Basic Elements</a></li>
+      <li><a class="dropdown-item" href="form-layouts.html"><i class="mdi mdi-form-select"></i>Layouts</a></li>
+      <li><a class="dropdown-item" href="form-validation.html"><i class="mdi mdi-check-decagram"></i>Validation</a></li>
+      <li><a class="dropdown-item" href="form-input-groups.html"><i class="mdi mdi-form-textbox-password"></i>Input Groups</a></li>
+      <li><a class="dropdown-item" href="form-advanced.html"><i class="mdi mdi-tag-text-outline"></i>Advanced</a></li>
+      <li><a class="dropdown-item" href="form-datepicker.html"><i class="mdi mdi-calendar-edit"></i>Date Picker</a></li>
+      <li><a class="dropdown-item" href="form-masks.html"><i class="mdi mdi-format-text-variant"></i>Input Masks</a></li>
+      <li><a class="dropdown-item" href="form-file-upload.html"><i class="mdi mdi-cloud-upload"></i>File Upload</a></li>
+      <li><a class="dropdown-item" href="form-wizard.html"><i class="mdi mdi-progress-wrench"></i>Wizard</a></li>
+      <li><a class="dropdown-item" href="form-editor.html"><i class="mdi mdi-text-box-edit-outline"></i>Rich Editor</a></li>
+      <li><a class="dropdown-item" href="form-repeater.html"><i class="mdi mdi-repeat"></i>Repeater</a></li>
+    </ul>
+  </div>
+
+  <!-- Tables -->
+  <div class="dropdown h-nav-dd">
+    <button class="h-nav-item dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+      <i class="mdi mdi-table"></i>Tables
+    </button>
+    <ul class="dropdown-menu">
+      <li><a class="dropdown-item" href="tables-basic.html"><i class="mdi mdi-table"></i>Basic Tables</a></li>
+      <li><a class="dropdown-item" href="tables-datatable.html"><i class="mdi mdi-table-search"></i>DataTables</a></li>
+      <li><a class="dropdown-item" href="tables-editable.html"><i class="mdi mdi-table-edit"></i>Editable</a></li>
+      <li><a class="dropdown-item" href="tables-responsive.html"><i class="mdi mdi-table-cog"></i>Responsive</a></li>
+    </ul>
+  </div>
+
+  <!-- Charts -->
+  <div class="dropdown h-nav-dd">
+    <button class="h-nav-item dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+      <i class="mdi mdi-chart-line"></i>Charts
+    </button>
+    <ul class="dropdown-menu">
+      <li><a class="dropdown-item" href="charts-apex.html"><i class="mdi mdi-chart-areaspline"></i>ApexCharts</a></li>
+      <li><a class="dropdown-item" href="charts-chartjs.html"><i class="mdi mdi-chart-bar"></i>Chart.js</a></li>
+      <li><a class="dropdown-item" href="charts-echarts.html"><i class="mdi mdi-chart-donut"></i>ECharts</a></li>
+      <li><a class="dropdown-item" href="charts-sparklines.html"><i class="mdi mdi-chart-line-variant"></i>Sparklines</a></li>
+    </ul>
+  </div>
+
+  <!-- Icons -->
+  <div class="dropdown h-nav-dd">
+    <button class="h-nav-item dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+      <i class="mdi mdi-emoticon-happy-outline"></i>Icons
+    </button>
+    <ul class="dropdown-menu">
+      <li><a class="dropdown-item" href="icons-mdi.html"><i class="mdi mdi-material-design"></i>Material Icons</a></li>
+      <li><a class="dropdown-item" href="icons-remix.html"><i class="ri-remixicon-line"></i>Remix Icons</a></li>
+      <li><a class="dropdown-item" href="icons-feather.html"><i class="mdi mdi-feather"></i>Feather Icons</a></li>
+    </ul>
+  </div>
+
+  <!-- Maps -->
+  <div class="dropdown h-nav-dd">
+    <button class="h-nav-item dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+      <i class="mdi mdi-map-outline"></i>Maps
+    </button>
+    <ul class="dropdown-menu dropdown-menu-end">
+      <li><a class="dropdown-item" href="maps-google.html"><i class="mdi mdi-google-maps"></i>Google Maps</a></li>
+      <li><a class="dropdown-item" href="maps-vector.html"><i class="mdi mdi-earth"></i>Vector Maps</a></li>
+      <li><a class="dropdown-item" href="maps-leaflet.html"><i class="mdi mdi-leaf"></i>Leaflet</a></li>
+    </ul>
+  </div>
+</nav>
+
+<aside class="sidebar">
+  <div class="sidebar-header"><a href="index.html" class="brand"><span class="brand-mark">N</span><span class="brand-text">Nyvora</span></a></div>
+  <div class="sidebar-inner">
+    <ul class="menu">
+      <li class="menu-caption">Menu</li>
+      <li>
+        <a href="javascript:;"><i class="mdi mdi-view-dashboard-outline"></i><span class="menu-text">Dashboards</span><span class="menu-badge">6</span><i class="mdi mdi-chevron-right menu-arrow"></i></a>
+        <ul class="submenu">
+          <li><a href="index.html">Analytics</a></li>
+          <li><a href="dashboard-ecommerce.html">eCommerce</a></li>
+          <li><a href="dashboard-crm.html">CRM</a></li>
+          <li><a href="dashboard-projects.html">Projects</a></li>
+          <li><a href="dashboard-finance.html">Finance</a></li>
+          <li><a href="dashboard-saas.html">SaaS</a></li>
+        </ul>
+      </li>
+
+      <li class="menu-caption">Apps</li>
+      <li><a href="email.html"><i class="mdi mdi-email-outline"></i><span class="menu-text">Email</span></a></li>
+      <li><a href="chat.html"><i class="mdi mdi-chat-outline"></i><span class="menu-text">Chat</span><span class="menu-badge bg-success">New</span></a></li>
+      <li><a href="calendar.html"><i class="mdi mdi-calendar-outline"></i><span class="menu-text">Calendar</span></a></li>
+      <li><a href="kanban.html"><i class="mdi mdi-view-column-outline"></i><span class="menu-text">Kanban</span></a></li>
+      <li><a href="todo.html"><i class="mdi mdi-format-list-checks"></i><span class="menu-text">To-Do</span></a></li>
+      <li><a href="contacts.html"><i class="mdi mdi-account-multiple-outline"></i><span class="menu-text">Contacts</span></a></li>
+      <li><a href="file-manager.html"><i class="mdi mdi-folder-multiple-outline"></i><span class="menu-text">File Manager</span></a></li>
+      <li>
+        <a href="javascript:;"><i class="mdi mdi-receipt-text-outline"></i><span class="menu-text">Invoices</span><i class="mdi mdi-chevron-right menu-arrow"></i></a>
+        <ul class="submenu">
+          <li><a href="invoices.html">Invoice List</a></li>
+          <li><a href="invoice-detail.html">Invoice Detail</a></li>
+          <li><a href="invoice-create.html">Create Invoice</a></li>
+        </ul>
+      </li>
+      <li><a href="notes.html"><i class="mdi mdi-note-multiple-outline"></i><span class="menu-text">Notes</span></a></li>
+
+      <li class="menu-caption">Pages</li>
+      <li>
+        <a href="javascript:;"><i class="mdi mdi-file-document-outline"></i><span class="menu-text">Pages</span><i class="mdi mdi-chevron-right menu-arrow"></i></a>
+        <ul class="submenu">
+          <li><a href="profile.html">Profile</a></li>
+          <li><a href="account-settings.html">Account Settings</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="timeline.html">Timeline</a></li>
+          <li><a href="team.html">Team</a></li>
+          <li><a href="starter.html">Starter</a></li>
+          <li><a href="search.html">Search Results</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="widgets.html">Widgets</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="javascript:;"><i class="mdi mdi-shield-account-outline"></i><span class="menu-text">Auth</span><i class="mdi mdi-chevron-right menu-arrow"></i></a>
+        <ul class="submenu">
+          <li><a href="login.html">Login</a></li>
+          <li><a href="register.html">Register</a></li>
+          <li><a href="login-cover.html">Login Cover</a></li>
+          <li><a href="register-cover.html">Register Cover</a></li>
+          <li><a href="forgot-password.html">Forgot Password</a></li>
+          <li><a href="reset-password.html">Reset Password</a></li>
+          <li><a href="two-step.html">2-Step Verify</a></li>
+          <li><a href="lock-screen.html">Lock Screen</a></li>
+          <li><a href="logout.html">Logout</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="javascript:;"><i class="mdi mdi-alert-circle-outline"></i><span class="menu-text">Errors</span><i class="mdi mdi-chevron-right menu-arrow"></i></a>
+        <ul class="submenu">
+          <li><a href="error-404.html">404 Not Found</a></li>
+          <li><a href="error-403.html">403 Forbidden</a></li>
+          <li><a href="error-500.html">500 Server</a></li>
+          <li><a href="error-offline.html">Offline</a></li>
+          <li><a href="coming-soon.html">Coming Soon</a></li>
+          <li><a href="maintenance.html">Maintenance</a></li>
+        </ul>
+      </li>
+
+      <li class="menu-caption">Components</li>
+      <li>
+        <a href="javascript:;"><i class="mdi mdi-puzzle-outline"></i><span class="menu-text">UI Elements</span><i class="mdi mdi-chevron-right menu-arrow"></i></a>
+        <ul class="submenu">
+          <li><a href="ui-alerts.html">Alerts</a></li>
+          <li><a href="ui-buttons.html">Buttons</a></li>
+          <li><a href="ui-badges.html">Badges</a></li>
+          <li><a href="ui-cards.html">Cards</a></li>
+          <li><a href="ui-carousel.html">Carousel</a></li>
+          <li><a href="ui-accordion.html">Accordion</a></li>
+          <li><a href="ui-dropdowns.html">Dropdowns</a></li>
+          <li><a href="ui-grid.html">Grid</a></li>
+          <li><a href="ui-images.html">Images</a></li>
+          <li><a href="ui-list-group.html">List Group</a></li>
+          <li><a href="ui-modals.html">Modals</a></li>
+          <li><a href="ui-tabs.html">Tabs &amp; Navs</a></li>
+          <li><a href="ui-offcanvas.html">Offcanvas</a></li>
+          <li><a href="ui-pagination.html">Pagination</a></li>
+          <li><a href="ui-popovers.html">Popovers</a></li>
+          <li><a href="ui-progress.html">Progress</a></li>
+          <li><a href="ui-spinners.html">Spinners</a></li>
+          <li><a href="ui-toasts.html">Toasts</a></li>
+          <li><a href="ui-tooltips.html">Tooltips</a></li>
+          <li><a href="ui-typography.html">Typography</a></li>
+          <li><a href="ui-breadcrumb.html">Breadcrumb</a></li>
+          <li><a href="ui-placeholders.html">Placeholders</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="javascript:;"><i class="mdi mdi-star-outline"></i><span class="menu-text">Extended UI</span><i class="mdi mdi-chevron-right menu-arrow"></i></a>
+        <ul class="submenu">
+          <li><a href="ext-sweetalert.html">Sweet Alerts</a></li>
+          <li><a href="ext-toastr.html">Toast Notifications</a></li>
+          <li><a href="ext-range-slider.html">Range Slider</a></li>
+          <li><a href="ext-ratings.html">Ratings</a></li>
+          <li><a href="ext-ribbons.html">Ribbons</a></li>
+          <li><a href="ext-tour.html">Tour</a></li>
+          <li><a href="ext-session.html">Session Timeout</a></li>
+          <li><a href="ext-widgets.html">Widgets</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="javascript:;"><i class="mdi mdi-form-textbox"></i><span class="menu-text">Forms</span><i class="mdi mdi-chevron-right menu-arrow"></i></a>
+        <ul class="submenu">
+          <li><a href="form-basic.html">Basic Elements</a></li>
+          <li><a href="form-layouts.html">Form Layouts</a></li>
+          <li><a href="form-validation.html">Validation</a></li>
+          <li><a href="form-input-groups.html">Input Groups</a></li>
+          <li><a href="form-advanced.html">Advanced</a></li>
+          <li><a href="form-datepicker.html">Date Picker</a></li>
+          <li><a href="form-masks.html">Input Masks</a></li>
+          <li><a href="form-file-upload.html">File Upload</a></li>
+          <li><a href="form-wizard.html">Wizard</a></li>
+          <li><a href="form-editor.html">Editor</a></li>
+          <li><a href="form-repeater.html">Repeater</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="javascript:;"><i class="mdi mdi-table"></i><span class="menu-text">Tables</span><i class="mdi mdi-chevron-right menu-arrow"></i></a>
+        <ul class="submenu">
+          <li><a href="tables-basic.html">Basic Tables</a></li>
+          <li><a href="tables-datatable.html">DataTables</a></li>
+          <li><a href="tables-editable.html">Editable</a></li>
+          <li><a href="tables-responsive.html">Responsive</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="javascript:;"><i class="mdi mdi-chart-line"></i><span class="menu-text">Charts</span><i class="mdi mdi-chevron-right menu-arrow"></i></a>
+        <ul class="submenu">
+          <li><a href="charts-apex.html">ApexCharts</a></li>
+          <li><a href="charts-chartjs.html">Chart.js</a></li>
+          <li><a href="charts-echarts.html">ECharts</a></li>
+          <li><a href="charts-sparklines.html">Sparklines</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="javascript:;"><i class="mdi mdi-emoticon-happy-outline"></i><span class="menu-text">Icons</span><i class="mdi mdi-chevron-right menu-arrow"></i></a>
+        <ul class="submenu">
+          <li><a href="icons-mdi.html">Material Icons</a></li>
+          <li><a href="icons-remix.html">Remix Icons</a></li>
+          <li><a href="icons-feather.html">Feather Icons</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="javascript:;"><i class="mdi mdi-map-outline"></i><span class="menu-text">Maps</span><i class="mdi mdi-chevron-right menu-arrow"></i></a>
+        <ul class="submenu">
+          <li><a href="maps-google.html">Google Maps</a></li>
+          <li><a href="maps-vector.html">Vector Maps</a></li>
+          <li><a href="maps-leaflet.html">Leaflet</a></li>
+        </ul>
+      </li>
+
+      <li class="menu-caption">Resources</li>
+      <li><a href="javascript:;"><i class="mdi mdi-book-open-page-variant-outline"></i><span class="menu-text">Documentation</span></a></li>
+      <li><a href="javascript:;"><i class="mdi mdi-lifebuoy"></i><span class="menu-text">Support</span></a></li>
+    </ul>
+
+    <div class="sidebar-promo">
+      <h6>Upgrade to Pro</h6>
+      <p>Unlock advanced widgets, premium dashboards &amp; priority support.</p>
+      <a href="pricing.html" class="btn btn-sm btn-light fw-bold">Upgrade Now</a>
+    </div>
+  </div>
+</aside>
+<div class="backdrop"></div>
+<div class="content">
+<main class="page">
+<div class="page-head">
+  <div>
+    <h1>Store Overview</h1>
+    <p class="lead-sub">Sales, orders, products and customer activity at a glance.</p>
+  </div>
+  <nav><ol class="breadcrumb"><li class="breadcrumb-item"><a href="index.html">Nyvora</a></li><li class="breadcrumb-item"><a href="#">Dashboards</a></li><li class="breadcrumb-item active">eCommerce</li></ol></nav>
+</div>
+
+<!-- Hero revenue band - full width gradient -->
+<div class="card card-solid mb-3 sx-535417fd">
+  <div class="card-body sx-b3875ea3">
+    <div class="row g-3 align-items-center">
+      <div class="col-md-4">
+        <div class="hero-label">Total Revenue · March</div>
+        <div class="sx-77757af2">$84,712.<span class="sx-a3862bf6">42</span></div>
+        <div class="small mt-1"><span class="badge sx-348053af">↑ 14.2%</span> from $74,178 in February</div>
+      </div>
+      <div class="col-md-8">
+        <div class="row g-3">
+          <div class="col-sm-3 col-6"><div class="hero-label">Orders</div><div class="fw-extrabold ny-fs-14">1,847</div><div class="small ny-op-85">↑ 9.4%</div></div>
+          <div class="col-sm-3 col-6"><div class="hero-label">Customers</div><div class="fw-extrabold ny-fs-14">12,580</div><div class="small ny-op-85">↑ 6.8%</div></div>
+          <div class="col-sm-3 col-6"><div class="hero-label">Avg. Order</div><div class="fw-extrabold ny-fs-14">$45.86</div><div class="small ny-op-85">↑ 2.1%</div></div>
+          <div class="col-sm-3 col-6"><div class="hero-label">Refunds</div><div class="fw-extrabold ny-fs-14">$1,238</div><div class="small ny-op-85">↓ 2.1%</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ROW: 3 unique themed cards -->
+<div class="row g-3 mb-3">
+
+  <!-- Card 1 — LIVE SALES PULSE -->
+  <div class="col-lg-4">
+    <div class="card h-100 ny-overflow-hidden">
+      <div class="ny-blob-tr-140"></div>
+      <div class="card-body ny-pos-rel">
+        <div class="d-flex justify-content-between align-items-start mb-3">
+          <div>
+            <div class="d-inline-flex align-items-center gap-2 px-2 py-1 rounded-pill mb-2 ny-badge-rose-12">
+              <span class="ny-dot-pulse-rose"></span>
+              <span class="text-danger">LIVE</span>
+            </div>
+            <h5 class="mb-0">Sales Pulse</h5>
+            <p class="small-sub mb-0">Updated every 5 seconds</p>
+          </div>
+          <div class="text-end">
+            <div class="fw-extrabold text-gradient ny-fs-16-lh">42</div>
+            <div class="small text-muted">today</div>
+          </div>
+        </div>
+        <ul class="list-unstyled mb-0">
+          <li class="d-flex gap-3 align-items-center py-2 border-bottom">
+            <img src="assets/images/avatars/avatar-03.jpg" class="avatar-sm">
+            <div class="flex-grow-1">
+              <div class="fw-bold small">Smart Watch Pro <span class="badge badge-soft-success ms-1 ny-fs-60">NEW</span></div>
+              <div class="small text-muted"><i class="mdi mdi-map-marker text-primary"></i> Berlin, DE · just now</div>
+            </div>
+            <div class="text-end"><div class="fw-bold text-success small">+$289</div></div>
+          </li>
+          <li class="d-flex gap-3 align-items-center py-2 border-bottom">
+            <img src="assets/images/avatars/avatar-01.jpg" class="avatar-sm">
+            <div class="flex-grow-1">
+              <div class="fw-bold small">Wireless Headphones</div>
+              <div class="small text-muted"><i class="mdi mdi-map-marker text-primary"></i> Austin, US · 2m ago</div>
+            </div>
+            <div class="text-end"><div class="fw-bold text-success small">+$129</div></div>
+          </li>
+          <li class="d-flex gap-3 align-items-center pt-2">
+            <img src="assets/images/avatars/avatar-02.jpg" class="avatar-sm">
+            <div class="flex-grow-1">
+              <div class="fw-bold small">UltraBook 15"</div>
+              <div class="small text-muted"><i class="mdi mdi-map-marker text-primary"></i> Tokyo, JP · 5m ago</div>
+            </div>
+            <div class="text-end"><div class="fw-bold text-success small">+$1,549</div></div>
+          </li>
+        </ul>
+      </div>
+      <div class="card-footer d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center gap-2 small text-muted">
+          <i class="mdi mdi-trending-up text-success"></i> <strong class="text-success">+38%</strong> vs avg hour
+        </div>
+        <a href="#" class="small text-primary fw-bold">All orders <i class="mdi mdi-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 2 — INVENTORY HEALTH -->
+  <div class="col-lg-4">
+    <div class="card h-100 ny-overflow-hidden">
+      <div class="ny-strip-amber-rose"></div>
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-start mb-3">
+          <div>
+            <div class="d-inline-flex align-items-center gap-2 px-2 py-1 rounded-pill mb-2 sx-4df214d1">
+              <i class="mdi mdi-alert text-warning"></i>
+              <span class="text-warning">STOCK ALERT</span>
+            </div>
+            <h5 class="mb-0">Inventory Health</h5>
+            <p class="small-sub mb-0">5 items need attention</p>
+          </div>
+          <div class="sx-c0bc45ea">
+            <div class="ny-circle-50">
+              <strong class="ny-fs-90">35%</strong>
+              <small class="text-muted ny-fs-55">healthy</small>
+            </div>
+          </div>
+        </div>
+        <div class="d-flex gap-2 mb-3">
+          <img src="assets/images/gallery/gallery-01.jpg" class="ny-img-44">
+          <div class="flex-grow-1">
+            <div class="d-flex justify-content-between"><span class="fw-bold small">Smart Watch Pro</span><span class="badge badge-soft-danger ny-fs-60">12 LEFT</span></div>
+            <div class="progress progress-sm mt-1"><div class="progress-bar bg-danger w-p-8"></div></div>
+          </div>
+        </div>
+        <div class="d-flex gap-2 mb-3">
+          <img src="assets/images/gallery/gallery-02.jpg" class="ny-img-44">
+          <div class="flex-grow-1">
+            <div class="d-flex justify-content-between"><span class="fw-bold small">Headphones X90</span><span class="badge badge-soft-warning ny-fs-60">28 LEFT</span></div>
+            <div class="progress progress-sm mt-1"><div class="progress-bar bg-warning w-p-18"></div></div>
+          </div>
+        </div>
+        <div class="d-flex gap-2">
+          <img src="assets/images/gallery/gallery-03.jpg" class="ny-img-44">
+          <div class="flex-grow-1">
+            <div class="d-flex justify-content-between"><span class="fw-bold small">DSLR Camera</span><span class="badge badge-soft-danger ny-fs-60">3 LEFT</span></div>
+            <div class="progress progress-sm mt-1"><div class="progress-bar bg-danger w-p-2"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="card-footer d-flex justify-content-between gap-2">
+        <button class="btn btn-soft-warning btn-sm flex-grow-1"><i class="mdi mdi-truck-fast me-1"></i>Restock all</button>
+        <a href="#" class="btn btn-icon btn-sm btn-soft-secondary"><i class="mdi mdi-dots-vertical"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 3 — VIP CUSTOMER SPOTLIGHT -->
+  <div class="col-lg-4">
+    <div class="card h-100 sx-11000bf8">
+      <div class="ny-blob-tl-180"></div>
+      <div class="ny-blob-br-200"></div>
+      <div class="card-body ny-pos-rel">
+        <div class="d-inline-flex align-items-center gap-2 px-2 py-1 rounded-pill mb-3 sx-e91565fd">
+          <i class="mdi mdi-crown ny-c-amber"></i>
+          <span class="text-white">VIP CUSTOMER · MARCH</span>
+        </div>
+        <div class="d-flex align-items-center gap-3 mb-3">
+          <div class="ny-pos-rel">
+            <img src="assets/images/avatars/avatar-02.jpg" class="avatar-lg ny-border-glass-3">
+            <span class="sx-8ba8fd03">★</span>
+          </div>
+          <div>
+            <h5 class="text-white mb-0">Jenny Wilson</h5>
+            <div class="small ny-op-85">Gold tier · 24 orders</div>
+          </div>
+        </div>
+        <div class="row g-2 text-center mb-3">
+          <div class="col-4"><div class="ny-tile-glass"><div class="fw-extrabold ny-fs-115">$8.4K</div><div class="small ny-op-8-fs-65">SPENT</div></div></div>
+          <div class="col-4"><div class="ny-tile-glass"><div class="fw-extrabold ny-fs-115">24</div><div class="small ny-op-8-fs-65">ORDERS</div></div></div>
+          <div class="col-4"><div class="ny-tile-glass"><div class="fw-extrabold ny-fs-115">8.9</div><div class="small ny-op-8-fs-65">NPS</div></div></div>
+        </div>
+        <div class="d-flex gap-2">
+          <button class="btn btn-light btn-sm flex-grow-1 sx-83e4487b"><i class="mdi mdi-gift-outline me-1"></i>Send thanks</button>
+          <button class="btn btn-icon btn-sm sx-9de67268"><i class="mdi mdi-message-outline"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ROW 1: Sales vs target + Channel split -->
+<div class="row g-3 mb-3">
+  <div class="col-xl-8">
+    <div class="card h-100">
+      <div class="card-header"><div><h5>Sales vs Target</h5><p class="small-sub">Monthly performance against quarterly goal</p></div><div><span class="badge badge-soft-primary me-1">Goal: $90K</span><span class="badge badge-soft-success">94% achieved</span></div></div>
+      <div class="card-body"><div id="ecChartSales" class="ny-min-h-340"></div></div>
+    </div>
+  </div>
+  <div class="col-xl-4">
+    <div class="card h-100">
+      <div class="card-header"><h5>Sales Channels</h5></div>
+      <div class="card-body">
+        <div class="text-center mb-3"><div id="ecChartChannels" class="ny-h-200"></div></div>
+        <ul class="activity-list">
+          <li><span class="a-ic bg-primary-soft"><i class="mdi mdi-web"></i></span><div class="a-meta flex-grow-1"><div class="d-flex justify-content-between"><strong>Online Store</strong><span>$48,210</span></div><small>56.9% · 1,124 orders</small></div></li>
+          <li><span class="a-ic bg-info-soft"><i class="mdi mdi-storefront"></i></span><div class="a-meta flex-grow-1"><div class="d-flex justify-content-between"><strong>Retail Store</strong><span>$21,890</span></div><small>25.8% · 384 orders</small></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ROW 2: Orders table + Best sellers -->
+<div class="row g-3 mb-3">
+  <div class="col-xl-8">
+    <div class="card h-100">
+      <div class="card-header"><div><h5>Recent Orders</h5><p class="small-sub">Last 24 hours · 47 orders processed</p></div>
+        <div class="d-flex gap-2">
+          <select class="form-select form-select-sm ny-w-auto"><option>All Status</option><option>Delivered</option><option>Shipped</option><option>Pending</option></select>
+          <a href="#" class="btn btn-sm btn-soft-primary">View all</a>
+        </div>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-hover mb-0">
+          <thead><tr><th>Order</th><th>Customer</th><th>Product</th><th>Total</th><th>Status</th><th>Date</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><a href="#" class="fw-bold text-primary">#NYV-2871</a></td><td><div class="d-flex align-items-center gap-2"><img src="assets/images/avatars/avatar-01.jpg" class="avatar-sm"><div><div class="fw-semibold small">Sarah Connor</div><small class="text-muted">sarah@skynet.io</small></div></div></td><td>Smart Watch Pro <span class="text-muted small">×1</span></td><td class="fw-bold">$289.00</td><td><span class="badge badge-soft-success"><i class="mdi mdi-check-circle me-1"></i>Delivered</span></td><td class="small text-muted">2 min ago</td><td><button class="btn btn-icon btn-sm btn-soft-secondary"><i class="mdi mdi-eye"></i></button></td></tr>
+            <tr><td><a href="#" class="fw-bold text-primary">#NYV-2870</a></td><td><div class="d-flex align-items-center gap-2"><img src="assets/images/avatars/avatar-02.jpg" class="avatar-sm"><div><div class="fw-semibold small">Mike Ross</div><small class="text-muted">mike@pearson.law</small></div></div></td><td>Wireless Headphones <span class="text-muted small">×2</span></td><td class="fw-bold">$258.00</td><td><span class="badge badge-soft-warning"><i class="mdi mdi-clock-outline me-1"></i>Pending</span></td><td class="small text-muted">18 min ago</td><td><button class="btn btn-icon btn-sm btn-soft-secondary"><i class="mdi mdi-eye"></i></button></td></tr>
+            <tr><td><a href="#" class="fw-bold text-primary">#NYV-2869</a></td><td><div class="d-flex align-items-center gap-2"><img src="assets/images/avatars/avatar-04.jpg" class="avatar-sm"><div><div class="fw-semibold small">Harvey Specter</div><small class="text-muted">harvey@spectre.co</small></div></div></td><td>Laptop UltraBook 15"</td><td class="fw-bold">$1,549.00</td><td><span class="badge badge-soft-info"><i class="mdi mdi-truck me-1"></i>Shipped</span></td><td class="small text-muted">1 hour ago</td><td><button class="btn btn-icon btn-sm btn-soft-secondary"><i class="mdi mdi-eye"></i></button></td></tr>
+            <tr><td><a href="#" class="fw-bold text-primary">#NYV-2868</a></td><td><div class="d-flex align-items-center gap-2"><img src="assets/images/avatars/avatar-05.jpg" class="avatar-sm"><div><div class="fw-semibold small">Jenny Wilson</div><small class="text-muted">jenny@wilson.co</small></div></div></td><td>DSLR Camera Mk IV</td><td class="fw-bold">$899.00</td><td><span class="badge badge-soft-danger"><i class="mdi mdi-close-circle me-1"></i>Cancelled</span></td><td class="small text-muted">2 hours ago</td><td><button class="btn btn-icon btn-sm btn-soft-secondary"><i class="mdi mdi-eye"></i></button></td></tr>
+            <tr><td><a href="#" class="fw-bold text-primary">#NYV-2867</a></td><td><div class="d-flex align-items-center gap-2"><img src="assets/images/avatars/avatar-06.jpg" class="avatar-sm"><div><div class="fw-semibold small">Robert Wade</div><small class="text-muted">rwade@gmail.com</small></div></div></td><td>iPhone 15 Pro Max</td><td class="fw-bold">$1,099.00</td><td><span class="badge badge-soft-success"><i class="mdi mdi-check-circle me-1"></i>Delivered</span></td><td class="small text-muted">3 hours ago</td><td><button class="btn btn-icon btn-sm btn-soft-secondary"><i class="mdi mdi-eye"></i></button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="col-xl-4">
+    <div class="card h-100">
+      <div class="card-header"><h5>Best Sellers</h5><span class="badge badge-soft-primary">Top 5</span></div>
+      <div class="card-body p-0">
+        <ul class="list-unstyled mb-0">
+          <li class="d-flex align-items-center gap-3 p-3 border-bottom">
+            <img src="assets/images/gallery/gallery-01.jpg" class="ny-tile-52" alt="">
+            <div class="flex-grow-1"><div class="fw-bold small">Smart Watch Pro</div><div class="small text-muted">$289.00 · Electronics</div><div class="progress progress-sm mt-1"><div class="progress-bar w-p-92"></div></div></div>
+            <div class="text-end"><div class="fw-extrabold">1,248</div><small class="text-success"><i class="mdi mdi-arrow-up"></i>14%</small></div>
+          </li>
+          <li class="d-flex align-items-center gap-3 p-3 border-bottom">
+            <img src="assets/images/gallery/gallery-02.jpg" class="ny-tile-52" alt="">
+            <div class="flex-grow-1"><div class="fw-bold small">Wireless Headphones</div><div class="small text-muted">$129.00 · Audio</div><div class="progress progress-sm mt-1"><div class="progress-bar bg-info w-p-78"></div></div></div>
+            <div class="text-end"><div class="fw-extrabold">982</div><small class="text-success"><i class="mdi mdi-arrow-up"></i>8%</small></div>
+          </li>
+          <li class="d-flex align-items-center gap-3 p-3 border-bottom">
+            <img src="assets/images/gallery/gallery-04.jpg" class="ny-tile-52" alt="">
+            <div class="flex-grow-1"><div class="fw-bold small">Laptop UltraBook</div><div class="small text-muted">$1,549.00 · Computers</div><div class="progress progress-sm mt-1"><div class="progress-bar bg-success w-p-55"></div></div></div>
+            <div class="text-end"><div class="fw-extrabold">412</div><small class="text-danger"><i class="mdi mdi-arrow-down"></i>3%</small></div>
+          </li>
+          <li class="d-flex align-items-center gap-3 p-3 border-bottom">
+            <img src="assets/images/gallery/gallery-03.jpg" class="ny-tile-52" alt="">
+            <div class="flex-grow-1"><div class="fw-bold small">DSLR Camera</div><div class="small text-muted">$899.00 · Photo</div><div class="progress progress-sm mt-1"><div class="progress-bar bg-warning w-p-42"></div></div></div>
+            <div class="text-end"><div class="fw-extrabold">328</div><small class="text-success"><i class="mdi mdi-arrow-up"></i>22%</small></div>
+          </li>
+          <li class="d-flex align-items-center gap-3 p-3">
+            <img src="assets/images/gallery/gallery-05.jpg" class="ny-tile-52" alt="">
+            <div class="flex-grow-1"><div class="fw-bold small">iPhone 15 Pro Max</div><div class="small text-muted">$1,099.00 · Mobile</div><div class="progress progress-sm mt-1"><div class="progress-bar bg-danger w-p-35"></div></div></div>
+            <div class="text-end"><div class="fw-extrabold">298</div><small class="text-success"><i class="mdi mdi-arrow-up"></i>11%</small></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ROW 3: Revenue by category + Top countries + Stock alerts -->
+<div class="row g-3 mb-3">
+  <div class="col-xl-5">
+    <div class="card h-100">
+      <div class="card-header"><h5>Revenue by Category</h5></div>
+      <div class="card-body"><div id="ecChartCategory" class="ny-min-h-300"></div></div>
+    </div>
+  </div>
+  <div class="col-xl-4">
+    <div class="card h-100">
+      <div class="card-header"><h5>Sales by Region</h5></div>
+      <div class="card-body">
+        <ul class="activity-list">
+          <li><div class="ny-tile-42">🌎</div><div class="a-meta flex-grow-1"><div class="d-flex justify-content-between"><strong>North America</strong><span class="fw-bold">$32,840</span></div><div class="progress progress-sm mt-1"><div class="progress-bar w-p-78"></div></div></div></li>
+          <li><div class="ny-tile-42">🌍</div><div class="a-meta flex-grow-1"><div class="d-flex justify-content-between"><strong>Europe</strong><span class="fw-bold">$24,120</span></div><div class="progress progress-sm mt-1"><div class="progress-bar bg-info w-p-58"></div></div></div></li>
+          <li><div class="ny-tile-42">🌏</div><div class="a-meta flex-grow-1"><div class="d-flex justify-content-between"><strong>Asia Pacific</strong><span class="fw-bold">$18,540</span></div><div class="progress progress-sm mt-1"><div class="progress-bar bg-success sx-41dd0882"></div></div></div></li>
+          <li><div class="ny-tile-42">🌎</div><div class="a-meta flex-grow-1"><div class="d-flex justify-content-between"><strong>Latin America</strong><span class="fw-bold">$5,890</span></div><div class="progress progress-sm mt-1"><div class="progress-bar bg-warning w-p-14"></div></div></div></li>
+          <li><div class="ny-tile-42">🌍</div><div class="a-meta flex-grow-1"><div class="d-flex justify-content-between"><strong>Middle East &amp; Africa</strong><span class="fw-bold">$3,322</span></div><div class="progress progress-sm mt-1"><div class="progress-bar bg-danger w-p-8"></div></div></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="col-xl-3">
+    <div class="card h-100">
+      <div class="card-header"><h5>Stock Alerts</h5><span class="badge badge-soft-danger">5 low</span></div>
+      <div class="card-body p-0">
+        <div class="p-3 border-bottom"><div class="d-flex justify-content-between"><span class="fw-bold small">Smart Watch Pro</span><span class="badge badge-soft-danger">12 left</span></div><div class="progress progress-sm mt-1"><div class="progress-bar bg-danger w-p-8"></div></div></div>
+        <div class="p-3 border-bottom"><div class="d-flex justify-content-between"><span class="fw-bold small">Headphones X90</span><span class="badge badge-soft-warning">28 left</span></div><div class="progress progress-sm mt-1"><div class="progress-bar bg-warning w-p-18"></div></div></div>
+        <div class="p-3 border-bottom"><div class="d-flex justify-content-between"><span class="fw-bold small">Camera Lens 50mm</span><span class="badge badge-soft-warning">34 left</span></div><div class="progress progress-sm mt-1"><div class="progress-bar bg-warning w-p-22"></div></div></div>
+        <div class="p-3 border-bottom"><div class="d-flex justify-content-between"><span class="fw-bold small">Mouse Wireless</span><span class="badge badge-soft-danger">8 left</span></div><div class="progress progress-sm mt-1"><div class="progress-bar bg-danger sx-0aad7a66"></div></div></div>
+        <div class="p-3"><div class="d-flex justify-content-between"><span class="fw-bold small">USB-C Charger</span><span class="badge badge-soft-danger">3 left</span></div><div class="progress progress-sm mt-1"><div class="progress-bar bg-danger w-p-2"></div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<footer class="app-footer">
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+    <div>© 2026 <strong class="text-gradient">Nyvora</strong>. Crafted with <i class="mdi mdi-heart text-danger"></i> by Nyvora Studio.</div>
+    <div class="d-flex gap-3"><a href="#" class="text-muted small">About</a><a href="#" class="text-muted small">Support</a><a href="#" class="text-muted small">Privacy</a><a href="#" class="text-muted small">Terms</a></div>
+  </div>
+</footer>
+</div>
+</div>
+
+<div class="offcanvas offcanvas-end ny-customizer-wide" tabindex="-1" id="nyCustomizer">
+  <div class="offcanvas-header">
+    <div>
+      <h5 class="m-0"><i class="mdi mdi-palette-outline me-2"></i>Theme Customizer</h5>
+      <p class="text-muted small mb-0">Live-preview and persist your settings</p>
+    </div>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body p-0">
+    <div class="cz-section">
+      <h6>Color Mode</h6>
+      <div class="cz-layout-grid">
+        <label class="cz-layout-opt"><input type="radio" name="cz-mode" value="light" class="d-none"><i class="mdi mdi-weather-sunny"></i>Light</label>
+        <label class="cz-layout-opt"><input type="radio" name="cz-mode" value="dark" class="d-none"><i class="mdi mdi-weather-night"></i>Dark</label>
+        <label class="cz-layout-opt cz-span-full"><input type="radio" name="cz-mode" value="system" class="d-none"><i class="mdi mdi-monitor"></i>Follow System</label>
+      </div>
+    </div>
+    <div class="cz-section">
+      <h6>Layout</h6>
+      <div class="cz-layout-grid">
+        <div class="cz-layout-opt" data-layout="vertical"><i class="mdi mdi-view-dashboard"></i>Vertical</div>
+        <div class="cz-layout-opt" data-layout="mini"><i class="mdi mdi-view-compact"></i>Mini</div>
+        <div class="cz-layout-opt" data-layout="horizontal"><i class="mdi mdi-view-sequential"></i>Horizontal</div>
+        <div class="cz-layout-opt" data-layout="boxed"><i class="mdi mdi-view-quilt"></i>Boxed</div>
+      </div>
+    </div>
+    <div class="cz-section">
+      <h6>Primary Color</h6>
+      <div class="cz-swatches">
+        <span class="cz-swatch" data-color="#5b3df0"></span>
+        <span class="cz-swatch" data-color="#0ea5e9"></span>
+        <span class="cz-swatch" data-color="#14b8a6"></span>
+        <span class="cz-swatch" data-color="#22c55e"></span>
+        <span class="cz-swatch" data-color="#f59e0b"></span>
+        <span class="cz-swatch" data-color="#f43f5e"></span>
+        <span class="cz-swatch" data-color="#ec4899"></span>
+        <span class="cz-swatch" data-color="#8b5cf6"></span>
+      </div>
+    </div>
+    <div class="cz-section">
+      <h6>Direction</h6>
+      <div class="cz-layout-grid">
+        <label class="cz-layout-opt"><input type="radio" name="cz-dir" value="ltr" class="d-none"><i class="mdi mdi-format-text-rotation-none"></i>LTR</label>
+        <label class="cz-layout-opt"><input type="radio" name="cz-dir" value="rtl" class="d-none"><i class="mdi mdi-format-text-rotation-angle-up"></i>RTL</label>
+      </div>
+    </div>
+    <div class="p-3">
+      <button class="btn btn-soft-secondary w-100 mb-2" data-cz-reset><i class="mdi mdi-restore me-2"></i>Reset to Default</button>
+      <a href="#" class="btn btn-primary w-100"><i class="mdi mdi-download me-2"></i>Download Theme</a>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts@3.49.1/dist/apexcharts.min.js"></script>
+
+<script src="assets/js/pages/dashboard-ecommerce.js"></script>
+</body>
+<!-- Mirrored from demo.mycreativetemplates.com/nyvora/html/dashboard-ecommerce.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 22 Jul 2026 23:01:03 GMT -->
+</html>

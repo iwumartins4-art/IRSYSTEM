@@ -1,0 +1,244 @@
+{% extends 'base.html' %}
+
+{% block title %}Home | NLC Referencing System{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-pill">
+            <span class="pulse-dot"></span>
+            <span>Employment reference service</span>
+        </div>
+        <h1>Employment references, <span class="hero-highlight">made clearer.</span></h1>
+        <p>Record employment history, prepare factual references from appraisal records, and let employers check a reference against the registry.</p>
+
+        <div class="hero-cta-group">
+            <a href="/hr-portal" class="btn btn-primary"><i class="fa-solid fa-building-user"></i> HR Admin Portal</a>
+            <a href="/verifier-portal" class="btn btn-success"><i class="fa-solid fa-qrcode"></i> Verify Reference
+                ID</a>
+            <a href="/login" class="btn btn-secondary"><i class="fa-solid fa-right-to-bracket"></i> Candidate Portal
+                Login</a>
+        </div>
+    </div>
+
+    <div class="hero-visual">
+        <div class="hero-card-preview">
+            <div class="preview-header">
+                <span class="preview-title"><i class="fa-solid fa-file-lines"
+                        style="color: var(--primary-light);"></i> A reference record</span>
+                <span class="badge badge-success">Registry</span>
+            </div>
+
+            <div class="preview-item">
+                <div>
+                    <div class="preview-label">Source information</div>
+                    <div class="preview-val">Employment and appraisal records</div>
+                </div>
+                <span class="badge badge-primary">For review</span>
+            </div>
+
+            <div class="preview-item">
+                <div>
+                    <div class="preview-label">Appraisal details</div>
+                    <div class="preview-val">Extracted details can be reviewed</div>
+                </div>
+                <span class="badge badge-cyan">HR review</span>
+            </div>
+
+            <div class="preview-item">
+                <div>
+                    <div class="preview-label">Reference check</div>
+                    <div class="preview-val">Registry record and signature</div>
+                </div>
+                <span class="badge badge-mono">Available</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Grid -->
+<div class="stats-grid">
+    <div class="stat-box">
+        <div class="stat-icon"><i class="fa-solid fa-file-invoice"></i></div>
+        <div class="stat-value">{{ total_appraisals }}</div>
+        <div class="stat-label">Appraisal records</div>
+    </div>
+    <div class="stat-box">
+        <div class="stat-icon" style="background: rgba(16, 185, 129, 0.1); color: var(--accent-emerald);"><i
+                class="fa-solid fa-certificate"></i></div>
+        <div class="stat-value" style="color: var(--accent-emerald);">{{ total_references }}</div>
+        <div class="stat-label">References Issued</div>
+    </div>
+    <div class="stat-box">
+        <div class="stat-icon" style="background: rgba(6, 182, 212, 0.1); color: var(--accent-cyan);"><i
+                class="fa-solid fa-qrcode"></i></div>
+        <div class="stat-value" style="color: var(--accent-cyan);">{{ total_verifications }}</div>
+        <div class="stat-label">Verification checks</div>
+    </div>
+</div>
+
+<!-- Workflow Step Section -->
+<section class="workflow-section">
+    <div class="section-title-wrap">
+        <span class="section-tag">A straightforward process</span>
+        <h2 class="section-title">From appraisal to reference</h2>
+        <p class="section-desc">Each reference is based on recorded employment information and can be checked by its reference ID.</p>
+    </div>
+
+    <div class="workflow-grid">
+        <div class="workflow-card">
+            <span class="workflow-step-num">01</span>
+            <div class="workflow-icon" style="background: rgba(99, 102, 241, 0.15); color: var(--primary-light);">
+                <i class="fa-solid fa-file-arrow-up"></i>
+            </div>
+            <h4>Upload an appraisal</h4>
+            <p>HR adds a document or enters an appraisal record.</p>
+        </div>
+
+        <div class="workflow-card">
+            <span class="workflow-step-num">02</span>
+            <div class="workflow-icon" style="background: rgba(6, 182, 212, 0.15); color: var(--accent-cyan);">
+                <i class="fa-solid fa-list-check"></i>
+            </div>
+            <h4>Review the details</h4>
+            <p>Extracted details are checked before a reference is prepared.</p>
+        </div>
+
+        <div class="workflow-card">
+            <span class="workflow-step-num">03</span>
+            <div class="workflow-icon" style="background: rgba(245, 158, 11, 0.15); color: var(--accent-amber);">
+                <i class="fa-solid fa-signature"></i>
+            </div>
+            <h4>Issue a reference</h4>
+            <p>The reference is recorded with a unique ID and a digital signature.</p>
+        </div>
+
+        <div class="workflow-card">
+            <span class="workflow-step-num">04</span>
+            <div class="workflow-icon" style="background: rgba(16, 185, 129, 0.15); color: var(--accent-emerald);">
+                <i class="fa-solid fa-qrcode"></i>
+            </div>
+            <h4>Check its source</h4>
+            <p>An employer can use the ID or QR code to check the registry record.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Feature Cards Grid -->
+<div class="card-grid">
+    <div class="card">
+        <div class="card-title" style="color: #818cf8;">
+            <i class="fa-solid fa-file-lines"></i> Appraisal information
+        </div>
+        <p>
+            Extracted ratings, attendance information, and achievements are presented for HR to review against the source record.
+        </p>
+        <span class="badge badge-primary"><i class="fa-solid fa-magnifying-glass"></i> Review against the source</span>
+    </div>
+
+    <div class="card">
+        <div class="card-title" style="color: var(--accent-emerald);">
+            <i class="fa-solid fa-fingerprint"></i> Reference integrity
+        </div>
+        <p>
+            Each reference includes a signature and a QR code that links to its registry entry.
+        </p>
+        <span class="badge badge-success"><i class="fa-solid fa-lock"></i> Digital signature</span>
+    </div>
+
+    <div class="card">
+        <div class="card-title" style="color: var(--accent-amber);">
+            <i class="fa-solid fa-scale-balanced"></i> Factual references
+        </div>
+        <p>
+            Keep reference information factual and relevant. HR remains responsible for checking records before issuing a reference.
+        </p>
+        <span class="badge badge-amber"><i class="fa-solid fa-scale-balanced"></i> Factual information</span>
+    </div>
+</div>
+
+<!-- Recently Issued References Section -->
+<div class="table-section-card">
+    <div class="table-header-bar">
+        <div>
+            <h3 class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color: var(--primary-light);"></i>
+                Recently Issued References</h3>
+            <p style="color: var(--text-muted); font-size: 0.875rem;">References recently added to the registry</p>
+        </div>
+
+        <div style="display: flex; gap: 0.75rem; align-items: center;">
+            <div class="search-wrap">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="refSearchInput" class="table-search-input" placeholder="Search references...">
+            </div>
+            <a href="/verifier-portal" class="btn btn-secondary" style="font-size: 0.85rem; padding: 0.5rem 1rem;"><i
+                    class="fa-solid fa-qrcode"></i> Public Verifier</a>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table" id="recentReferencesTable">
+            <thead>
+                <tr>
+                    <th>Reference ID</th>
+                    <th>Candidate</th>
+                    <th>Job Title</th>
+                    <th>Former Employer</th>
+                    <th>Rating</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for ref in recent_references %}
+                <tr>
+                    <td data-label="Reference ID"><span class="badge badge-mono">{{ ref.reference_id }}</span></td>
+                    <td data-label="Candidate"><strong>{{ ref.candidate_name }}</strong></td>
+                    <td data-label="Job Title">{{ ref.job_title }}</td>
+                    <td data-label="Former Employer">{{ ref.former_employer }}</td>
+                    <td data-label="Rating"><span class="badge badge-primary">{{ ref.overall_rating }}</span></td>
+                    <td data-label="Status"><span class="badge badge-success"><i class="fa-solid fa-check-double"></i>
+                            VERIFIED</span></td>
+                    <td data-label="Action">
+                        <a href="/verify/{{ ref.reference_id }}" class="btn btn-secondary"
+                            style="padding: 0.35rem 0.75rem; font-size: 0.8rem;"><i class="fa-solid fa-eye"></i>
+                            Verify</a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="7" style="text-align: center; color: var(--text-muted); padding: 2rem;">No reference
+                        records issued yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const searchInput = document.getElementById('refSearchInput');
+        const table = document.getElementById('recentReferencesTable');
+
+        if (searchInput && table) {
+            searchInput.addEventListener('input', (e) => {
+                const query = e.target.value.toLowerCase().trim();
+                const rows = table.querySelectorAll('tbody tr');
+
+                rows.forEach(row => {
+                    const text = row.textContent.toLowerCase();
+                    if (text.includes(query)) {
+                        row.style.display = '';
+                    } else {
+                        row.style.display = 'none';
+                    }
+                });
+            });
+        }
+    });
+</script>
+{% endblock %}

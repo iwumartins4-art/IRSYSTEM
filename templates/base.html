@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}NLC Referencing System{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/identity.css') }}">
+</head>
+<body class="{% if request.path in ['/login', '/forgot-password'] %}auth-page{% endif %}">
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-brand">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <span>NLC Referencing</span>
+                <span class="brand-badge">REFERENCE SERVICE</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="/" class="nav-link {% if request.path == '/' %}active{% endif %}"><i class="fa-solid fa-house"></i> Home</a></li>
+                <li><a href="/hr-portal" class="nav-link {% if request.path == '/hr-portal' %}active{% endif %}"><i class="fa-solid fa-building-user"></i> HR Portal</a></li>
+                <li><a href="/verifier-portal" class="nav-link {% if request.path == '/verifier-portal' %}active{% endif %}"><i class="fa-solid fa-qrcode"></i> Verification Portal</a></li>
+                {% if session.get('role') == 'CANDIDATE' %}
+                <li><a href="/candidate-portal" class="nav-link {% if request.path == '/candidate-portal' %}active{% endif %}"><i class="fa-solid fa-user-check"></i> Candidate Portal</a></li>
+                {% endif %}
+                
+                {% if session.get('user_id') %}
+                <li style="margin-left: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                    <span class="badge badge-mono" style="padding: 0.4rem 0.75rem;"><i class="fa-solid fa-user-circle"></i> {{ session.get('username') }} <span style="opacity: 0.6;">({{ session.get('role') }})</span></span>
+                    <a href="/logout" class="btn btn-secondary" style="padding: 0.45rem 0.85rem; font-size: 0.8rem;"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+                </li>
+                {% else %}
+                <li style="margin-left: 0.5rem;">
+                    <a href="/login" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.85rem;"><i class="fa-solid fa-right-to-bracket"></i> Login</a>
+                </li>
+                {% endif %}
+            </ul>
+
+            <button class="nav-toggle" id="mobileNavBtn" aria-label="Toggle Navigation">
+                <i class="fa-solid fa-bars" id="toggleIcon"></i>
+            </button>
+        </div>
+
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="/" class="nav-link {% if request.path == '/' %}active{% endif %}"><i class="fa-solid fa-house"></i> Home</a>
+            <a href="/hr-portal" class="nav-link {% if request.path == '/hr-portal' %}active{% endif %}"><i class="fa-solid fa-building-user"></i> HR Portal</a>
+            <a href="/verifier-portal" class="nav-link {% if request.path == '/verifier-portal' %}active{% endif %}"><i class="fa-solid fa-qrcode"></i> Verification Portal</a>
+            {% if session.get('role') == 'CANDIDATE' %}
+            <a href="/candidate-portal" class="nav-link {% if request.path == '/candidate-portal' %}active{% endif %}"><i class="fa-solid fa-user-check"></i> Candidate Portal</a>
+            {% endif %}
+            
+            {% if session.get('user_id') %}
+            <div style="padding: 0.75rem 1rem; border-top: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-size: 0.9rem;"><i class="fa-solid fa-user-circle"></i> <strong>{{ session.get('username') }}</strong> ({{ session.get('role') }})</span>
+                <a href="/logout" class="btn btn-secondary" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+            </div>
+            {% else %}
+            <a href="/login" class="btn btn-primary" style="margin-top: 0.5rem; text-align: center;"><i class="fa-solid fa-right-to-bracket"></i> Login to Portal</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <main class="container">
+        {% if request.path != '/login' %}
+            {% with messages = get_flashed_messages(with_categories=true) %}
+              {% if messages %}
+                {% for category, message in messages %}
+                  <div class="card" style="padding: 1rem 1.25rem; margin-bottom: 1.5rem; border-color: {% if category == 'danger' %}var(--accent-rose){% elif category == 'success' %}var(--accent-emerald){% else %}var(--primary){% endif %}; background: rgba(17, 24, 39, 0.85);">
+                    <div style="display: flex; align-items: center; gap: 0.75rem; font-size: 0.95rem;">
+                        <i class="fa-solid {% if category == 'danger' %}fa-triangle-exclamation{% elif category == 'success' %}fa-circle-check{% else %}fa-circle-info{% endif %}" style="color: {% if category == 'danger' %}var(--accent-rose){% elif category == 'success' %}var(--accent-emerald){% else %}var(--primary-light){% endif %}; font-size: 1.1rem;"></i>
+                        <span>{{ message }}</span>
+                    </div>
+                  </div>
+                {% endfor %}
+              {% endif %}
+            {% endwith %}
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="footer-brand-title">
+                    <i class="fa-solid fa-shield-halved" style="color: var(--primary-light);"></i>
+                    <span>NLC Referencing Service</span>
+                </div>
+                <p>A secure registry for issuing factual employment references and checking their source.</p>
+            </div>
+            
+            <div class="footer-col">
+                <h5>Portals</h5>
+                <ul class="footer-links">
+                    <li><a href="/hr-portal"><i class="fa-solid fa-angle-right"></i> HR Admin Portal</a></li>
+                    <li><a href="/verifier-portal"><i class="fa-solid fa-angle-right"></i> Public Verification</a></li>
+                    <li><a href="/login"><i class="fa-solid fa-angle-right"></i> Candidate Login</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h5>Reference guidance</h5>
+                <ul class="footer-links">
+                    <li><span class="badge badge-success"><i class="fa-solid fa-scale-balanced"></i> ACAS guidance</span></li>
+                    <li style="margin-top: 0.4rem;"><span class="badge badge-primary"><i class="fa-solid fa-lock"></i> UK GDPR</span></li>
+                    <li style="margin-top: 0.4rem;"><span class="badge badge-cyan"><i class="fa-solid fa-book"></i> Factual references</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; NLC Referencing System</p>
+            <p>Employment records and reference verification</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const toggleBtn = document.getElementById('mobileNavBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const toggleIcon = document.getElementById('toggleIcon');
+
+            if (toggleBtn && mobileMenu) {
+                toggleBtn.addEventListener('click', () => {
+                    const isOpen = mobileMenu.classList.toggle('open');
+                    if (isOpen) {
+                        toggleIcon.classList.remove('fa-bars');
+                        toggleIcon.classList.add('fa-xmark');
+                    } else {
+                        toggleIcon.classList.remove('fa-xmark');
+                        toggleIcon.classList.add('fa-bars');
+                    }
+                });
+            }
+        });
+    </script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

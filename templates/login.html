@@ -1,0 +1,258 @@
+{% extends 'base.html' %}
+
+{% block title %}Sign in - NLC Referencing System{% endblock %}
+
+{% block content %}
+<link href="{{ url_for('static', filename='npm/bootstrap@5.3.3/dist/css/bootstrap.min.css') }}" rel="stylesheet">
+<link href="{{ url_for('static', filename='npm/@mdi/font@7.4.47/css/materialdesignicons.min.css') }}" rel="stylesheet">
+<link href="{{ url_for('static', filename='assets/css/app.css') }}" rel="stylesheet">
+
+<style>
+  body {
+    background: url("{{ url_for('static', filename='images/login_bg.png') }}") no-repeat center center fixed !important;
+    background-size: cover !important;
+    min-height: 100vh;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.82), rgba(10, 14, 26, 0.88));
+    backdrop-filter: blur(6px);
+    z-index: -1;
+  }
+  .auth-wrapper {
+    max-width: 500px;
+    margin: 2.5rem auto;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+  }
+  .auth-card-enhanced {
+    background: rgba(15, 23, 42, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(24px);
+    border-radius: 20px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), 0 0 40px rgba(79, 70, 229, 0.2);
+    padding: 2.5rem;
+  }
+  .auth-icon-circle {
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, #4f46e5, #06b6d4);
+    border-radius: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: #ffffff;
+    box-shadow: 0 8px 25px rgba(79, 70, 229, 0.4);
+    margin-bottom: 1.25rem;
+  }
+  .custom-input-group {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+  }
+  .custom-input-group .input-group-text {
+    background: rgba(30, 41, 59, 0.85) !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    border-right: none !important;
+    color: #818cf8 !important;
+    padding-left: 1.1rem;
+    padding-right: 1.1rem;
+  }
+  .custom-input-group .form-control {
+    background: rgba(15, 23, 42, 0.75) !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    border-left: none !important;
+    color: #f8fafc !important;
+    font-size: 0.95rem;
+    padding: 0.85rem 1rem;
+    transition: all 0.25s ease-in-out;
+  }
+  .custom-input-group .form-control:focus {
+    background: rgba(15, 23, 42, 0.95) !important;
+    border-color: #6366f1 !important;
+    box-shadow: none !important;
+    color: #ffffff !important;
+  }
+  .custom-input-group:focus-within {
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.3);
+    border-radius: 12px;
+  }
+  .custom-input-group:focus-within .input-group-text {
+    border-color: #6366f1 !important;
+    color: #38bdf8 !important;
+    background: rgba(79, 70, 229, 0.25) !important;
+  }
+  .toggle-pwd-btn {
+    background: rgba(30, 41, 59, 0.85) !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    border-left: none !important;
+    color: #94a3b8 !important;
+    transition: color 0.2s ease;
+  }
+  .toggle-pwd-btn:hover {
+    color: #38bdf8 !important;
+  }
+  .btn-auth-primary {
+    background: linear-gradient(135deg, #4f46e5, #6366f1);
+    border: none;
+    color: #ffffff;
+    font-weight: 600;
+    padding: 0.85rem 1.5rem;
+    border-radius: 12px;
+    font-size: 1rem;
+    transition: all 0.25s ease;
+    box-shadow: 0 8px 22px rgba(79, 70, 229, 0.35);
+  }
+  .btn-auth-primary:hover {
+    background: linear-gradient(135deg, #4338ca, #4f46e5);
+    box-shadow: 0 12px 28px rgba(79, 70, 229, 0.5);
+    transform: translateY(-2px);
+    color: #ffffff;
+  }
+  .demo-btn-item {
+    background: rgba(30, 41, 59, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    transition: all 0.2s ease;
+    color: #e2e8f0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.88rem;
+  }
+  .demo-btn-item:hover {
+    background: rgba(79, 70, 229, 0.2);
+    border-color: #6366f1;
+    color: #ffffff;
+    transform: translateY(-2px);
+  }
+</style>
+
+<div class="auth-wrapper">
+
+    <!-- Flash Notifications -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ 'danger' if category == 'danger' else ('success' if category == 'success' else 'info') }} alert-dismissible fade show mb-4 border-0 shadow-sm rounded-3" role="alert">
+            <i class="mdi {{ 'mdi-alert-circle-outline' if category == 'danger' else 'mdi-check-circle-outline' }} me-2 fs-5"></i>
+            <span>{{ message }}</span>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <div class="auth-card-enhanced">
+        <!-- Header Brand Icon -->
+        <div class="text-center">
+            <div class="auth-icon-circle">
+                <i class="mdi mdi-shield-lock-outline"></i>
+            </div>
+            <h3 class="fw-bold text-white mb-1">Sign in</h3>
+            <p class="text-secondary small mb-4">Access your HR or candidate portal.</p>
+        </div>
+
+        <form action="/login" method="POST" autocomplete="off">
+            {% if next %}
+            <input type="hidden" name="next" value="{{ next }}">
+            {% endif %}
+
+            <!-- Username / Email Field -->
+            <div class="mb-3.5">
+                <label class="form-label text-light fw-semibold small mb-1.5" for="username">
+                  Username or Candidate Email
+                </label>
+                <div class="input-group custom-input-group">
+                    <span class="input-group-text">
+                      <i class="mdi mdi-account-circle-outline fs-5"></i>
+                    </span>
+                    <input type="text" id="username" name="username" class="form-control" placeholder="e.g. hr_admin or sarah.jenkins@ukmail.com" required autofocus>
+                </div>
+            </div>
+
+            <!-- Password Field -->
+            <div class="mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-1.5">
+                    <label class="form-label text-light fw-semibold small m-0" for="password">Password</label>
+                    <a href="/forgot-password" class="small text-primary text-decoration-none fw-semibold"><i class="mdi mdi-lock-reset me-1"></i>Forgot password?</a>
+                </div>
+                <div class="input-group custom-input-group">
+                    <span class="input-group-text">
+                      <i class="mdi mdi-key-outline fs-5"></i>
+                    </span>
+                    <input type="password" id="password" name="password" class="form-control" placeholder="••••••••" required>
+                    <button class="btn toggle-pwd-btn" type="button" id="togglePasswordBtn" title="Toggle password visibility">
+                      <i class="mdi mdi-eye-outline" id="toggleIcon"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="btn btn-auth-primary w-100 mb-4">
+                <i class="mdi mdi-login me-2"></i> Sign In to Portal
+            </button>
+        </form>
+
+        <!-- Quick Demo Login Shortcuts -->
+        <div class="pt-3 border-top border-white-10 text-center">
+            <span class="badge bg-indigo-subtle text-indigo border border-indigo-subtle px-3 py-1.5 rounded-pill mb-3">
+              <i class="mdi mdi-account-multiple-outline text-warning me-1"></i> Demo accounts
+            </span>
+            <p class="text-muted ny-fs-80 mb-3">Choose a role to preview its portal:</p>
+
+            <div class="d-flex flex-column gap-2">
+                <form action="/login" method="POST">
+                    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+                    <input type="hidden" name="demo_role" value="HR_ADMIN">
+                    <button type="submit" class="demo-btn-item">
+                        <span><i class="mdi mdi-building-user text-primary me-2 fs-6"></i> Log in as <strong>HR Admin</strong></span>
+                        <span class="badge bg-primary-subtle text-primary">hr_admin</span>
+                    </button>
+                </form>
+
+                <form action="/login" method="POST">
+                    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+                    <input type="hidden" name="demo_role" value="CANDIDATE">
+                    <button type="submit" class="demo-btn-item">
+                        <span><i class="mdi mdi-account-check text-success me-2 fs-6"></i> Log in as <strong>Candidate</strong></span>
+                        <span class="badge bg-success-subtle text-success">sarah_j</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const toggleBtn = document.getElementById('togglePasswordBtn');
+    const pwdInput = document.getElementById('password');
+    const toggleIcon = document.getElementById('toggleIcon');
+
+    if (toggleBtn && pwdInput) {
+      toggleBtn.addEventListener('click', () => {
+        const isPwd = pwdInput.type === 'password';
+        pwdInput.type = isPwd ? 'text' : 'password';
+        if (isPwd) {
+          toggleIcon.classList.remove('mdi-eye-outline');
+          toggleIcon.classList.add('mdi-eye-off-outline');
+        } else {
+          toggleIcon.classList.remove('mdi-eye-off-outline');
+          toggleIcon.classList.add('mdi-eye-outline');
+        }
+      });
+    }
+  });
+</script>
+{% endblock %}

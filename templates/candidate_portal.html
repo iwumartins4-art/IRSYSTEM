@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Your references | NLC Referencing System</title>
+
+  <link rel="icon" href="{{ url_for('static', filename='logo.png') }}" />
+  <link href="{{ url_for('static', filename='npm/bootstrap@5.3.3/dist/css/bootstrap.min.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='npm/@mdi/font@7.4.47/css/materialdesignicons.min.css') }}"
+    rel="stylesheet">
+  <link href="{{ url_for('static', filename='npm/remixicon@4.2.0/fonts/remixicon.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='assets/css/app.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/identity.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='npm/apexcharts@3.49.1/dist/apexcharts.css') }}" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+  <div class="app">
+
+    <!-- Topbar Header -->
+    <header class="topbar">
+      <div class="topbar-brandzone">
+        <a href="/" class="brand">
+          <span class="brand-mark"><i class="mdi mdi-shield-half-full"></i></span>
+          <span class="brand-text">NLC Referencing</span>
+        </a>
+      </div>
+      <div class="topbar-inner">
+        <div class="topbar-left">
+          <button class="icon-btn" type="button" data-toggle="sidebar" title="Toggle menu" aria-label="Toggle menu">
+            <i class="mdi mdi-menu"></i>
+          </button>
+          <div class="topbar-search d-none d-md-block">
+            <i class="mdi mdi-magnify"></i>
+            <input type="text" id="topbarSearchInput" placeholder="Search references, employers..."
+              aria-label="Search" />
+            <kbd>⌘K</kbd>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <!-- Compliance Badge -->
+          <div class="d-none d-lg-flex align-items-center me-3">
+            <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2">
+              <i class="mdi mdi-account-check-outline me-1"></i> Your account records
+            </span>
+          </div>
+
+          <!-- Dark / Light Theme Mode Toggle -->
+          <button class="icon-btn" type="button" data-toggle="theme" title="Toggle theme">
+            <i class="mdi mdi-weather-night"></i>
+          </button>
+
+          <!-- Notifications Dropdown -->
+          <div class="dropdown me-2">
+            <button class="icon-btn" type="button" data-bs-toggle="dropdown" title="Notifications">
+              <i class="mdi mdi-bell-outline"></i><span class="badge-num">2</span>
+            </button>
+            <div class="dropdown-menu dropdown-menu-end dropdown-wide">
+              <div class="d-flex align-items-center justify-content-between px-3 py-2 border-bottom">
+                <h6 class="m-0 fw-bold">Candidate Notifications</h6>
+                <span class="badge bg-primary-subtle text-primary">Account updates</span>
+              </div>
+              <div class="notif-list">
+                <a href="#" class="notif-item dropdown-item">
+                  <span class="notif-ic bg-success-soft"><i class="mdi mdi-file-certificate text-success"></i></span>
+                  <div class="notif-meta">
+                    <div>Reference Letter Active</div><small>Factual UK HR Format Generated</small>
+                  </div>
+                </a>
+                <a href="#" class="notif-item dropdown-item">
+                  <span class="notif-ic bg-info-soft"><i class="mdi mdi-lock-check text-info"></i></span>
+                  <div class="notif-meta">
+                    <div>Signature recorded</div><small>Check the registry entry</small>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- User Profile Dropdown -->
+          <div class="dropdown">
+            <button class="icon-btn user-menu-btn" type="button" data-bs-toggle="dropdown">
+              <div class="avatar bg-success text-white d-flex align-items-center justify-content-center fw-bold">CAN
+              </div>
+              <span class="user-info">
+                <strong>{{ session.get('username', 'Candidate') }}</strong>
+                <small>{{ session.get('email', 'Candidate Account') }}</small>
+              </span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li>
+                <h6 class="dropdown-header">Candidate Account</h6>
+              </li>
+              <li><a class="dropdown-item" href="/candidate-portal"><i class="mdi mdi-view-dashboard me-2"></i>Candidate
+                  Portal</a></li>
+              <li><a class="dropdown-item" href="/verifier-portal"><i class="mdi mdi-qrcode-scan me-2"></i>Public
+                  Verifier</a></li>
+              <!-- <li><a class="dropdown-item" href="/hr-portal"><i class="mdi mdi-building-user me-2"></i>HR Admin Portal</a></li> -->
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+              <li><a class="dropdown-item text-danger" href="/logout"><i class="mdi mdi-logout me-2"></i>Logout</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <a href="/" class="brand">
+          <span class="brand-mark"><i class="mdi mdi-shield-half-full"></i></span>
+          <span class="brand-text">NLC Referencing</span>
+        </a>
+      </div>
+      <div class="sidebar-inner">
+        <ul class="menu">
+          <li class="menu-caption">Main Navigation</li>
+          <li>
+            <a href="/"><i class="mdi mdi-home-outline"></i><span class="menu-text">Home Portal</span></a>
+          </li>
+          <li class="menu-caption">Candidate Operations</li>
+          <li>
+            <a href="/candidate-portal" class="active"><i class="mdi mdi-view-dashboard-outline"></i><span
+                class="menu-text">Candidate Dashboard</span></a>
+          </li>
+          <li>
+            <a href="#" data-bs-toggle="modal" data-bs-target="#applyReferenceModal"><i
+                class="mdi mdi-file-document-plus-outline"></i><span class="menu-text">Apply for Reference</span></a>
+          </li>
+          <li>
+            <a href="/verifier-portal"><i class="mdi mdi-qrcode-scan"></i><span class="menu-text">Public
+                Verification</span></a>
+          </li>
+          <!-- <li>
+            <a href="/hr-portal"><i class="mdi mdi-building-user"></i><span class="menu-text">HR Admin Portal</span></a>
+          </li> -->
+
+          <li class="menu-caption">Account & Privacy</li>
+          <li>
+            <a href="/logout" class="text-danger"><i class="mdi mdi-logout"></i><span
+                class="menu-text">Logout</span></a>
+          </li>
+        </ul>
+
+        <div class="sidebar-promo mt-auto">
+          <h6>Your records</h6>
+          <p>View references issued for your account and the employer checks recorded here.</p>
+          <button class="btn btn-sm btn-light fw-bold" data-bs-toggle="modal"
+            data-bs-target="#applyReferenceModal">Request a reference</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="backdrop"></div>
+
+    <!-- Main Content Area -->
+    <div class="content">
+      <main class="page">
+        <!-- Page Head -->
+        <div class="page-head mb-4 d-flex justify-content-between align-items-center flex-wrap gap-2">
+          <div>
+            <h1 class="h3 fw-bold mb-1">Your references</h1>
+            <p class="lead-sub text-muted m-0">View your issued references, request a new one, and see when an employer checks the registry.</p>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <button class="btn btn-primary shadow-sm px-3" data-bs-toggle="modal" data-bs-target="#applyReferenceModal">
+              <i class="mdi mdi-file-document-plus me-1"></i> Apply for Reference
+            </button>
+          </div>
+        </div>
+
+        <!-- FLASH MESSAGES -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for category, message in messages %}
+        <div
+          class="alert alert-{{ 'danger' if category == 'danger' else ('success' if category == 'success' else 'info') }} alert-dismissible fade show mb-4 border-0 shadow-sm"
+          role="alert">
+          <i class="mdi {{ 'mdi-alert-circle' if category == 'danger' else 'mdi-check-circle' }} me-2 fs-5"></i>
+          {{ message }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        <!-- KPI Stat Rows (Matching new-ui dashboard.html stat-tile card-ribbon format) -->
+        <div class="row g-3 mb-4">
+          <div class="col-md-6 col-xl-4">
+            <div class="card stat-tile h-100 card-ribbon">
+              <div class="d-flex justify-content-between mb-2">
+                <div class="stat-icon-wrap"><i class="mdi mdi-file-certificate-outline"></i></div>
+                <span class="stat-delta up"><i class="mdi mdi-shield-check me-1"></i>VERIFIED</span>
+              </div>
+              <div class="stat-label">Issued References</div>
+              <div class="stat-value">{{ references|length }}</div>
+              <div class="text-muted small mt-1">Signature recorded</div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-xl-4">
+            <div class="card stat-tile h-100 card-ribbon ribbon-cool">
+              <div class="d-flex justify-content-between mb-2">
+                <div class="stat-icon-wrap"><i class="mdi mdi-clipboard-text-outline"></i></div>
+                <span class="stat-delta up"><i class="mdi mdi-database-check me-1"></i>ON RECORD</span>
+              </div>
+              <div class="stat-label">Appraisal Records</div>
+              <div class="stat-value">{{ appraisals|length }}</div>
+              <div class="text-muted small mt-1">Multi-Period Performance Data</div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-xl-4">
+            <div class="card stat-tile h-100 card-ribbon ribbon-warm">
+              <div class="d-flex justify-content-between mb-2">
+                <div class="stat-icon-wrap"><i class="mdi mdi-history"></i></div>
+                <span class="stat-delta up"><i class="mdi mdi-eye-check me-1"></i>AUDITED</span>
+              </div>
+              <div class="stat-label">Employer Verification Checks</div>
+              <div class="stat-value">{{ verification_logs|length }}</div>
+              <div class="text-muted small mt-1">Audit Log Entries</div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- VERIFIED REFERENCES TABLE CARD -->
+        <div class="card mb-4">
+          <div class="card-header d-flex justify-content-between align-items-center py-3">
+            <div>
+              <h5 class="m-0 fw-bold"><i class="mdi mdi-file-contract-outline text-primary me-2"></i> Issued references</h5>
+              <small class="text-muted">Issued employment references generated from objective performance appraisal
+                evidence.</small>
+            </div>
+            <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-1">
+              <i class="mdi mdi-file-check-outline me-1"></i> Issued reference
+            </span>
+          </div>
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th class="ps-4">Reference ID</th>
+                    <th>Candidate Name</th>
+                    <th>Job Title</th>
+                    <th>Former Employer</th>
+                    <th>Factual Reference Status</th>
+                    <th>Issued Date</th>
+                    <th class="text-end pe-4">Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for ref in references %}
+                  <tr>
+                    <td class="ps-4">
+                      <span
+                        class="badge bg-primary-subtle text-primary border border-primary-subtle font-monospace px-2.5 py-1">
+                        {{ ref.reference_id }}
+                      </span>
+                    </td>
+                    <td class="fw-bold">{{ ref.candidate_name }}</td>
+                    <td>{{ ref.job_title }}</td>
+                    <td><span class="text-muted">{{ ref.former_employer }}</span></td>
+                    <td>
+                      <span class="badge bg-success-subtle text-success border border-success-subtle px-2.5 py-1">
+                        <i class="mdi mdi-check-circle me-1"></i> Factual Statement Ready
+                      </span>
+                    </td>
+                    <td class="text-muted small">{{ ref.issued_at }}</td>
+                    <td class="text-end pe-4">
+                      <div class="btn-group btn-group-sm">
+                        <button class="btn btn-outline-info"
+                          onclick="viewRefModal('{{ ref.reference_id }}', '{{ ref.candidate_name|escape }}', '{{ ref.job_title|escape }}', '{{ ref.former_employer|escape }}', '{{ ref.overall_rating|escape }}', '{{ ref.sha256_hash }}', '{{ ref.pdf_url }}')">
+                          <i class="mdi mdi-eye me-1"></i> View Factual Text
+                        </button>
+                        <a href="/download/pdf/{{ ref.reference_id }}.pdf" class="btn btn-primary">
+                          <i class="mdi mdi-download me-1"></i> Download PDF
+                        </a>
+                      </div>
+                    </td>
+                  </tr>
+                  {% else %}
+                  <tr>
+                    <td colspan="7" class="text-center py-5 text-muted">
+                      <i class="mdi mdi-file-search-outline display-4 d-block mb-2 text-secondary"></i>
+                      No reference records issued for your candidate account yet.<br>
+                      Click <strong>"Apply for Reference"</strong> above to generate your official reference
+                      certificate.
+                    </td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- VERIFICATION AUDIT LOG CARD -->
+        <div class="card mb-4">
+          <div class="card-header d-flex justify-content-between align-items-center py-3">
+            <div>
+              <h5 class="m-0 fw-bold"><i class="mdi mdi-history text-info me-2"></i> External Verification Audit Log
+              </h5>
+              <small class="text-muted">A record of employer checks for your reference ID.</small>
+            </div>
+            <span class="badge bg-info-subtle text-info border border-info-subtle px-3 py-1">
+              <i class="mdi mdi-shield-eye me-1"></i> Transparent Audit Trail
+            </span>
+          </div>
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th class="ps-4">Timestamp</th>
+                    <th>Reference ID</th>
+                    <th>Verifying Organization</th>
+                    <th>Verification Method</th>
+                    <th>Authenticity Result</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for log in verification_logs %}
+                  <tr>
+                    <td class="ps-4 text-muted small">{{ log.timestamp }}</td>
+                    <td><span class="badge bg-dark text-info border border-info-subtle font-monospace">{{
+                        log.reference_id }}</span></td>
+                    <td class="fw-bold">{{ log.verifier_org }}</td>
+                    <td><span class="badge bg-secondary-subtle text-light">{{ log.verification_method }}</span></td>
+                    <td>
+                      <span class="badge bg-success-subtle text-success">
+                        <i class="mdi {{ 'mdi-check-circle' if log.is_valid else 'mdi-alert-circle' }} me-1"></i>
+                        {{ 'Registry entry found' if log.is_valid else 'Reference not verified' }}
+                      </span>
+                    </td>
+                  </tr>
+                  {% else %}
+                  <tr>
+                    <td colspan="5" class="text-center py-4 text-muted">
+                      No external verification lookup requests recorded yet.
+                    </td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- APPLY FOR REFERENCE MODAL -->
+  <div class="modal fade" id="applyReferenceModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header border-bottom">
+          <h5 class="modal-title fw-bold">
+            <i class="mdi mdi-file-document-plus text-primary me-2"></i> Request an employment reference
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="applyRefForm" onsubmit="handleApplyReference(event)">
+          <div class="modal-body p-4">
+            <div class="alert alert-info border-0 bg-info-subtle text-info mb-4" role="alert">
+              <i class="mdi mdi-information-outline me-2 fs-5"></i>
+              Submit your request for a reference based on the employment and appraisal records held on your account.
+              HR will review the request or process it under the current automatic-issue setting.
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Candidate Email Address</label>
+              <input type="email" id="candidate_email" name="candidate_email" class="form-control"
+                value="{{ session.get('email', '') }}" placeholder="e.g. candidate@ukmail.com" required>
+            </div>
+
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Target Employer / Recruiter</label>
+                <input type="text" id="target_employer" name="target_employer" class="form-control"
+                  placeholder="e.g. NextGen Tech Ltd" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Application Purpose</label>
+                <select id="purpose" name="purpose" class="form-select">
+                  <option value="New Employment Pre-Screening">New Employment Pre-Screening</option>
+                  <option value="Visa & Immigration Validation">Visa & Immigration Validation</option>
+                  <option value="Professional Association Accreditation">Professional Accreditation</option>
+                  <option value="Tenant Reference Checking">Tenant Reference Checking</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="p-3 bg-body-tertiary rounded border">
+              <h6 class="fw-bold mb-2"><i class="mdi mdi-information-outline text-success me-1"></i> What happens next</h6>
+              <ul class="text-muted small mb-0 ps-3">
+                <li>The request is reviewed by HR or processed under the current automatic-issue setting.</li>
+                <li>An issued reference is based on the employment and appraisal information on record.</li>
+                <li>Issued references include a SHA-256 signature and QR code.</li>
+                <li>You can download an issued reference as a PDF.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="modal-footer border-top">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" id="submitApplyBtn" class="btn btn-primary px-4 shadow">
+              <i class="mdi mdi-send me-1"></i> Submit request
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW REFERENCE SUMMARY MODAL -->
+  <div class="modal fade" id="viewRefModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header border-bottom">
+          <h5 class="modal-title fw-bold" id="viewRefTitle">
+            <i class="mdi mdi-file-certificate text-success me-2"></i> Reference Details
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div class="row g-3 mb-3">
+            <div class="col-md-6">
+              <div class="p-3 bg-body-tertiary rounded border">
+                <small class="text-muted d-block mb-1">Candidate Name</small>
+                <strong class="fs-6" id="modalCandidate"></strong>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="p-3 bg-body-tertiary rounded border">
+                <small class="text-muted d-block mb-1">Job Title & Employer</small>
+                <strong class="fs-6" id="modalRoleOrg"></strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Factual Reference Rating Metric</label>
+            <div class="p-3 bg-body-tertiary rounded border text-success fw-bold" id="modalRating"></div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold">SHA-256 Digital Signature Fingerprint</label>
+            <div class="p-2.5 bg-dark font-monospace text-warning small rounded border text-break" id="modalHash"></div>
+          </div>
+
+          <div class="alert alert-success border-0 bg-success-subtle text-success mb-0">
+            <i class="mdi mdi-shield-check me-2"></i>
+            The reference signature can be checked against the registry to detect changes.
+          </div>
+        </div>
+        <div class="modal-footer border-top">
+          <a href="#" id="modalPdfLink" class="btn btn-primary" download>
+            <i class="mdi mdi-download me-1"></i> Download PDF
+          </a>
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='npm/jquery@3.7.1/dist/jquery.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='assets/js/app.js') }}"></script>
+  <script>
+    async function handleApplyReference(e) {
+      e.preventDefault();
+      const submitBtn = document.getElementById('submitApplyBtn');
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<i class="mdi mdi-loading mdi-spin me-1"></i> Processing...';
+
+      const email = document.getElementById('candidate_email').value;
+      const target_employer = document.getElementById('target_employer').value;
+      const purpose = document.getElementById('purpose').value;
+
+      try {
+        const response = await fetch('/api/candidate/apply-reference', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ candidate_email: email, target_employer, purpose })
+        });
+        const result = await response.json();
+
+        if (result.success) {
+          alert('Success: ' + result.message);
+          window.location.reload();
+        } else {
+          alert('Error: ' + result.message);
+        }
+      } catch (err) {
+        alert('An unexpected error occurred while processing application.');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<i class="mdi mdi-send me-1"></i> Submit request';
+      }
+    }
+
+    function viewRefModal(id, candidate, role, org, rating, hash, pdfUrl) {
+      document.getElementById('viewRefTitle').innerHTML = `<i class="mdi mdi-file-certificate text-success me-2"></i> Reference ${id}`;
+      document.getElementById('modalCandidate').innerText = candidate;
+      document.getElementById('modalRoleOrg').innerText = `${role} at ${org}`;
+      document.getElementById('modalRating').innerText = rating;
+      document.getElementById('modalHash').innerText = hash;
+      document.getElementById('modalPdfLink').href = `/download/pdf/${id}.pdf`;
+
+      const modal = new bootstrap.Modal(document.getElementById('viewRefModal'));
+      modal.show();
+    }
+  </script>
+</body>
+
+</html>

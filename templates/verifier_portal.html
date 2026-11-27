@@ -1,0 +1,151 @@
+{% extends 'base.html' %}
+
+{% block title %}Check a reference | NLC Referencing System{% endblock %}
+
+{% block content %}
+<div class="verify-intro">
+    <h1 style="font-size: 2.25rem; font-weight: 600; margin-bottom: 0.5rem;">
+        <i class="fa-solid fa-qrcode" style="color: var(--accent-emerald);"></i> Check a reference
+    </h1>
+    <p style="color: var(--text-muted);">Enter the reference ID to check whether a record is held in the NLC registry and review its digital signature.</p>
+</div>
+
+<!-- Search Lookup Box -->
+<div class="card verify-search">
+    <form id="verifyForm">
+        <input type="text" id="refInput" class="form-input" placeholder="Enter reference ID (e.g. REF-2026-X89F2A)" value="{{ searched_id if searched_id else '' }}" required>
+        <button type="submit" class="btn btn-success"><i class="fa-solid fa-magnifying-glass"></i> Check reference</button>
+    </form>
+</div>
+
+{% if error %}
+<div class="card verify-error">
+    <i class="fa-solid fa-triangle-exclamation" style="font-size: 2.5rem; color: var(--accent-rose); margin-bottom: 0.5rem;"></i>
+    <h3>Reference not found</h3>
+    <p style="color: var(--text-muted);">{{ error }}</p>
+</div>
+{% endif %}
+
+{% if reference %}
+<!-- Verified Certificate Display Card -->
+<div class="card verify-result">
+    <div class="verify-result-head">
+        <div>
+            <span class="badge badge-success" style="font-size: 0.85rem; padding: 0.4rem 0.8rem; margin-bottom: 0.5rem;">
+                <i class="fa-solid fa-circle-check"></i> RECORD FOUND IN REGISTRY
+            </span>
+            <h2>{{ reference.candidate_name }}</h2>
+            <p style="color: var(--text-muted); font-size: 0.95rem;">{{ reference.job_title }} &bull; {{ reference.former_employer }}</p>
+        </div>
+        {% if reference.qr_code_url %}
+        <div class="verify-qr">
+            <img src="{{ reference.qr_code_url }}" alt="QR Verification">
+            <span class="verify-qr-link">
+                <i class="fa-solid fa-link"></i> www.nlcsystem.com
+            </span>
+            <span class="verify-qr-caption">Scan to open this record</span>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="verify-facts">
+        <div class="verify-fact">
+            <span>Employment start date</span>
+            <strong>{{ reference.employment_start }}</strong>
+        </div>
+        <div class="verify-fact">
+            <span>Employment end date</span>
+            <strong>{{ reference.employment_end }}</strong>
+        </div>
+        <div class="verify-fact">
+            <span>Performance rating</span>
+            <strong>{{ reference.overall_rating }}</strong>
+        </div>
+        <div class="verify-fact">
+            <span>Attendance record</span>
+            <strong>{{ reference.attendance_summary }}</strong>
+        </div>
+    </div>
+
+    <div class="verify-achievements">
+        <h4>Recorded responsibilities and achievements</h4>
+        <ul>
+            {% for ach in reference.key_achievements %}
+            <li>{{ ach }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <!-- Cryptographic Signature Verification Box -->
+    <div class="verify-signature">
+        <div class="verify-signature-head">
+            <span><i class="fa-solid fa-lock"></i> SHA-256 signature</span>
+            <span class="badge badge-success"><i class="fa-solid fa-shield-check"></i> HASH MATCH CONFIRMED</span>
+        </div>
+        <div class="verify-hash">
+            {{ reference.sha256_hash }}
+        </div>
+    </div>
+
+    <div class="verify-actions">
+        {% if reference.pdf_url %}
+        <a href="/download/pdf/{{ reference.reference_id }}.pdf" class="btn btn-primary"><i class="fa-solid fa-file-pdf"></i> Download Verified PDF Certificate</a>
+        {% endif %}
+    </div>
+</div>
+{% endif %}
+
+<!-- Verification Logs Audit Trail -->
+<div class="card" style="max-width: 850px; margin: 0 auto;">
+    <h3 class="card-title"><i class="fa-solid fa-list-check"></i> Recent Verification Audit Trail</h3>
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Reference ID</th>
+                    <th>Verifier Organization</th>
+                    <th>Method</th>
+                    <th>Status</th>
+                    <th>Timestamp</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for log in recent_logs %}
+                <tr>
+                    <td><span class="badge badge-mono">{{ log.reference_id }}</span></td>
+                    <td>{{ log.verifier_org }}</td>
+                    <td><span class="badge badge-primary">{{ log.verification_method }}</span></td>
+                    <td>
+                        {% if log.is_valid %}
+                        <span class="badge badge-success"><i class="fa-solid fa-check"></i> VALID</span>
+                        {% else %}
+                        <span class="badge badge-mono" style="color: var(--accent-rose);">INVALID</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-muted small">{{ log.timestamp }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" style="text-align: center; color: var(--text-muted);">No verification logs recorded yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const verifyForm = document.getElementById('verifyForm');
+    verifyForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const refId = document.getElementById('refInput').value.trim();
+        if (refId) {
+            window.location.href = `/verify/${encodeURIComponent(refId)}`;
+        }
+    });
+});
+</script>
+{% endblock %}

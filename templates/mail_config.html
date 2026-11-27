@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mail settings | NLC Referencing System</title>
+
+  <link rel="icon" href="{{ url_for('static', filename='logo.png') }}" />
+  <link href="{{ url_for('static', filename='npm/bootstrap@5.3.3/dist/css/bootstrap.min.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='npm/@mdi/font@7.4.47/css/materialdesignicons.min.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='npm/remixicon@4.2.0/fonts/remixicon.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='assets/css/app.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/identity.css') }}" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+  <div class="app">
+
+    <!-- Topbar Header -->
+    <header class="topbar">
+      <div class="topbar-brandzone">
+        <a href="/" class="brand">
+          <span class="brand-mark"><i class="mdi mdi-shield-half-full"></i></span>
+          <span class="brand-text">NLC Referencing</span>
+        </a>
+      </div>
+      <div class="topbar-inner">
+        <div class="topbar-left">
+          <button class="icon-btn" type="button" data-toggle="sidebar" title="Toggle menu" aria-label="Toggle menu">
+            <i class="mdi mdi-menu"></i>
+          </button>
+          <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-2 ms-2 rounded-pill">
+            <i class="mdi mdi-email-cog-outline me-1"></i> System Mail Setup
+          </span>
+        </div>
+        <div class="topbar-right">
+          <!-- Dark / Light Theme Mode Toggle -->
+          <button class="icon-btn" type="button" data-toggle="theme" title="Toggle theme">
+            <i class="mdi mdi-weather-night"></i>
+          </button>
+
+          <!-- User Profile Dropdown -->
+          <div class="dropdown me-2">
+            <button class="icon-btn user-menu-btn" type="button" data-bs-toggle="dropdown">
+              <div class="avatar bg-primary text-white d-flex align-items-center justify-content-center fw-bold">HR</div>
+              <span class="user-info">
+                <strong>{{ session.get('username', 'hr_admin') }}</strong>
+                <small>{{ session.get('organization', 'M&J Enterprise Ltd') }}</small>
+              </span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><h6 class="dropdown-header">HR Admin Session</h6></li>
+              <li><a class="dropdown-item" href="/hr-portal"><i class="mdi mdi-view-dashboard me-2"></i>HR Dashboard</a></li>
+              <li><a class="dropdown-item" href="/hr/mail-config"><i class="mdi mdi-email-cog me-2"></i>Mail Configuration</a></li>
+              <li><a class="dropdown-item" href="/hr/account"><i class="mdi mdi-account-cog me-2"></i>Account Settings</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item text-danger" href="/logout"><i class="mdi mdi-logout me-2"></i>Logout</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <a href="/" class="brand">
+          <span class="brand-mark"><i class="mdi mdi-shield-half-full"></i></span>
+          <span class="brand-text">NLC Referencing</span>
+        </a>
+      </div>
+      <div class="sidebar-inner">
+        <ul class="menu">
+          <li class="menu-caption">Main Navigation</li>
+          <li>
+            <a href="/"><i class="mdi mdi-home-outline"></i><span class="menu-text">Home Portal</span></a>
+          </li>
+          <li class="menu-caption">HR Operations</li>
+          <li>
+            <a href="/hr-portal"><i class="mdi mdi-view-dashboard-outline"></i><span class="menu-text">HR Dashboard</span></a>
+          </li>
+          <li>
+            <a href="/hr/create-employee"><i class="mdi mdi-account-plus"></i><span class="menu-text">Create Employee</span></a>
+          </li>
+          <li>
+            <a href="/hr/mail-config" class="active"><i class="mdi mdi-email-cog-outline"></i><span class="menu-text">Mail Configuration</span><span class="menu-badge bg-primary">SMTP</span></a>
+          </li>
+          <li>
+            <a href="/verifier-portal"><i class="mdi mdi-qrcode-scan"></i><span class="menu-text">Public Verification</span></a>
+          </li>
+
+          <li class="menu-caption">Account</li>
+          <li>
+            <a href="/hr/account"><i class="mdi mdi-account-cog-outline"></i><span class="menu-text">Account Settings</span></a>
+          </li>
+          <li>
+            <a href="/logout" class="text-danger"><i class="mdi mdi-logout"></i><span class="menu-text">Logout</span></a>
+          </li>
+        </ul>
+      </div>
+    </aside>
+
+    <div class="backdrop"></div>
+
+    <!-- Main Content Area -->
+    <div class="content">
+      <main class="page">
+        <!-- Page Head -->
+        <div class="page-head mb-4 d-flex justify-content-between align-items-center flex-wrap gap-2">
+          <div>
+            <h1 class="h3 fw-bold mb-1">Mail & SMTP Server Setup</h1>
+            <p class="lead-sub text-muted m-0">Configure system SMTP mail credentials for automated candidate password resets and verification dispatch.</p>
+          </div>
+          <div>
+            <button class="btn btn-outline-info me-2" data-bs-toggle="modal" data-bs-target="#testMailModal">
+              <i class="mdi mdi-email-fast-outline me-1"></i> Send Test Email
+            </button>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-8">
+            <div class="card mb-4">
+              <div class="card-header d-flex justify-content-between align-items-center py-3">
+                <h5 class="m-0 fw-bold"><i class="mdi mdi-server-network text-primary me-2"></i> SMTP Credentials & Server Settings</h5>
+                <span class="badge bg-success-subtle text-success border border-success-subtle">
+                  <i class="mdi mdi-shield-check me-1"></i> Encrypted Configuration
+                </span>
+              </div>
+              <div class="card-body p-4">
+                <form id="mailConfigForm" onsubmit="handleSaveMailConfig(event)">
+                  <div class="row g-3 mb-3">
+                    <div class="col-md-8">
+                      <label class="form-label fw-semibold">SMTP Host Server</label>
+                      <input type="text" id="smtp_server" class="form-control" value="{{ mail_config.smtp_server }}" placeholder="e.g. smtp.gmail.com or smtp.office365.com" required>
+                    </div>
+                    <div class="col-md-4">
+                      <label class="form-label fw-semibold">SMTP Port</label>
+                      <input type="number" id="smtp_port" class="form-control" value="{{ mail_config.smtp_port }}" placeholder="587" required>
+                    </div>
+                  </div>
+
+                  <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                      <label class="form-label fw-semibold">SMTP Username / Auth Email</label>
+                      <input type="email" id="smtp_user" class="form-control" value="{{ mail_config.smtp_user }}" placeholder="e.g. hr.operations@yourdomain.co.uk" required>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label fw-semibold">SMTP Password / App Password</label>
+                      <input type="password" id="smtp_password" class="form-control" value="{{ mail_config.smtp_password }}" placeholder="••••••••••••">
+                      <small class="text-muted ny-fs-80">Leave unchanged if updating other options.</small>
+                    </div>
+                  </div>
+
+                  <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                      <label class="form-label fw-semibold">Sender Display Name</label>
+                      <input type="text" id="sender_name" class="form-control" value="{{ mail_config.sender_name }}" placeholder="e.g. NLC HR System">
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label fw-semibold">Sender From Email</label>
+                      <input type="email" id="sender_email" class="form-control" value="{{ mail_config.sender_email }}" placeholder="e.g. no-reply@nlc-system.co.uk">
+                    </div>
+                  </div>
+
+                  <div class="p-3 bg-body-tertiary rounded border mb-4">
+                    <h6 class="fw-bold mb-2"><i class="mdi mdi-lock-outline text-info me-1"></i> Security Protocol Options</h6>
+                    <div class="d-flex gap-4">
+                      <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="use_tls" {% if mail_config.use_tls %}checked{% endif %}>
+                        <label class="form-check-label fw-semibold" for="use_tls">Enable TLS Security (STARTTLS - Port 587)</label>
+                      </div>
+                      <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="use_ssl" {% if mail_config.use_ssl %}checked{% endif %}>
+                        <label class="form-check-label fw-semibold" for="use_ssl">Enable SSL Security (Port 465)</label>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="d-flex justify-content-end gap-2">
+                    <button type="submit" id="saveMailBtn" class="btn btn-primary px-4 shadow">
+                      <i class="mdi mdi-content-save-outline me-1"></i> Save SMTP Configuration
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="card mb-4">
+              <div class="card-header py-3">
+                <h6 class="m-0 fw-bold"><i class="mdi mdi-information-outline text-info me-2"></i> Mail System Integration</h6>
+              </div>
+              <div class="card-body">
+                <p class="text-muted small">
+                  The Mail Dispatcher automatically sends outgoing notifications for the following events:
+                </p>
+                <ul class="text-muted small ps-3">
+                  <li class="mb-2"><strong>Forgot Password Resets:</strong> Dispatches new generated temporary passwords directly to candidates or HR users when requested.</li>
+                  <li class="mb-2"><strong>Reference Issuance Alerts:</strong> Sends verification confirmation emails to candidates when reference certificates are generated.</li>
+                  <li class="mb-2"><strong>Audit Alerts:</strong> Notifies HR operations when high-volume verification requests occur.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- TEST MAIL MODAL -->
+  <div class="modal fade" id="testMailModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header border-bottom">
+          <h5 class="modal-title fw-bold"><i class="mdi mdi-email-fast text-info me-2"></i> Send Test Email</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="testMailForm" onsubmit="handleSendTestMail(event)">
+          <div class="modal-body p-4">
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Recipient Email Address</label>
+              <input type="email" id="test_recipient" class="form-control" value="{{ session.get('email', 'hr@mjenterprise.co.uk') }}" placeholder="e.g. yourname@domain.co.uk" required>
+            </div>
+            <p class="text-muted small m-0">A test SMTP message will be generated and dispatched using your currently saved mail settings.</p>
+          </div>
+          <div class="modal-footer border-top">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" id="testSubmitBtn" class="btn btn-info px-4">
+              <i class="mdi mdi-send me-1"></i> Send Test Message
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='npm/jquery@3.7.1/dist/jquery.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='assets/js/app.js') }}"></script>
+  <script>
+    async function handleSaveMailConfig(e) {
+      e.preventDefault();
+      const saveBtn = document.getElementById('saveMailBtn');
+      saveBtn.disabled = true;
+      saveBtn.innerHTML = '<i class="mdi mdi-loading mdi-spin me-1"></i> Saving...';
+
+      const payload = {
+        smtp_server: document.getElementById('smtp_server').value,
+        smtp_port: document.getElementById('smtp_port').value,
+        smtp_user: document.getElementById('smtp_user').value,
+        smtp_password: document.getElementById('smtp_password').value,
+        sender_name: document.getElementById('sender_name').value,
+        sender_email: document.getElementById('sender_email').value,
+        use_tls: document.getElementById('use_tls').checked,
+        use_ssl: document.getElementById('use_ssl').checked
+      };
+
+      try {
+        const res = await fetch('/api/hr/mail-config', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        alert(data.message);
+      } catch (err) {
+        alert('Failed to save mail configuration.');
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.innerHTML = '<i class="mdi mdi-content-save-outline me-1"></i> Save SMTP Configuration';
+      }
+    }
+
+    async function handleSendTestMail(e) {
+      e.preventDefault();
+      const testBtn = document.getElementById('testSubmitBtn');
+      testBtn.disabled = true;
+      testBtn.innerHTML = '<i class="mdi mdi-loading mdi-spin me-1"></i> Dispatching...';
+
+      const email = document.getElementById('test_recipient').value;
+
+      try {
+        const res = await fetch('/api/hr/test-mail', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ test_email: email })
+        });
+        const data = await res.json();
+        alert(data.message);
+      } catch (err) {
+        alert('Test email dispatch failed.');
+      } finally {
+        testBtn.disabled = false;
+        testBtn.innerHTML = '<i class="mdi mdi-send me-1"></i> Send Test Message';
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>New appraisal record | NLC Referencing System</title>
+
+  <link rel="icon" href="{{ url_for('static', filename='logo.png') }}" />
+  <link href="{{ url_for('static', filename='npm/bootstrap@5.3.3/dist/css/bootstrap.min.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='npm/@mdi/font@7.4.47/css/materialdesignicons.min.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='npm/remixicon@4.2.0/fonts/remixicon.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='assets/css/app.css') }}" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    .toast-container {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 3000;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      pointer-events: none;
+    }
+    .toast-message {
+      background: #151c2c;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-left: 4px solid var(--bs-primary);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      color: #f8fafc;
+      font-size: 0.9rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      pointer-events: auto;
+      animation: toastIn 0.3s ease forwards;
+    }
+    .toast-message.toast-success { border-left-color: #22c55e; }
+    .toast-message.toast-error { border-left-color: #f43f5e; }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+  <link href="{{ url_for('static', filename='css/identity.css') }}" rel="stylesheet">
+</head>
+
+<body>
+  <div class="app">
+
+    <!-- Topbar Header -->
+    <header class="topbar">
+      <div class="topbar-brandzone">
+        <a href="/" class="brand">
+          <span class="brand-mark"><i class="mdi mdi-shield-half-full"></i></span>
+          <span class="brand-text">NLC Referencing</span>
+        </a>
+      </div>
+      <div class="topbar-inner">
+        <div class="topbar-left">
+          <button class="icon-btn" type="button" data-toggle="sidebar" title="Toggle menu">
+            <i class="mdi mdi-menu"></i>
+          </button>
+        </div>
+        <div class="topbar-right">
+          <button class="icon-btn" type="button" data-toggle="theme" title="Toggle theme">
+            <i class="mdi mdi-weather-night"></i>
+          </button>
+
+          <!-- User Profile Dropdown -->
+          <div class="dropdown">
+            <button class="icon-btn user-menu-btn" type="button" data-bs-toggle="dropdown">
+              <div class="avatar bg-primary text-white d-flex align-items-center justify-content-center fw-bold">HR</div>
+              <span class="user-info">
+                <strong>{{ session.get('username', 'hr_admin') }}</strong>
+                <small>{{ session.get('organization', 'M&J Enterprise Ltd') }}</small>
+              </span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="/hr-portal"><i class="mdi mdi-view-dashboard me-2"></i>HR Dashboard</a></li>
+              <li><a class="dropdown-item" href="/hr/mail-config"><i class="mdi mdi-email-cog me-2"></i>Mail Configuration</a></li>
+              <li><a class="dropdown-item" href="/hr/account"><i class="mdi mdi-account-cog me-2"></i>Account Settings</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item text-danger" href="/logout"><i class="mdi mdi-logout me-2"></i>Logout</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <a href="/" class="brand">
+          <span class="brand-mark"><i class="mdi mdi-shield-half-full"></i></span>
+          <span class="brand-text">NLC Referencing</span>
+        </a>
+      </div>
+      <div class="sidebar-inner">
+        <ul class="menu">
+          <li class="menu-caption">Main Navigation</li>
+          <li>
+            <a href="/"><i class="mdi mdi-home-outline"></i><span class="menu-text">Home Portal</span></a>
+          </li>
+          <li class="menu-caption">HR Operations</li>
+          <li>
+            <a href="/hr-portal"><i class="mdi mdi-view-dashboard-outline"></i><span class="menu-text">HR Dashboard</span></a>
+          </li>
+          <li>
+            <a href="/hr/create-employee" class="active"><i class="mdi mdi-account-plus"></i><span class="menu-text">Create Employee</span><span class="menu-badge bg-success">New</span></a>
+          </li>
+          <li>
+            <a href="/hr/mail-config"><i class="mdi mdi-email-cog-outline"></i><span class="menu-text">Mail Settings</span><span class="menu-badge bg-info">SMTP</span></a>
+          </li>
+          <li>
+            <a href="/verifier-portal"><i class="mdi mdi-qrcode-scan"></i><span class="menu-text">Public Verification</span></a>
+          </li>
+
+          <li class="menu-caption">Account</li>
+          <li>
+            <a href="/hr/account"><i class="mdi mdi-account-cog-outline"></i><span class="menu-text">Account Settings</span></a>
+          </li>
+          <li>
+            <a href="/logout" class="text-danger"><i class="mdi mdi-logout"></i><span class="menu-text">Logout</span></a>
+          </li>
+        </ul>
+      </div>
+    </aside>
+
+    <div class="backdrop"></div>
+
+    <!-- Main Content Area -->
+    <div class="content">
+      <main class="page">
+        <!-- Page Head -->
+        <div class="page-head mb-4 d-flex justify-content-between align-items-center flex-wrap gap-2">
+          <div>
+            <h1 class="fw-bold mb-1"><i class="mdi mdi-account-plus text-primary me-2"></i>Create Employee Record</h1>
+            <p class="lead-sub text-muted">Add a new past or current employee appraisal record to the system repository</p>
+          </div>
+          <div class="d-flex gap-2">
+            <button type="button" id="btnQuickSample" class="btn btn-outline-warning btn-sm">
+              <i class="mdi mdi-lightning-bolt me-1"></i> Quick Fill Sample Data
+            </button>
+            <a href="/hr-portal" class="btn btn-secondary btn-sm">
+              <i class="mdi mdi-arrow-left me-1"></i> Back to Dashboard
+            </a>
+          </div>
+        </div>
+
+        <form id="createEmployeeForm">
+          <div class="row g-3">
+            <!-- Left Column: Personal & Appointment Details -->
+            <div class="col-xl-7">
+              <div class="card mb-3">
+                <div class="card-header">
+                  <h5 class="mb-0"><i class="mdi mdi-account-card-details text-primary me-2"></i>Personal & Appointment Information</h5>
+                </div>
+                <div class="card-body">
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label class="form-label fw-semibold">Employee Candidate Name <span class="text-danger">*</span></label>
+                      <input type="text" id="candidate_name" name="candidate_name" class="form-control" placeholder="e.g. Eleanor Vance" required>
+                    </div>
+
+                    <div class="col-md-6">
+                      <label class="form-label fw-semibold">Candidate Email Address</label>
+                      <input type="email" id="candidate_email" name="candidate_email" class="form-control" placeholder="eleanor.vance@ukmail.com">
+                    </div>
+
+                    <div class="col-md-6">
+                      <label class="form-label fw-semibold">Job Title / Designation <span class="text-danger">*</span></label>
+                      <input type="text" id="job_title" name="job_title" class="form-control" placeholder="e.g. Principal Data Architect" required>
+                    </div>
+
+                    <div class="col-md-6">
+                      <label class="form-label fw-semibold">Department</label>
+                      <input type="text" id="department" name="department" class="form-control" placeholder="e.g. Data Systems & Analytics">
+                    </div>
+
+                    <div class="col-12">
+                      <label class="form-label fw-semibold">Employer / Organization Name</label>
+                      <input type="text" id="organization" name="organization" class="form-control" value="M&J Enterprise Ltd (UK)">
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Employment Dates & Cycle -->
+              <div class="card mb-3">
+                <div class="card-header">
+                  <h5 class="mb-0"><i class="mdi mdi-calendar-range text-info me-2"></i>Employment Period & Appraisal Cycle</h5>
+                </div>
+                <div class="card-body">
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label class="form-label fw-semibold">Employment Start Date</label>
+                      <input type="text" id="start_date" name="start_date" class="form-control" placeholder="e.g. 01 March 2021">
+                    </div>
+
+                    <div class="col-md-6">
+                      <label class="form-label fw-semibold">Employment End Date</label>
+                      <input type="text" id="end_date" name="end_date" class="form-control" placeholder="e.g. 30 June 2025">
+                    </div>
+
+                    <div class="col-12">
+                      <label class="form-label fw-semibold">Appraisal Cycle Summary</label>
+                      <input type="text" id="appraisal_period" name="appraisal_period" class="form-control" placeholder="e.g. 2022 - 2025 (3 Annual Appraisal Cycles)">
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Performance Scores & Review Summary -->
+            <div class="col-xl-5">
+              <div class="card mb-3">
+                <div class="card-header">
+                  <h5 class="mb-0"><i class="mdi mdi-speedometer text-success me-2"></i>Performance Scores & Discipline</h5>
+                </div>
+                <div class="card-body">
+                  <div class="mb-3">
+                    <label class="form-label fw-semibold d-flex justify-content-between">
+                      <span>Overall Performance Score (1.0 - 5.0)</span>
+                      <span id="scoreValBadge" class="badge bg-primary font-monospace fs-6">4.7</span>
+                    </label>
+                    <input type="range" class="form-range" id="overall_score" name="overall_score" min="1.0" max="5.0" step="0.1" value="4.7">
+                  </div>
+
+                  <div class="mb-3">
+                    <label class="form-label fw-semibold d-flex justify-content-between">
+                      <span>Verified Attendance Rate (%)</span>
+                      <span id="attendanceValBadge" class="badge bg-success font-monospace fs-6">99.1%</span>
+                    </label>
+                    <input type="range" class="form-range" id="attendance_pct" name="attendance_pct" min="80.0" max="100.0" step="0.1" value="99.1">
+                  </div>
+
+                  <div class="mb-3">
+                    <label class="form-label fw-semibold">Disciplinary Record Status</label>
+                    <select id="disciplinary_record" name="disciplinary_record" class="form-select">
+                      <option value="Clean Record (No Warnings)">Clean Record (No Warnings)</option>
+                      <option value="Minor Verbal Warning (Resolved)">Minor Verbal Warning (Resolved)</option>
+                      <option value="Written Notice (Satisfactory Completion)">Written Notice (Satisfactory Completion)</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Performance Review Summary & Achievements -->
+              <div class="card mb-3">
+                <div class="card-header">
+                  <h5 class="mb-0"><i class="mdi mdi-text-box-search-outline text-warning me-2"></i>Review Summary & Achievements</h5>
+                </div>
+                <div class="card-body">
+                  <div class="mb-3">
+                    <label class="form-label fw-semibold">Performance Summary & Bulleted Achievements</label>
+                    <textarea id="summary_text" name="summary_text" class="form-control" rows="6" placeholder="PERFORMANCE SUMMARY REVIEW:&#10;• Successfully architected data pipeline...&#10;• Mentored junior engineers..."></textarea>
+                  </div>
+
+                  <button type="submit" class="btn btn-success w-100 p-2 fs-6">
+                    <i class="mdi mdi-check-circle me-1"></i> Save & Create Employee Record
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </form>
+      </main>
+
+      <!-- App Footer -->
+      <footer class="app-footer">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+          <div>© 2026 <strong class="text-gradient">NLC Referencing System</strong>.</div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Core Scripts -->
+  <script src="{{ url_for('static', filename='npm/jquery@3.7.1/dist/jquery.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='assets/js/app.js') }}"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const scoreRange = document.getElementById('overall_score');
+      const scoreBadge = document.getElementById('scoreValBadge');
+      const attRange = document.getElementById('attendance_pct');
+      const attBadge = document.getElementById('attendanceValBadge');
+
+      if (scoreRange && scoreBadge) {
+        scoreRange.addEventListener('input', () => scoreBadge.innerText = parseFloat(scoreRange.value).toFixed(1));
+      }
+      if (attRange && attBadge) {
+        attRange.addEventListener('input', () => attBadge.innerText = `${parseFloat(attRange.value).toFixed(1)}%`);
+      }
+
+      function showToast(message, type = 'success') {
+        const container = document.getElementById('toastContainer');
+        const toast = document.createElement('div');
+        toast.className = `toast-message toast-${type}`;
+        toast.innerHTML = `
+          <i class="mdi ${type === 'success' ? 'mdi-check-circle text-success' : 'mdi-alert-circle text-danger'} fs-5"></i>
+          <span>${message}</span>
+        `;
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateY(10px)';
+          setTimeout(() => toast.remove(), 300);
+        }, 4000);
+      }
+
+      // Quick Sample Data Filler
+      document.getElementById('btnQuickSample').addEventListener('click', () => {
+        document.getElementById('candidate_name').value = "Eleanor Vance";
+        document.getElementById('candidate_email').value = "eleanor.vance@ukmail.com";
+        document.getElementById('job_title').value = "Principal Data Architect";
+        document.getElementById('department').value = "Data Systems & Analytics";
+        document.getElementById('organization').value = "M&J Enterprise Ltd (UK)";
+        document.getElementById('start_date').value = "10 May 2020";
+        document.getElementById('end_date').value = "30 April 2025";
+        document.getElementById('appraisal_period').value = "2021 - 2025 (4 Annual Cycles)";
+        
+        scoreRange.value = 4.8;
+        scoreBadge.innerText = "4.8";
+        attRange.value = 99.3;
+        attBadge.innerText = "99.3%";
+
+        document.getElementById('summary_text').value = `ANNUAL PERFORMANCE REVIEW - ELEANOR VANCE
+Job Title: Principal Data Architect
+Department: Data Systems & Analytics
+
+Key Verified Achievements:
+• Designed high-scale distributed data warehouse serving 800,000 daily active queries with 99.99% reliability.
+• Reduced data processing pipeline execution time by 52% through query optimization and caching.
+• Spearheaded corporate data governance compliance initiatives in full alignment with UK GDPR guidelines.
+• Mentored 5 senior data engineers and earned the Annual Engineering Leadership Excellence Award.`;
+
+        showToast("Sample employee candidate data loaded!");
+      });
+
+      // Form Submit Handler
+      document.getElementById('createEmployeeForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const payload = {
+          candidate_name: document.getElementById('candidate_name').value,
+          candidate_email: document.getElementById('candidate_email').value,
+          job_title: document.getElementById('job_title').value,
+          department: document.getElementById('department').value,
+          organization: document.getElementById('organization').value,
+          start_date: document.getElementById('start_date').value,
+          end_date: document.getElementById('end_date').value,
+          appraisal_period: document.getElementById('appraisal_period').value,
+          overall_score: parseFloat(scoreRange.value),
+          attendance_pct: parseFloat(attRange.value),
+          disciplinary_record: document.getElementById('disciplinary_record').value,
+          summary_text: document.getElementById('summary_text').value
+        };
+
+        try {
+          const res = await fetch('/api/hr/create-employee', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json();
+
+          if (data.success) {
+            showToast(data.message);
+            setTimeout(() => {
+              window.location.href = '/hr-portal';
+            }, 1200);
+          } else {
+            showToast('Error: ' + data.message, 'error');
+          }
+        } catch (err) {
+          console.error(err);
+          showToast('Failed to create employee record.', 'error');
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>

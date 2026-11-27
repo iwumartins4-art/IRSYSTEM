@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HR dashboard | NLC Referencing System</title>
+
+  <link rel="icon" href="{{ url_for('static', filename='logo.png') }}" />
+  <link href="{{ url_for('static', filename='npm/bootstrap@5.3.3/dist/css/bootstrap.min.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='npm/@mdi/font@7.4.47/css/materialdesignicons.min.css') }}"
+    rel="stylesheet">
+  <link href="{{ url_for('static', filename='npm/remixicon@4.2.0/fonts/remixicon.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='assets/css/app.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='npm/apexcharts@3.49.1/dist/apexcharts.css') }}" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    .drag-drop-zone {
+      border: 2px dashed rgba(255, 255, 255, 0.15);
+      background: rgba(15, 20, 32, 0.5);
+      border-radius: 12px;
+      padding: 2.25rem 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .drag-drop-zone:hover,
+    .drag-drop-zone.dragover {
+      border-color: var(--bs-primary);
+      background: rgba(91, 61, 240, 0.08);
+      box-shadow: 0 0 20px rgba(91, 61, 240, 0.25);
+    }
+
+    .drag-drop-icon {
+      font-size: 2.5rem;
+      color: var(--bs-primary);
+      margin-bottom: 0.75rem;
+    }
+
+    .code-editor-textarea {
+      font-family: 'JetBrains Mono', monospace !important;
+      font-size: 0.85rem !important;
+      line-height: 1.6 !important;
+      background: rgba(10, 14, 23, 0.9) !important;
+      border: 1px solid rgba(255, 255, 255, 0.12) !important;
+      color: #e2e8f0 !important;
+      border-radius: 8px !important;
+      padding: 0.85rem 1rem !important;
+      resize: vertical;
+    }
+
+    .code-editor-textarea:focus {
+      border-color: #0ea5e9 !important;
+      box-shadow: 0 0 15px rgba(14, 165, 233, 0.25) !important;
+      outline: none;
+    }
+
+    .score-meter {
+      height: 8px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 0.4rem;
+    }
+
+    .score-meter-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #5b3df0, #0ea5e9);
+      border-radius: 999px;
+      transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .toast-container {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 3000;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      pointer-events: none;
+    }
+
+    .toast-message {
+      background: #151c2c;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-left: 4px solid var(--bs-primary);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      color: #f8fafc;
+      font-size: 0.9rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      pointer-events: auto;
+      animation: toastIn 0.3s ease forwards;
+    }
+
+    .toast-message.toast-success {
+      border-left-color: #22c55e;
+    }
+
+    .toast-message.toast-error {
+      border-left-color: #f43f5e;
+    }
+
+    @keyframes toastIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+  <link href="{{ url_for('static', filename='css/identity.css') }}" rel="stylesheet">
+</head>
+
+<body>
+  <div class="app">
+
+    <!-- Topbar Header -->
+    <header class="topbar">
+      <div class="topbar-brandzone">
+        <a href="/" class="brand">
+          <span class="brand-mark"><i class="mdi mdi-shield-half-full"></i></span>
+          <span class="brand-text">NLC Referencing</span>
+        </a>
+      </div>
+      <div class="topbar-inner">
+        <div class="topbar-left">
+          <button class="icon-btn" type="button" data-toggle="sidebar" title="Toggle menu" aria-label="Toggle menu">
+            <i class="mdi mdi-menu"></i>
+          </button>
+          <div class="topbar-search d-none d-md-block">
+            <i class="mdi mdi-magnify"></i>
+            <input type="text" id="topbarSearchInput" placeholder="Search employee records, references..."
+              aria-label="Search" />
+            <kbd>⌘K</kbd>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <!-- Compliance Badge -->
+          <div class="d-none d-lg-flex align-items-center me-3">
+            <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2">
+              <i class="mdi mdi-file-check-outline me-1"></i> HR workspace
+            </span>
+          </div>
+
+          <!-- Dark / Light Theme Mode Toggle -->
+          <button class="icon-btn" type="button" data-toggle="theme" title="Toggle theme">
+            <i class="mdi mdi-weather-night"></i>
+          </button>
+
+          <!-- Notifications Dropdown -->
+          <div class="dropdown me-2">
+            <button class="icon-btn" type="button" data-bs-toggle="dropdown" title="Notifications">
+              <i class="mdi mdi-bell-outline"></i><span class="badge-num">3</span>
+            </button>
+            <div class="dropdown-menu dropdown-menu-end dropdown-wide">
+              <div class="d-flex align-items-center justify-content-between px-3 py-2 border-bottom">
+                <h6 class="m-0 fw-bold">System Alerts</h6>
+                <span class="badge bg-primary-subtle text-primary">Live Audit</span>
+              </div>
+              <div class="notif-list">
+                <a href="#" class="notif-item dropdown-item">
+                  <span class="notif-ic bg-success-soft"><i class="mdi mdi-shield-check text-success"></i></span>
+                  <div class="notif-meta">
+                    <div>Reference signature recorded</div><small>Registry integrity check available</small>
+                  </div>
+                </a>
+                <a href="#" class="notif-item dropdown-item">
+                  <span class="notif-ic bg-info-soft"><i class="mdi mdi-brain text-info"></i></span>
+                  <div class="notif-meta">
+                    <div>Appraisal extraction ready</div><small>Review extracted details before issue</small>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Logged in User Profile Dropdown -->
+          <div class="dropdown">
+            <button class="icon-btn user-menu-btn" type="button" data-bs-toggle="dropdown">
+              <div class="avatar bg-primary text-white d-flex align-items-center justify-content-center fw-bold">HR
+              </div>
+              <span class="user-info">
+                <strong>{{ session.get('username', 'hr_admin') }}</strong>
+                <small>{{ session.get('organization', 'M&J Enterprise Ltd') }}</small>
+              </span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li>
+                <h6 class="dropdown-header">Logged in as {{ session.get('username') }}</h6>
+              </li>
+              <li><a class="dropdown-item" href="/hr-portal"><i class="mdi mdi-view-dashboard me-2"></i>HR Dashboard</a>
+              </li>
+              <li><a class="dropdown-item" href="/hr/mail-config"><i class="mdi mdi-email-cog me-2"></i>Mail Configuration</a>
+              </li>
+              <li><a class="dropdown-item" href="/hr/account"><i class="mdi mdi-account-cog me-2"></i>Account Settings</a>
+              </li>
+              <li><a class="dropdown-item" href="/verifier-portal"><i class="mdi mdi-qrcode-scan me-2"></i>Public
+                  Verifier</a></li>
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+              <li><a class="dropdown-item text-danger" href="/logout"><i class="mdi mdi-logout me-2"></i>Logout</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <a href="/" class="brand">
+          <span class="brand-mark"><i class="mdi mdi-shield-half-full"></i></span>
+          <span class="brand-text">NLC Referencing</span>
+        </a>
+      </div>
+      <div class="sidebar-inner">
+        <ul class="menu">
+          <li class="menu-caption">Main Navigation</li>
+          <li>
+            <a href="/" class="active"><i class="mdi mdi-home-outline"></i><span class="menu-text">Home
+                Portal</span></a>
+          </li>
+          <li class="menu-caption">HR Operations</li>
+          <li>
+            <a href="/hr-portal" class="active"><i class="mdi mdi-view-dashboard-outline"></i><span class="menu-text">HR
+                Dashboard</span></a>
+          </li>
+          <li>
+            <a href="/hr/create-employee"><i class="mdi mdi-account-plus"></i><span class="menu-text">Create
+                Employee</span><span class="menu-badge bg-success">New</span></a>
+          </li>
+          <li>
+            <a href="/hr/mail-config"><i class="mdi mdi-email-cog-outline"></i><span class="menu-text">Mail
+                Settings</span><span class="menu-badge bg-info">SMTP</span></a>
+          </li>
+          <li>
+            <a href="/verifier-portal"><i class="mdi mdi-qrcode-scan"></i><span class="menu-text">Public
+                Verification</span></a>
+          </li>
+
+          <li class="menu-caption">Account</li>
+          <li>
+            <a href="/hr/account"><i class="mdi mdi-account-cog-outline"></i><span
+                class="menu-text">Account Settings</span></a>
+          </li>
+          <li>
+            <a href="/logout" class="text-danger"><i class="mdi mdi-logout"></i><span
+                class="menu-text">Logout</span></a>
+          </li>
+        </ul>
+
+        <div class="sidebar-promo mt-auto">
+          <h6>Reference guidance</h6>
+          <p>Check source records before issue. References should be factual and relevant.</p>
+          <a href="/verifier-portal" class="btn btn-sm btn-light fw-bold">Test Verifier</a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="backdrop"></div>
+
+    <!-- Main Content Area -->
+    <div class="content">
+      <main class="page">
+        <!-- Page Head & Auto-Sign Control Bar -->
+        <div class="page-head mb-4 d-flex justify-content-between align-items-center flex-wrap gap-3 p-3 rounded bg-body-tertiary border">
+          <div>
+            <div class="d-flex align-items-center gap-2 mb-1">
+              <h1 class="fw-bold mb-0 fs-3">HR dashboard</h1>
+              <span id="autoSignBadge" class="badge {{ 'bg-success-subtle text-success border border-success-subtle' if auto_sign_enabled else 'bg-warning-subtle text-warning border border-warning-subtle' }} px-2 py-1">
+                <i class="mdi {{ 'mdi-file-check-outline text-success me-1' if auto_sign_enabled else 'mdi-pause-circle text-warning me-1' }}"></i>
+                <span id="autoSignBadgeText">{{ 'AUTO-SIGN: ACTIVATED' if auto_sign_enabled else 'AUTO-SIGN: PAUSED' }}</span>
+              </span>
+            </div>
+            <p class="lead-sub text-muted mb-0">Review appraisal records, prepare references, and track registry checks.</p>
+          </div>
+
+          <div class="d-flex align-items-center gap-3 flex-wrap">
+            <!-- Auto-Sign Mode Toggle Switch -->
+            <div class="form-check form-switch card-ribbon p-2 px-3 rounded bg-dark border border-secondary-subtle d-flex align-items-center gap-2 mb-0">
+              <input class="form-check-input ms-0 me-2" type="checkbox" id="autoSignToggle" style="cursor: pointer; width: 2.5em; height: 1.25em;" {{ 'checked' if auto_sign_enabled else '' }}>
+              <label class="form-check-label fw-bold small text-nowrap me-1" for="autoSignToggle" style="cursor: pointer;">
+                <i class="mdi mdi-file-sign text-warning me-1"></i> Automatic issue
+              </label>
+            </div>
+
+            <a href="/hr/create-employee" class="btn btn-primary btn-sm">
+              <i class="mdi mdi-account-plus me-1"></i> Create Employee Record
+            </a>
+          </div>
+        </div>
+
+        <!-- Auto-Sign Informational System Banner -->
+        <div id="autoSignAlertBanner" class="alert alert-info border-info-subtle mb-4 d-flex align-items-center justify-content-between flex-wrap gap-2" style="{{ '' if auto_sign_enabled else 'display: none !important;' }}">
+          <div class="d-flex align-items-center gap-2">
+            <i class="mdi mdi-file-check-outline fs-3 text-info me-1"></i>
+            <div>
+              <strong class="d-block">Automatic issue is enabled</strong>
+              <small class="text-body-secondary">New candidate applications and uploaded appraisal records may be processed and issued automatically. Review the setting before changing it.</small>
+            </div>
+          </div>
+          <button type="button" class="btn btn-xs btn-outline-info" id="btnToggleAutoSignQuick">
+            <i class="mdi mdi-pause me-1"></i> Pause Auto-Sign
+          </button>
+        </div>
+
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for category, message in messages %}
+        <div
+          class="alert alert-{{ 'danger' if category == 'danger' else ('success' if category == 'success' else 'info') }} alert-dismissible fade show mb-4"
+          role="alert">
+          <i class="mdi mdi-information-outline me-2"></i> {{ message }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        <!-- KPI Row -->
+        <div class="row g-3 mb-4">
+          <div class="col-md-6 col-xl-3">
+            <div class="card stat-tile h-100 card-ribbon">
+              <div class="d-flex justify-content-between mb-2">
+                <div class="stat-icon-wrap"><i class="mdi mdi-file-document-multiple"></i></div>
+                <span class="stat-delta up"><i class="mdi mdi-check"></i>Active</span>
+              </div>
+              <div class="stat-label">Appraisal records</div>
+              <div class="stat-value" id="kpiAppraisalsCount">{{ appraisals|length }}</div>
+              <div class="text-muted small mt-1">Multi-period records parsed</div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-xl-3">
+            <div class="card stat-tile h-100 card-ribbon ribbon-cool">
+              <div class="d-flex justify-content-between mb-2">
+                <div class="stat-icon-wrap cool"><i class="mdi mdi-certificate"></i></div>
+                <span class="stat-delta up"><i class="mdi mdi-lock"></i>SHA-256</span>
+              </div>
+              <div class="stat-label">References Issued</div>
+              <div class="stat-value" id="kpiReferencesCount">{{ references|length }}</div>
+              <div class="text-muted small mt-1">SHA-256 signature on issued references</div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-xl-3">
+            <div class="card stat-tile h-100 card-ribbon ribbon-mint">
+              <div class="d-flex justify-content-between mb-2">
+                <div class="stat-icon-wrap mint"><i class="mdi mdi-qrcode-scan"></i></div>
+                <span class="stat-delta up"><i class="mdi mdi-history"></i>Recorded</span>
+              </div>
+              <div class="stat-label">Verification checks</div>
+              <div class="stat-value">{{ verifications_count if verifications_count is defined else 12 }}</div>
+              <div class="text-muted small mt-1">QR Code & ID lookups</div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-xl-3">
+            <div class="card stat-tile h-100 card-ribbon ribbon-amber">
+              <div class="d-flex justify-content-between mb-2">
+                <div class="stat-icon-wrap amber"><i class="mdi mdi-shield-check"></i></div>
+                <span class="stat-delta up"><i class="mdi mdi-cog-outline"></i>{{ 'On' if auto_sign_enabled else 'Off' }}</span>
+              </div>
+              <div class="stat-label">Automatic issue</div>
+              <div class="stat-value">{{ 'On' if auto_sign_enabled else 'Off' }}</div>
+              <div class="text-muted small mt-1">Current system setting</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Appraisal document review workspace -->
+        <div class="row g-3 mb-4">
+          <!-- Left: Upload & Direct Text Editor -->
+          <div class="col-xl-6">
+            <div class="card h-100">
+              <div class="card-header d-flex justify-content-between align-items-center">
+                <div>
+                  <h5 class="mb-0"><i class="mdi mdi-cloud-upload text-primary me-2"></i>Document Ingestion & Parsing
+                  </h5>
+                  <p class="small text-muted mb-0">Upload PDF, DOCX, or paste text to extract details for review</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <form id="uploadForm" enctype="multipart/form-data">
+                  <div class="drag-drop-zone" id="dropZone">
+                    <input type="file" id="fileInput" accept=".pdf,.docx,.txt" style="display: none;">
+                    <div class="drag-drop-icon">
+                      <i class="mdi mdi-file-document-outline"></i>
+                    </div>
+                    <h5 class="fw-bold mb-1">Drag & Drop Appraisal File Here</h5>
+                    <p class="small text-muted mb-3">Supports PDF, Microsoft Word (.docx), or Text (.txt)</p>
+                    <button type="button" class="btn btn-sm btn-outline-primary"
+                      onclick="document.getElementById('fileInput').click()">
+                      <i class="mdi mdi-folder-open me-1"></i> Browse Computer
+                    </button>
+                    <div id="selectedFileName" class="mt-2 small fw-bold text-info" style="display: none;"></div>
+                  </div>
+
+                  <button type="submit" class="btn btn-primary w-100 mt-3">
+                    <i class="mdi mdi-text-search me-1"></i> Extract appraisal details
+                  </button>
+                </form>
+
+                <!-- Direct Text Ingestion Section -->
+                <div class="border-top mt-4 pt-3">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h6 class="fw-bold mb-0 text-muted"><i class="mdi mdi-code-tags text-info me-1"></i> Direct Text
+                      Ingestion</h6>
+                    <div>
+                      <button type="button" id="btnLoadSampleText" class="btn btn-xs btn-soft-warning me-1">
+                        <i class="mdi mdi-lightning-bolt me-1"></i> Sample Data
+                      </button>
+                      <button type="button" id="btnClearText" class="btn btn-xs btn-soft-secondary">
+                        <i class="mdi mdi-eraser me-1"></i> Clear
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="mb-2">
+                    <label class="form-label small text-muted mb-1 d-flex justify-content-between">
+                      <span>Candidate Name (Optional Override)</span>
+                      <span class="text-dim">Auto-detected if blank</span>
+                    </label>
+                    <input type="text" id="pasteCandidateName" class="form-control form-control-sm"
+                      placeholder="e.g. Alexander Wright">
+                  </div>
+
+                  <div class="mb-3">
+                    <label class="form-label small text-muted mb-1 d-flex justify-content-between">
+                      <span>Raw Appraisal Document Text</span>
+                      <span id="charCountPill" class="badge bg-secondary-subtle text-secondary">0 chars</span>
+                    </label>
+                    <textarea id="pasteText" class="form-control code-editor-textarea" rows="5"
+                      placeholder="PERFORMANCE APPRAISAL SUMMARY RECORD&#10;Employee Name: Alexander Wright&#10;Job Title: Lead Cloud Infrastructure Engineer..."></textarea>
+                  </div>
+
+                  <button type="button" id="btnAnalyzeText" class="btn btn-info w-100">
+                    <i class="mdi mdi-text-search me-1"></i> Process and extract details
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Extracted appraisal details -->
+          <div class="col-xl-6">
+            <div class="card h-100 d-flex flex-column justify-content-between">
+              <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="mdi mdi-file-document-check-outline text-success me-2"></i>Extracted appraisal details</h5>
+                <span id="nlpStatusBadge" class="badge badge-soft-secondary">Awaiting Input</span>
+              </div>
+
+              <div class="card-body">
+                <!-- Placeholder when no document parsed -->
+                <div id="nlpOutputPlaceholder" class="text-center py-5">
+                  <div class="avatar avatar-xl bg-primary-soft text-primary mx-auto mb-3">
+                    <i class="mdi mdi-microchip fs-2"></i>
+                  </div>
+                  <h5 class="fw-bold mb-1">No Appraisal Processed Yet</h5>
+                  <p class="text-muted small mx-auto max-w-360">Upload an appraisal file or paste review text on the
+                    left to extract ratings, attendance, and achievements in real time.</p>
+                </div>
+
+                <!-- Extracted Results Panel -->
+                <div id="nlpOutputDetails" style="display: none;">
+                  <div class="row g-2 mb-3">
+                    <div class="col-6">
+                      <div class="p-2 border rounded bg-body-tertiary">
+                        <span class="small text-muted d-block text-uppercase fw-bold">Candidate</span>
+                        <strong id="nlpCandidate" class="fs-6 text-body">-</strong>
+                      </div>
+                    </div>
+                    <div class="col-6">
+                      <div class="p-2 border rounded bg-body-tertiary">
+                        <span class="small text-muted d-block text-uppercase fw-bold">Job Title</span>
+                        <strong id="nlpJobTitle" class="fs-6 text-body">-</strong>
+                      </div>
+                    </div>
+                    <div class="col-6">
+                      <div class="p-2 border rounded bg-body-tertiary">
+                        <div class="d-flex justify-content-between">
+                          <span class="small text-muted text-uppercase fw-bold">Rating Score</span>
+                          <strong id="nlpScore" class="text-primary font-monospace">-</strong>
+                        </div>
+                        <div class="score-meter">
+                          <div class="score-meter-fill" id="scoreMeterFill" style="width: 0%;"></div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-6">
+                      <div class="p-2 border rounded bg-body-tertiary">
+                        <span class="small text-muted d-block text-uppercase fw-bold">Verified Attendance</span>
+                        <strong id="nlpAttendance" class="text-success font-monospace">-</strong>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="mb-3">
+                    <h6 class="fw-bold text-muted small text-uppercase mb-2">
+                      <i class="mdi mdi-format-list-checks text-warning me-1"></i> Key Objective Achievements Extracted:
+                    </h6>
+                    <ul id="nlpAchievements" class="small text-body ps-3 mb-0">
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Issue Reference CTA -->
+              <div id="issueSection" class="card-footer bg-transparent border-top p-3" style="display: none;">
+                <button id="btnIssueReference" class="btn btn-success w-100">
+                  <i class="mdi mdi-pen-lock me-1"></i> Digital Sign & Issue Official Reference Letter
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PAST EMPLOYEES & APPRAISAL RECORDS TABLE -->
+        <div class="card mb-4">
+          <div class="card-header d-flex flex-wrap align-items-center justify-content-between gap-2">
+            <div>
+              <h5 class="mb-0"><i class="mdi mdi-account-group text-primary me-2"></i>Past Employees & Appraisal Records
+              </h5>
+              <p class="small text-muted mb-0">Verified employment history and objective performance scores for former
+                staff</p>
+            </div>
+            <div class="d-flex gap-2">
+              <input type="text" id="appraisalSearchInput" class="form-control form-control-sm"
+                placeholder="Search employee or job title..." style="width: 240px;">
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0" id="appraisalsTable">
+              <thead class="table-light">
+                <tr>
+                  <th>Employee Candidate</th>
+                  <th>Job Title & Department</th>
+                  <th>Employment Dates</th>
+                  <th>Appraisal Score</th>
+                  <th>Attendance</th>
+                  <th>Disciplinary Status</th>
+                  <th>Reference Status</th>
+                  <th class="text-end">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for app in appraisals %}
+                <tr>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <div
+                        class="avatar avatar-sm bg-primary-subtle text-primary rounded-circle d-flex align-items-center justify-content-center fw-bold">
+                        {{ app.candidate_name[:2].upper() }}
+                      </div>
+                      <div>
+                        <div class="fw-bold text-body">{{ app.candidate_name }}</div>
+                        <small class="text-muted">{{ app.candidate_email or 'candidate@ukmail.com' }}</small>
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="fw-semibold">{{ app.job_title }}</div>
+                    <small class="text-muted">{{ app.department or 'Operations & Tech' }}</small>
+                  </td>
+                  <td>
+                    <small class="font-monospace text-muted">{{ app.start_date or '01 Mar 2021' }} to {{ app.end_date or
+                      '15 Jun 2025' }}</small>
+                  </td>
+                  <td>
+                    <span class="badge bg-primary-subtle text-primary border border-primary-subtle font-monospace">{{
+                      app.overall_score }} / 5.0</span>
+                  </td>
+                  <td>
+                    <span class="badge bg-success-subtle text-success border border-success-subtle font-monospace">{{
+                      app.attendance_pct }}%</span>
+                  </td>
+                  <td>
+                    <small class="text-body">{{ app.disciplinary_record }}</small>
+                  </td>
+                  <td>
+                    {% if app.status == 'REFERENCE_GENERATED' %}
+                    <span class="badge bg-success-subtle text-success"><i class="mdi mdi-check-circle me-1"></i>
+                      Reference Issued</span>
+                    {% else %}
+                    <span class="badge bg-secondary-subtle text-secondary">Pending Signature</span>
+                    {% endif %}
+                  </td>
+                  <td class="text-end text-nowrap">
+                    <button class="btn btn-xs btn-outline-primary btn-issue-existing me-1" data-id="{{ app.id }}"
+                      title="Sign & Issue Reference">
+                      <i class="mdi mdi-feather me-1"></i> Sign & Issue
+                    </button>
+                    <button class="btn btn-xs btn-outline-info btn-edit-appraisal me-1" data-id="{{ app.id }}"
+                      title="Edit Appraisal Record">
+                      <i class="mdi mdi-pencil me-1"></i> Edit
+                    </button>
+                    <button class="btn btn-xs btn-outline-danger btn-delete-appraisal" data-id="{{ app.id }}"
+                      data-name="{{ app.candidate_name }}" title="Delete Appraisal Record">
+                      <i class="mdi mdi-trash-can-outline me-1"></i> Delete
+                    </button>
+                  </td>
+                </tr>
+                {% else %}
+                <tr>
+                  <td colspan="8" class="text-center text-muted py-4">No past employee appraisal records found. Upload
+                    one above to get started.</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Table Pagination Footer -->
+          <div class="card-footer d-flex flex-wrap align-items-center justify-content-between gap-2 py-3 border-top"
+            id="appraisalPaginationFooter">
+            <div class="small text-muted" id="paginationInfo">
+              Showing <span id="pageStart">0</span> to <span id="pageEnd">0</span> of <span id="totalRecords">0</span>
+              records
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <label class="small text-muted me-1 mb-0">Rows per page:</label>
+              <select id="pageSizeSelect" class="form-select form-select-sm" style="width: 75px;">
+                <option value="5" selected>5</option>
+                <option value="10">10</option>
+                <option value="25">25</option>
+              </select>
+              <nav aria-label="Table pagination">
+                <ul class="pagination pagination-sm mb-0">
+                  <li class="page-item" id="btnPrevPage">
+                    <button class="page-link" type="button" aria-label="Previous">
+                      <i class="mdi mdi-chevron-left me-1"></i>Previous
+                    </button>
+                  </li>
+                  <li class="page-item disabled" id="currentPagePill">
+                    <span class="page-link font-monospace" id="pageNumDisplay">Page 1 of 1</span>
+                  </li>
+                  <li class="page-item" id="btnNextPage">
+                    <button class="page-link" type="button" aria-label="Next">
+                      Next<i class="mdi mdi-chevron-right ms-1"></i>
+                    </button>
+                  </li>
+                </ul>
+              </nav>
+            </div>
+          </div>
+        </div>
+
+        <!-- ISSUED REFERENCES CATALOG -->
+        <div class="card mb-4">
+          <div class="card-header d-flex justify-content-between align-items-center">
+            <div>
+              <h5 class="mb-0"><i class="mdi mdi-certificate text-success me-2"></i>Issued References Catalog</h5>
+              <p class="small text-muted mb-0">Cryptographically signed credentials with SHA-256 fingerprint & QR code
+              </p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="row g-3">
+              {% for ref in references %}
+              <div class="col-md-6 col-xl-4">
+                <div class="card border h-100 position-relative">
+                  <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                      <span class="badge bg-primary-subtle text-primary font-monospace">{{ ref.reference_id }}</span>
+                      <span class="badge bg-success-subtle text-success"><i
+                          class="mdi mdi-check-decagram me-1"></i>VERIFIED</span>
+                    </div>
+
+                    <h5 class="fw-bold mb-1">{{ ref.candidate_name }}</h5>
+                    <p class="small text-muted mb-3">{{ ref.job_title }} &bull; {{ ref.former_employer }}</p>
+
+                    <div class="p-2 rounded bg-body-tertiary border mb-3">
+                      <div class="small text-muted text-uppercase fw-bold mb-1">SHA-256 Fingerprint</div>
+                      <div class="font-monospace small text-muted text-truncate">{{ ref.sha256_hash }}</div>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                      <button class="btn btn-sm btn-outline-secondary w-50 btn-inspect-ref"
+                        data-refid="{{ ref.reference_id }}" data-candidate="{{ ref.candidate_name }}"
+                        data-hash="{{ ref.sha256_hash }}" data-pdf="{{ ref.pdf_filename }}">
+                        <i class="mdi mdi-eye me-1"></i> Inspect
+                      </button>
+                      <a href="/verify/{{ ref.reference_id }}" target="_blank" class="btn btn-sm btn-primary w-50">
+                        <i class="mdi mdi-qrcode-scan me-1"></i> Verify
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              {% else %}
+              <div class="col-12 text-center text-muted py-4">
+                <i class="mdi mdi-folder-open fs-1 opacity-50 d-block mb-2"></i>
+                No reference credentials issued yet. Sign an appraisal above to generate one.
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+
+      </main>
+
+      <!-- App Footer -->
+      <footer class="app-footer">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+          <div>© 2026 <strong class="text-gradient">NLC Referencing System</strong>.</div>
+          <div class="d-flex gap-3">
+            <a href="/verifier-portal" class="text-muted small">Public Verifier</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Reference Credential Inspector Modal -->
+  <div class="modal fade" id="referenceModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title"><i class="mdi mdi-certificate text-success me-2"></i>Verified Reference Credential
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="text-center mb-3">
+            <span class="badge bg-primary-subtle text-primary font-monospace mb-2" id="modalRefId">-</span>
+            <h4 class="fw-bold mb-1" id="modalCandidate">-</h4>
+            <p class="text-muted small" id="modalJobTitle">-</p>
+          </div>
+
+          <div class="p-3 border rounded bg-body-tertiary mb-3">
+            <label class="small text-muted font-monospace text-uppercase fw-bold mb-1">SHA-256 Cryptographic
+              Signature</label>
+            <div id="modalHash" class="font-monospace small text-success bg-dark text-break p-2 rounded"></div>
+          </div>
+
+          <div class="text-center p-3 border rounded bg-light mb-3">
+            <div class="d-flex justify-content-center mb-2">
+              <img id="modalQrImg" src="" alt="QR Barcode" style="width: 105px; height: 105px; background: white; padding: 4px; border-radius: 6px;" class="border shadow-sm">
+            </div>
+            <div class="small text-muted font-monospace mb-1">Mobile Scan Target URL:</div>
+            <div id="modalDomainLink" class="small font-monospace text-primary fw-bold text-break">https://www.nlcsystem.com/verify/...</div>
+          </div>
+
+          <div class="d-flex gap-2">
+            <a id="modalPublicLink" href="#" target="_blank" class="btn btn-primary w-50"><i
+                class="mdi mdi-globe me-1"></i> Verify Online</a>
+            <a id="modalPdfLink" href="#" class="btn btn-outline-secondary w-50"><i class="mdi mdi-file-pdf me-1"></i>
+              Download PDF</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Appraisal Record Modal -->
+  <div class="modal fade" id="editAppraisalModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title"><i class="mdi mdi-pencil-box text-info me-2"></i>Edit Employee Appraisal Record</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="editAppraisalForm">
+          <div class="modal-body">
+            <input type="hidden" id="editAppraisalId">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label small fw-bold text-muted">Candidate Full Name</label>
+                <input type="text" id="editCandidateName" class="form-control" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-bold text-muted">Candidate Email</label>
+                <input type="email" id="editCandidateEmail" class="form-control" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-bold text-muted">Job Title</label>
+                <input type="text" id="editJobTitle" class="form-control" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-bold text-muted">Department</label>
+                <input type="text" id="editDepartment" class="form-control">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-bold text-muted">Organization / Former Employer</label>
+                <input type="text" id="editOrganization" class="form-control">
+              </div>
+              <div class="col-md-3">
+                <label class="form-label small fw-bold text-muted">Start Date</label>
+                <input type="text" id="editStartDate" class="form-control" placeholder="01 Jan 2021">
+              </div>
+              <div class="col-md-3">
+                <label class="form-label small fw-bold text-muted">End Date</label>
+                <input type="text" id="editEndDate" class="form-control" placeholder="15 Jun 2025">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label small fw-bold text-muted">Overall Rating (0 - 5.0)</label>
+                <input type="number" id="editOverallScore" class="form-control" step="0.1" min="0" max="5" required>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label small fw-bold text-muted">Attendance Rate (%)</label>
+                <input type="number" id="editAttendancePct" class="form-control" step="0.1" min="0" max="100" required>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label small fw-bold text-muted">Disciplinary Record Status</label>
+                <input type="text" id="editDisciplinaryRecord" class="form-control" placeholder="Clean Record">
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="button" id="btnSaveEditAppraisal" class="btn btn-info"><i
+                class="mdi mdi-content-save me-1"></i> Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div class="modal fade" id="deleteAppraisalModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header border-bottom-0">
+          <h5 class="modal-title text-danger"><i class="mdi mdi-alert-circle me-2"></i>Delete Employee Record</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body text-center py-4">
+          <div
+            class="avatar avatar-xl bg-danger-subtle text-danger rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center">
+            <i class="mdi mdi-trash-can-outline fs-1"></i>
+          </div>
+          <h5 class="fw-bold mb-2">Are you sure?</h5>
+          <p class="text-muted small mb-0">You are about to delete the appraisal record for <strong
+              id="deleteCandidateName" class="text-body">-</strong>.</p>
+          <p class="text-danger small mt-1">This action cannot be undone and will delete associated reference letters.
+          </p>
+        </div>
+        <div class="modal-footer border-top-0 justify-content-center">
+          <button type="button" class="btn btn-outline-secondary px-4" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" id="btnConfirmDelete" class="btn btn-danger px-4"><i class="mdi mdi-trash-can me-1"></i>
+            Confirm Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Auto-Sign Mode Confirmation Modal ("Sweet Modal") -->
+  <div class="modal fade" id="autoSignConfirmModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg">
+        <div class="modal-header border-bottom-0 pb-0">
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body text-center py-3 px-4">
+          <div id="autoSignModalIconWrap" class="avatar avatar-xl rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center">
+            <i id="autoSignModalIcon" class="mdi fs-1"></i>
+          </div>
+
+          <h4 id="autoSignModalTitle" class="fw-bold mb-2">Confirm Auto-Sign Mode</h4>
+          <p id="autoSignModalDesc" class="text-muted small mb-3">Are you sure you want to change the automatic-issue setting?</p>
+          
+          <div class="p-3 rounded bg-body-tertiary border text-start">
+            <div class="d-flex align-items-center gap-2 mb-1">
+              <i class="mdi mdi-shield-check text-success"></i>
+              <strong class="small" id="autoSignModalDetailHead">System Behavior</strong>
+            </div>
+            <p class="small text-muted mb-0" id="autoSignModalDetailBody">Candidate requests may be issued automatically when this setting is enabled.</p>
+          </div>
+        </div>
+
+        <div class="modal-footer border-top-0 justify-content-center gap-2 pb-4">
+          <button type="button" id="btnCancelAutoSignModal" class="btn btn-outline-secondary px-4 fw-semibold" data-bs-dismiss="modal">
+            Cancel
+          </button>
+          <button type="button" id="btnConfirmAutoSignModal" class="btn px-4 fw-semibold shadow-sm">
+            <i class="mdi mdi-check-circle me-1"></i> Confirm Change
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Core Scripts -->
+  <script src="{{ url_for('static', filename='npm/jquery@3.7.1/dist/jquery.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='assets/js/app.js') }}"></script>
+
+  <!-- Dashboard Functionality JS -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      let currentAppraisalId = null;
+
+      // Toast Notification Utility
+      function showToast(message, type = 'success') {
+        const container = document.getElementById('toastContainer');
+        const toast = document.createElement('div');
+        toast.className = `toast-message toast-${type}`;
+        toast.innerHTML = `
+          <i class="mdi ${type === 'success' ? 'mdi-check-circle text-success' : 'mdi-alert-circle text-danger'} fs-5"></i>
+          <span>${message}</span>
+        `;
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateY(10px)';
+          setTimeout(() => toast.remove(), 300);
+        }, 4000);
+      }
+
+      // Drag and Drop Zone Logic
+      const dropZone = document.getElementById('dropZone');
+      const fileInput = document.getElementById('fileInput');
+      const selectedFileName = document.getElementById('selectedFileName');
+
+      if (dropZone && fileInput) {
+        ['dragenter', 'dragover'].forEach(evt => {
+          dropZone.addEventListener(evt, (e) => { e.preventDefault(); dropZone.classList.add('dragover'); });
+        });
+        ['dragleave', 'drop'].forEach(evt => {
+          dropZone.addEventListener(evt, (e) => { e.preventDefault(); dropZone.classList.remove('dragover'); });
+        });
+        dropZone.addEventListener('drop', (e) => {
+          if (e.dataTransfer.files.length) {
+            fileInput.files = e.dataTransfer.files;
+            displayFileName(fileInput.files[0].name);
+          }
+        });
+        fileInput.addEventListener('change', () => {
+          if (fileInput.files.length) displayFileName(fileInput.files[0].name);
+        });
+        function displayFileName(name) {
+          selectedFileName.style.display = 'block';
+          selectedFileName.innerHTML = `<i class="mdi mdi-file-check me-1"></i> Selected: ${name}`;
+        }
+      }
+
+      // Upload Form Submit
+      document.getElementById('uploadForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!fileInput.files[0]) {
+          showToast('Please select or drop a file first.', 'error');
+          return;
+        }
+        const formData = new FormData();
+        formData.append('file', fileInput.files[0]);
+
+        try {
+          const res = await fetch('/api/hr/upload', { method: 'POST', body: formData });
+          const data = await res.json();
+          if (data.success) {
+            renderNLPData(data);
+            showToast('Appraisal details extracted.');
+          } else {
+            showToast('Upload error: ' + data.message, 'error');
+          }
+        } catch (err) {
+          console.error(err);
+          showToast('Server error during document upload.', 'error');
+        }
+      });
+
+      // Quick Sample & Clear Text Handlers
+      const pasteTextarea = document.getElementById('pasteText');
+      const pasteNameInput = document.getElementById('pasteCandidateName');
+      const charCountPill = document.getElementById('charCountPill');
+
+      if (pasteTextarea && charCountPill) {
+        pasteTextarea.addEventListener('input', () => {
+          charCountPill.innerText = `${pasteTextarea.value.length} chars`;
+        });
+      }
+
+      document.getElementById('btnLoadSampleText').addEventListener('click', () => {
+        pasteNameInput.value = "Alexander Wright";
+        pasteTextarea.value = `ANNUAL EMPLOYEE PERFORMANCE APPRAISAL RECORD
+M&J Enterprise Ltd (UK) — Human Resources & Performance Audit
+
+1. EMPLOYEE & APPOINTMENT DETAILS
+• Employee Name: Alexander Wright
+• Job Title: Lead Cloud Infrastructure Engineer
+• Department: Technology & Infrastructure Operations
+• Organization: M&J Enterprise Ltd (UK)
+• Dates of Employment: 15 January 2021 to 30 May 2025
+
+2. OBJECTIVE PERFORMANCE METRICS & AUDIT SCORES
+Appraisal Period 1 (2022/2023): Score 4.7 / 5.0 — Exceeds Expectations
+Appraisal Period 2 (2023/2024): Score 4.9 / 5.0 — Outstanding Performance
+Appraisal Period 3 (2024/2025): Score 4.8 / 5.0 — Exceeds Expectations
+
+Overall Performance Score: 4.8 / 5.0 (Exceeds Expectations)
+Verified Attendance Record: 99.4% Presence Rate across 4 years.
+Disciplinary Record: Clean Record (No disciplinary warnings or formal actions).
+
+3. VERIFIED KEY ACHIEVEMENTS & RESPONSIBILITIES:
+• Architected multi-region AWS cloud infrastructure supporting 1.2 million concurrent active users with 99.99% uptime.
+• Engineered zero-downtime Kubernetes deployment pipeline reducing software release cycle duration by 60%.
+• Spearheaded enterprise infrastructure security audit achieving ISO 27001 & SOC 2 Type II compliance accreditation.
+• Mentored and upskilled a team of 8 junior DevOps engineers, receiving the Annual Corporate Excellence Award.
+• Optimized cloud computing resource allocation, saving over £180,000 in annual infrastructure hosting expenditure.`;
+        charCountPill.innerText = `${pasteTextarea.value.length} chars`;
+        showToast('Sample appraisal data loaded!');
+      });
+
+      document.getElementById('btnClearText').addEventListener('click', () => {
+        pasteNameInput.value = '';
+        pasteTextarea.value = '';
+        charCountPill.innerText = '0 chars';
+      });
+
+      // Analyze Pasted Text
+      document.getElementById('btnAnalyzeText').addEventListener('click', async () => {
+        const raw_text = pasteTextarea.value;
+        const candidate_name = pasteNameInput.value;
+
+        if (!raw_text) {
+          showToast('Please paste appraisal text first.', 'error');
+          return;
+        }
+
+        try {
+          const res = await fetch('/api/hr/upload', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ raw_text, candidate_name })
+          });
+          const data = await res.json();
+          if (data.success) {
+            renderNLPData(data);
+            showToast('Appraisal details extracted.');
+          } else {
+            showToast('Analysis error: ' + data.message, 'error');
+          }
+        } catch (err) {
+          console.error(err);
+          showToast('Server error during text analysis.', 'error');
+        }
+      });
+
+      function renderNLPData(data) {
+        currentAppraisalId = data.appraisal.id;
+        document.getElementById('nlpOutputPlaceholder').style.display = 'none';
+        document.getElementById('nlpOutputDetails').style.display = 'block';
+        document.getElementById('issueSection').style.display = 'block';
+
+        document.getElementById('nlpStatusBadge').innerText = 'Details extracted';
+        document.getElementById('nlpStatusBadge').className = 'badge bg-success';
+
+        document.getElementById('nlpCandidate').innerText = data.appraisal.candidate_name;
+        document.getElementById('nlpJobTitle').innerText = data.appraisal.job_title;
+        document.getElementById('nlpScore').innerText = `${data.appraisal.overall_score} / 5.0`;
+
+        const scorePct = Math.min(100, (data.appraisal.overall_score / 5.0) * 100);
+        document.getElementById('scoreMeterFill').style.width = `${scorePct}%`;
+        document.getElementById('nlpAttendance').innerText = `${data.appraisal.attendance_pct}%`;
+
+        const achList = document.getElementById('nlpAchievements');
+        achList.innerHTML = '';
+        const achievements = data.extracted_nlp.key_achievements || [];
+        achievements.forEach(ach => {
+          const li = document.createElement('li');
+          li.className = 'mb-1';
+          li.innerHTML = `<i class="mdi mdi-check text-success me-1"></i> ${ach}`;
+          achList.appendChild(li);
+        });
+      }
+
+      // Issue Reference Action
+      document.getElementById('btnIssueReference').addEventListener('click', async () => {
+        if (!currentAppraisalId) return;
+        try {
+          const res = await fetch('/api/hr/issue-reference', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ appraisal_id: currentAppraisalId })
+          });
+          const data = await res.json();
+          if (data.success) {
+            showToast(`Reference Letter ${data.reference.reference_id} issued!`);
+            setTimeout(() => {
+              window.location.href = `/verify/${data.reference.reference_id}`;
+            }, 1200);
+          } else {
+            showToast('Error issuing reference: ' + data.message, 'error');
+          }
+        } catch (err) {
+          console.error(err);
+          showToast('Failed to issue reference letter.', 'error');
+        }
+      });
+
+      // Auto-Sign Mode Toggle & Confirmation Modal Handler
+      let currentAutoSignState = {{ 'true' if auto_sign_enabled else 'false' }};
+      let pendingAutoSignState = false;
+      let autoSignConfirmModal = null;
+
+      function getAutoSignModal() {
+        if (!autoSignConfirmModal) {
+          const modalEl = document.getElementById('autoSignConfirmModal');
+          if (modalEl) autoSignConfirmModal = new bootstrap.Modal(modalEl);
+        }
+        return autoSignConfirmModal;
+      }
+
+      function promptAutoSignToggle(targetState) {
+        pendingAutoSignState = targetState;
+        const iconWrap = document.getElementById('autoSignModalIconWrap');
+        const icon = document.getElementById('autoSignModalIcon');
+        const title = document.getElementById('autoSignModalTitle');
+        const desc = document.getElementById('autoSignModalDesc');
+        const detailHead = document.getElementById('autoSignModalDetailHead');
+        const detailBody = document.getElementById('autoSignModalDetailBody');
+        const btnConfirm = document.getElementById('btnConfirmAutoSignModal');
+
+        if (targetState) {
+          if (iconWrap) iconWrap.className = 'avatar avatar-xl rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center bg-success-subtle text-success';
+          if (icon) icon.className = 'mdi mdi-file-sign fs-1 text-success';
+          if (title) title.innerText = 'Enable automatic issue?';
+          if (desc) desc.innerText = 'When enabled, candidate requests can be issued automatically after processing.';
+          if (detailHead) detailHead.innerText = 'What this changes';
+          if (detailBody) detailBody.innerText = 'New candidate requests may be issued without manual review. HR can review audit entries and revoke issued references.';
+          if (btnConfirm) {
+            btnConfirm.className = 'btn btn-success px-4 fw-semibold shadow-sm';
+            btnConfirm.innerHTML = '<i class="mdi mdi-file-sign me-1"></i> Enable automatic issue';
+          }
+        } else {
+          if (iconWrap) iconWrap.className = 'avatar avatar-xl rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center bg-warning-subtle text-warning';
+          if (icon) icon.className = 'mdi mdi-pause-circle-outline fs-1 text-warning';
+          if (title) title.innerText = 'Pause automatic issue?';
+          if (desc) desc.innerText = 'Revert to manual HR approval mode for candidate reference letter applications.';
+          if (detailHead) detailHead.innerText = 'Manual HR Approval Required';
+          if (detailBody) detailBody.innerText = 'Candidate reference applications will enter Pending Approval status and wait for manual HR Admin review and signature.';
+          if (btnConfirm) {
+            btnConfirm.className = 'btn btn-warning text-dark px-4 fw-semibold shadow-sm';
+            btnConfirm.innerHTML = '<i class="mdi mdi-pause-circle me-1"></i> Yes, Pause Auto-Sign';
+          }
+        }
+
+        const modal = getAutoSignModal();
+        if (modal) modal.show();
+      }
+
+      async function handleAutoSignToggle(enableState) {
+        try {
+          const res = await fetch('/api/hr/auto-sign-toggle', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ enabled: enableState })
+          });
+          const data = await res.json();
+          if (data.success) {
+            currentAutoSignState = data.auto_sign_enabled;
+            const toggle = document.getElementById('autoSignToggle');
+            if (toggle) toggle.checked = currentAutoSignState;
+
+            const badge = document.getElementById('autoSignBadge');
+            const badgeText = document.getElementById('autoSignBadgeText');
+            const alertBanner = document.getElementById('autoSignAlertBanner');
+
+            if (currentAutoSignState) {
+              if (badge) badge.className = 'badge bg-success-subtle text-success border border-success-subtle px-2 py-1';
+              if (badgeText) badgeText.innerText = 'AUTO-SIGN: ACTIVATED';
+              if (alertBanner) alertBanner.style.setProperty('display', 'flex', 'important');
+            } else {
+              if (badge) badge.className = 'badge bg-warning-subtle text-warning border border-warning-subtle px-2 py-1';
+              if (badgeText) badgeText.innerText = 'AUTO-SIGN: PAUSED';
+              if (alertBanner) alertBanner.style.setProperty('display', 'none', 'important');
+            }
+            showToast(data.message);
+          } else {
+            showToast('Failed to toggle Auto-Sign: ' + data.message, 'error');
+          }
+        } catch (err) {
+          console.error(err);
+          showToast('Server error toggling Auto-Sign mode.', 'error');
+        }
+      }
+
+      document.getElementById('autoSignToggle')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        const toggle = document.getElementById('autoSignToggle');
+        if (toggle) toggle.checked = currentAutoSignState;
+        promptAutoSignToggle(!currentAutoSignState);
+      });
+
+      document.getElementById('btnToggleAutoSignQuick')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        promptAutoSignToggle(!currentAutoSignState);
+      });
+
+      document.getElementById('btnConfirmAutoSignModal')?.addEventListener('click', () => {
+        const modal = getAutoSignModal();
+        if (modal) modal.hide();
+        handleAutoSignToggle(pendingAutoSignState);
+      });
+
+      // Past Employees Table Pagination & Search Logic
+      let currentPage = 1;
+      let pageSize = parseInt(document.getElementById('pageSizeSelect')?.value || 5, 10);
+
+      function getTableRows() {
+        const rows = Array.from(document.querySelectorAll('#appraisalsTable tbody tr'));
+        // Exclude empty state placeholder row if present
+        return rows.filter(row => !row.querySelector('td[colspan]'));
+      }
+
+      function renderPagination() {
+        const query = (document.getElementById('appraisalSearchInput')?.value || '').toLowerCase().trim();
+        const allRows = getTableRows();
+
+        // Filter rows by search query
+        const matchingRows = allRows.filter(row => row.textContent.toLowerCase().includes(query));
+
+        // Hide all rows first
+        allRows.forEach(row => row.style.display = 'none');
+
+        const totalRecords = matchingRows.length;
+        const totalPages = Math.ceil(totalRecords / pageSize) || 1;
+        if (currentPage > totalPages) currentPage = totalPages;
+        if (currentPage < 1) currentPage = 1;
+
+        const startIndex = (currentPage - 1) * pageSize;
+        const endIndex = Math.min(startIndex + pageSize, totalRecords);
+
+        // Show only matching rows for current page
+        for (let i = startIndex; i < endIndex; i++) {
+          matchingRows[i].style.display = '';
+        }
+
+        // Update pagination numbers text
+        document.getElementById('pageStart').innerText = totalRecords > 0 ? startIndex + 1 : 0;
+        document.getElementById('pageEnd').innerText = endIndex;
+        document.getElementById('totalRecords').innerText = totalRecords;
+        document.getElementById('pageNumDisplay').innerText = `Page ${currentPage} of ${totalPages}`;
+
+        // Enable/disable buttons
+        const btnPrev = document.getElementById('btnPrevPage');
+        const btnNext = document.getElementById('btnNextPage');
+
+        if (btnPrev) {
+          if (currentPage <= 1) btnPrev.classList.add('disabled');
+          else btnPrev.classList.remove('disabled');
+        }
+        if (btnNext) {
+          if (currentPage >= totalPages) btnNext.classList.add('disabled');
+          else btnNext.classList.remove('disabled');
+        }
+      }
+
+      document.getElementById('pageSizeSelect')?.addEventListener('change', (e) => {
+        pageSize = parseInt(e.target.value, 10);
+        currentPage = 1;
+        renderPagination();
+      });
+
+      document.getElementById('btnPrevPage')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (currentPage > 1) {
+          currentPage--;
+          renderPagination();
+        }
+      });
+
+      document.getElementById('btnNextPage')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        const query = (document.getElementById('appraisalSearchInput')?.value || '').toLowerCase().trim();
+        const matchingCount = getTableRows().filter(row => row.textContent.toLowerCase().includes(query)).length;
+        const totalPages = Math.ceil(matchingCount / pageSize) || 1;
+        if (currentPage < totalPages) {
+          currentPage++;
+          renderPagination();
+        }
+      });
+
+      const searchInput = document.getElementById('appraisalSearchInput');
+      if (searchInput) {
+        searchInput.addEventListener('input', () => {
+          currentPage = 1;
+          renderPagination();
+        });
+      }
+
+      // Initial pagination render
+      renderPagination();
+
+      // Modals Initialization
+      const editModalEl = document.getElementById('editAppraisalModal');
+      const editModal = editModalEl ? new bootstrap.Modal(editModalEl) : null;
+
+      const deleteModalEl = document.getElementById('deleteAppraisalModal');
+      const deleteModal = deleteModalEl ? new bootstrap.Modal(deleteModalEl) : null;
+
+      const referenceModalEl = document.getElementById('referenceModal');
+      const referenceModal = referenceModalEl ? new bootstrap.Modal(referenceModalEl) : null;
+
+      let targetDeleteId = null;
+
+      // Global Event Delegation for Table & Action Buttons
+      document.addEventListener('click', async (e) => {
+        // Edit Appraisal Button Clicked
+        const editBtn = e.target.closest('.btn-edit-appraisal');
+        if (editBtn) {
+          e.preventDefault();
+          const appId = editBtn.getAttribute('data-id');
+          try {
+            const res = await fetch(`/api/hr/appraisal/${appId}`);
+            const data = await res.json();
+            if (data.success && data.appraisal) {
+              const app = data.appraisal;
+              document.getElementById('editAppraisalId').value = app.id;
+              document.getElementById('editCandidateName').value = app.candidate_name || '';
+              document.getElementById('editCandidateEmail').value = app.candidate_email || '';
+              document.getElementById('editJobTitle').value = app.job_title || '';
+              document.getElementById('editDepartment').value = app.department || '';
+              document.getElementById('editOrganization').value = app.organization || '';
+              document.getElementById('editStartDate').value = app.start_date || '';
+              document.getElementById('editEndDate').value = app.end_date || '';
+              document.getElementById('editOverallScore').value = app.overall_score !== undefined ? app.overall_score : 4.0;
+              document.getElementById('editAttendancePct').value = app.attendance_pct !== undefined ? app.attendance_pct : 98.0;
+              document.getElementById('editDisciplinaryRecord').value = app.disciplinary_record || 'Clean Record';
+
+              if (editModal) editModal.show();
+            } else {
+              showToast(data.message || 'Failed to load appraisal details.', 'error');
+            }
+          } catch (err) {
+            console.error(err);
+            showToast('Error loading record for edit.', 'error');
+          }
+          return;
+        }
+
+        // Delete Appraisal Button Clicked
+        const deleteBtn = e.target.closest('.btn-delete-appraisal');
+        if (deleteBtn) {
+          e.preventDefault();
+          targetDeleteId = deleteBtn.getAttribute('data-id');
+          const candidateName = deleteBtn.getAttribute('data-name') || 'this candidate';
+          document.getElementById('deleteCandidateName').innerText = candidateName;
+          if (deleteModal) deleteModal.show();
+          return;
+        }
+
+        // Sign & Issue Button Clicked
+        const issueBtn = e.target.closest('.btn-issue-existing');
+        if (issueBtn) {
+          e.preventDefault();
+          const appId = issueBtn.getAttribute('data-id');
+          try {
+            const res = await fetch('/api/hr/issue-reference', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ appraisal_id: appId })
+            });
+            const data = await res.json();
+            if (data.success) {
+              showToast(`Reference ${data.reference.reference_id} signed & issued!`);
+              setTimeout(() => {
+                window.location.href = `/verify/${data.reference.reference_id}`;
+              }, 1200);
+            } else {
+              showToast('Failed to issue reference: ' + data.message, 'error');
+            }
+          } catch (err) {
+            console.error(err);
+            showToast('Server error while issuing reference.', 'error');
+          }
+          return;
+        }
+
+        // Inspect Reference Button Clicked
+        const inspectBtn = e.target.closest('.btn-inspect-ref');
+        if (inspectBtn) {
+          e.preventDefault();
+          const refId = inspectBtn.getAttribute('data-refid');
+          const candidate = inspectBtn.getAttribute('data-candidate');
+          const hash = inspectBtn.getAttribute('data-hash');
+          const pdf = inspectBtn.getAttribute('data-pdf');
+
+          document.getElementById('modalRefId').innerText = refId;
+          document.getElementById('modalCandidate').innerText = candidate;
+          document.getElementById('modalHash').innerText = hash;
+          document.getElementById('modalPublicLink').href = `/verify/${refId}`;
+          document.getElementById('modalPdfLink').href = `/download/pdf/${pdf}`;
+          document.getElementById('modalQrImg').src = `/static/qr_codes/${refId}.png`;
+          document.getElementById('modalDomainLink').innerText = `https://www.nlcsystem.com/verify/${refId}`;
+
+          if (referenceModal) referenceModal.show();
+          return;
+        }
+      });
+
+      // Save Edit Form Functionality
+      async function submitEditForm() {
+        const appId = document.getElementById('editAppraisalId').value;
+        if (!appId) return;
+
+        const payload = {
+          candidate_name: document.getElementById('editCandidateName').value,
+          candidate_email: document.getElementById('editCandidateEmail').value,
+          job_title: document.getElementById('editJobTitle').value,
+          department: document.getElementById('editDepartment').value,
+          organization: document.getElementById('editOrganization').value,
+          start_date: document.getElementById('editStartDate').value,
+          end_date: document.getElementById('editEndDate').value,
+          overall_score: parseFloat(document.getElementById('editOverallScore').value || 4.0),
+          attendance_pct: parseFloat(document.getElementById('editAttendancePct').value || 98.0),
+          disciplinary_record: document.getElementById('editDisciplinaryRecord').value
+        };
+
+        try {
+          const res = await fetch(`/api/hr/appraisal/${appId}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json();
+          if (data.success) {
+            showToast('Appraisal record updated successfully!');
+            if (editModal) editModal.hide();
+            setTimeout(() => window.location.reload(), 800);
+          } else {
+            showToast('Failed to update record: ' + data.message, 'error');
+          }
+        } catch (err) {
+          console.error(err);
+          showToast('Server error while saving appraisal changes.', 'error');
+        }
+      }
+
+      document.getElementById('btnSaveEditAppraisal')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        submitEditForm();
+      });
+
+      document.getElementById('editAppraisalForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        submitEditForm();
+      });
+
+      // Confirm Delete Functionality
+      document.getElementById('btnConfirmDelete')?.addEventListener('click', async (e) => {
+        e.preventDefault();
+        if (!targetDeleteId) return;
+        try {
+          const res = await fetch(`/api/hr/appraisal/${targetDeleteId}`, {
+            method: 'DELETE'
+          });
+          const data = await res.json();
+          if (data.success) {
+            showToast(data.message);
+            if (deleteModal) deleteModal.hide();
+            setTimeout(() => window.location.reload(), 800);
+          } else {
+            showToast('Delete failed: ' + data.message, 'error');
+          }
+        } catch (err) {
+          console.error(err);
+          showToast('Server error deleting record.', 'error');
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>
